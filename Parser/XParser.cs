@@ -63,7 +63,7 @@ public sealed class XParser
   /// <summary>The current operation.</summary>
   public IOperation CurrentOp => ParsedOperations[OpIndex];
   /// <summary>The next operation.</summary>
-  public IOperation NextOp => (NextOpIndex == -1 || NextOpIndex >= OpCount) ? new OperationEnd() : ParsedOperations[NextOpIndex];
+  public IOperation NextOp => (NextOpIndex == -1 || NextOpIndex >= OpCount) ? new EndOperation() : ParsedOperations[NextOpIndex];
   /// <summary>The status of the last operation performed.</summary>
   public OpStatus LastStatus { get; private set; } = AtStart;
   /// <summary>Gets the file data as a list of bytes.</summary>
@@ -116,9 +116,9 @@ public sealed class XParser
     Collection<IOperation> result = [.. strategy.Operations];
     Collection<Action<XParser>> actions = [];
 
-    if (result.IsEmpty || result[^1] is not OperationEnd)
+    if (result.IsEmpty || result[^1] is not EndOperation)
     {
-      result.Add(new OperationEnd());
+      result.Add(new EndOperation());
     }
     else // Unpack all operations in main list
     {

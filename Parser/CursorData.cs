@@ -52,5 +52,5 @@ public sealed class CursorData
   #endregion
 
   public override string ToString () =>
-    $"CursorData: {(ListKey is null ? "" : $"ListKey = {ListKey}")} ( {Index} / {Length} ) = {Current}";
+    $"CursorData: {(ListKey is null ? "" : $"ListKey = {ListKey}")} ( {Index} Index / {Length} Total ) = (Item at Index of ListKey) {Current}";
 }

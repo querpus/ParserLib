@@ -3,6 +3,7 @@ using System.Xml.Linq;
 
 using Common.Extensions;
 
+using Parser.Condition;
 using Parser.Ops.Text;
 
 namespace UnitTest;
@@ -54,6 +55,16 @@ public class ParserTests
     Assert.Equivalent("", textParser.Data["out_key"]);
   }
 
+  [Theory]
+  [InlineData("[file_id] == {WAD2}")]
+  [InlineData("countof[file_id] > 5 && exists[data]")]
+  [InlineData("[key]+45==[key2]&&true")]
+  public void TestParsedExpressionParser (string expression)
+  {
+    ParsedExpression expr = (ParsedExpression) expression;
+
+    _ = Assert.NotNull(expr.GetSequence());
+  }
   //[Theory]
   //[InlineData("tcf:Dec")]
   //public void ChkTokenParse (string parse)

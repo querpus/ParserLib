@@ -6,9 +6,9 @@ namespace Parser.Ops;
 
 public sealed class ReadDataOperation : Operation
 {
-  private bool IsBinary => Mode.Like(["binary", "bin"]);
-  private bool IsText => Mode.Like(["text", "string", "str"]);
-  private bool IsValue => Mode.Like(["int", "integer", "int32", "value", "short", "byte", "long", "int16", "int64"]);
+  private bool IsBinary => Mode.Like("binary", "bin");
+  private bool IsText => Mode.Like("text", "string", "str");
+  private bool IsValue => Mode.Like("int", "integer", "int32", "value", "short", "byte", "long", "int16", "int64");
 
   public string? CursorKey { get; init; }
   public string? OutputKey { get; init; }

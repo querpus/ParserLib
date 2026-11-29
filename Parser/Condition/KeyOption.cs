@@ -90,6 +90,6 @@ public enum KeyOption
   OpMod,          // % (Modulus)
   OpLBs,          // << (Left Bitshift)
   OpRBs,          // >> (Right Bitshift)
-  OpRoot,         // root (Any Root, just negative exp)
+  OpRoot,         // root (Any Root, just inverse exp)
   OpXOr,          // ^ (XOR)
 }

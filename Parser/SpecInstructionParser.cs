@@ -17,13 +17,25 @@ public static class SpecInstructionParser
       return LoadSpecXML(path);
     }
 
-    if (Path.GetExtension(path).Like("spec"))
+    if (ext.Like("spec"))
     {
-      //return LoadSpecExt(path);
+      Log(MsgClass.Warning, $".spec files are not supported yet. '{path}'", "SpecInstructionParser");
+      return [];
     }
+
+    if (ext.Like("json"))
+    {
+      Log(MsgClass.Warning, $".json files are not supported yet. '{path}'", "SpecInstructionParser");
+      return [];
+    }
+
     Log(MsgClass.Warning, $"Loading spec file '{path}' failed.", "SpecInstructionParser");
     return [];
   }
+  /// <summary>Loads a spec as an XML document.</summary>
+  /// <param name="path">The path to the file.</param>
+  /// <returns>A list of <see cref="Spec"/> objects that were parsed.</returns>
+  /// <exception cref="InvalidDataException"></exception>
   public static IEnumerable<Spec> LoadSpecXML (string path)
   {
     ArgumentException.ThrowIfNullOrWhiteSpace(path);
@@ -38,10 +50,13 @@ public static class SpecInstructionParser
 
     foreach (XElement specElement in specElements)
     {
+      var name = GetRequiredAttribute(specElement, "name");
+      var type = GetRequiredAttribute(specElement, "type");
+
       yield return new Spec
       {
-        Name = GetRequiredString(specElement, "Name"),
-        IsTextFile = GetBool(specElement, "TextFile"),
+        Name = name,
+        IsTextFile = type.Like("text", "string"),
         RxOpt = ParseRegex(specElement.Element(Ns + "RegexOptions")?.Value ?? ""),
         DefaultRuleSet = ParseRuleTypes(specElement.Element(Ns + "DefaultRuleSet")?.Value ?? ""),
         TokenRules = ParseRules(specElement.Element(Ns + "TokenRules")),
@@ -52,21 +67,13 @@ public static class SpecInstructionParser
       };
     }
   }
-  private static string GetRequiredString (XElement parent, string name) =>
-    parent.Element(Ns + name)?.Value.Trim()
-        ?? throw new InvalidDataException($"Missing required element '{name}'.");
 
-  private static bool GetBool (XElement parent, string name, bool defaultIfAbsent = false, bool defaultIfEmpty = true)
+  private static string GetRequiredAttribute (XElement parent, string name)
   {
-    XElement? node = parent.Element(Ns + name);
-
-    if (node is null) // Absent
-      return defaultIfAbsent;
-
-    if (node.Value.IsEmpty) // Empty
-      return defaultIfEmpty;
-
-    return bool.Parse(node.Value);
+    var attr = (parent.Attribute(name)?.Value) ?? throw new InvalidDefinitionException($"No attribute '{name}' on spec.");
+    if (attr.IsEmpty)
+      throw new InvalidDefinitionException($"Attribute '{name}' was an empty string.");
+    return attr;
   }
 
   private static TokenRuleCollection ParseRules (XElement? rulesElement)

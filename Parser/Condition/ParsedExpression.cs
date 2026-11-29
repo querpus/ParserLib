@@ -1,6 +1,27 @@
+using Pair = (string Name, string Value);
+
 using static Parser.Condition.KeyOption;
 
 namespace Parser.Condition;
+
+public record class BinaryExpression (KeyOption Type, string Group, int Weight, bool StoreData = false, bool CaptureNext = false);
+
+public static class SupportedOperations
+{
+  public static Collection<BinaryExpression> ExpressionData { get; } = [
+
+    new(True, "true", 25),
+    new(False, "false", 25),
+
+    new(LoadKey, "varname", 20, true),
+
+    new(CountOfKey, "countof", 19, false, true),
+    new(CheckKeyExists, "exists", 19, false, true),
+    new(TypeOfKey, "typeof", 19, false, true),
+
+    new(OpAdd, "add", 5, false, true),
+  ];
+}
 
 public class ParsedExpression (string expr, ParsedExpression? parent = null) : IExpression
 {
@@ -26,6 +47,13 @@ public class ParsedExpression (string expr, ParsedExpression? parent = null) : I
     }
 
     return root.SubExpressions[pos];
+  }
+  public ImmutableArray<IValueNode>? GetSequence ()
+  {
+    if (Sequence is null)
+      Parse();
+
+    return Sequence;
   }
   #endregion
   [AllowNull]
@@ -78,18 +106,22 @@ public class ParsedExpression (string expr, ParsedExpression? parent = null) : I
       return;
     }
 
+    Dictionary<string, KeyOption> opKeyReference = new()
+    {
+      ["-"] = OpSub,
+      ["+"] = OpAdd,
+      ["*"] = OpMul,
+      ["/"] = OpDiv,
+      ["%"] = OpMod,
+      ["^"] = OpXOr,
+      ["root"] = OpRoot
+    };
+
     Dictionary<string, KeyOption> literalReference = new()
     {
       ["int"] = Integer,
       ["dec"] = KeyOption.Decimal,
       ["literal"] = Literal,
-    };
-
-    Dictionary<string, KeyOption> groupKeyReference = new()
-    {
-      ["exists"] = CheckKeyExists,
-      ["countof"] = CountOfKey,
-      ["typeof"] = TypeOfKey,
     };
 
     Dictionary<string, KeyOption> groupReference = new()
@@ -106,11 +138,42 @@ public class ParsedExpression (string expr, ParsedExpression? parent = null) : I
       ["seqeq"] = OpSeqEq,
       ["and"] = OpAnd,
       ["or"] = OpOr,
-      ["add"] = OpAdd,
-      ["sub"] = OpSub
+    };
+    Dictionary<string, KeyOption> captureNextReference = new()
+    {
+      ["exists"] = CheckKeyExists,
+      ["countof"] = CountOfKey,
+      ["typeof"] = TypeOfKey,
     };
 
-    string innerGetter = new RxS(@"\((?'inner'[^()]+)\)");
+    string innerGetter = new RxS(@"\((?'inner'.+)\)");
+
+    Collection<(int Index, int Depth, bool Open)> charSearch (char open, char close)
+    {
+      Collection<(int Index, int Depth, bool Open)> result = [];
+      int depth = 0;
+      int index = 0;
+      while (index < Expression.Length)
+      {
+        int found = Expression.IndexOfAny([open, close], index);
+
+        if (found == -1)
+          break;
+
+        char c = Expression[found];
+
+        if (c == open)
+          result.Add((found, depth++, true));
+        else
+          result.Add((found, --depth, false));
+
+        index = found + 1;
+      }
+      return result;
+    }
+    Collection<(int Index, int Depth, bool Open)> paren = charSearch('(', ')');
+
+
 
     while (true)
     {
@@ -122,46 +185,81 @@ public class ParsedExpression (string expr, ParsedExpression? parent = null) : I
       int rem_from = m.Index;
       int rem_qty = m.Length;
       SaveSubExpression(rem_from, m.Groups["inner"].Value);
-      this.Expression = Expression.ReplaceRange(rem_from, rem_qty, '\0');
+      Expression = Expression.ReplaceRange(rem_from, rem_qty, '\0');
     }
 
-    // https://regex101.com/r/aTwSlR/5
-    string conditionPattern = new RxS(@"(?:(?:\b(?'exists'exists)|(?'countof'countof)|(?'typeof'typeof))\b)?\[(?<varname>.*?)\]|\{(?<literal>.*?)\}|(?'gteq'>=)|(?'lteq'<=)|(?'gt'>)|(?'lt'<)|(?'eq'==)|(?'noteq'!=)|(?:\b(?'like'like)|(?'seqeq'matches)|(?'is'is)\b)|(?'and'&&)|(?'or'\|\|)|(?'int'-?\d+)|(?'dec'-?\d*\.\d+)|(?:\b(?'true'(?i:true))|(?'false'(?i:false))|(?'null'(?i:null))|(?'embed'\0+)\b)");
-    foreach (Match m in Regex.Matches(Expression, conditionPattern, ROSL | ROIPW | ROML, TimeSpan.FromSeconds(1)))
+    // https://regex101.com/r/aTwSlR/9
+    string conditionPattern = new RxS(
+      """
+      \[(?<varname>[^\]\s]*)\]|
+      \{\{\{(?<literal>((?!\}\}\}).)*)\}\}\}|
+      \{(?<literal>[^}]*)\}|
+      (?'gteq'>=)|
+      (?'lteq'<=)|
+      (?'gt'>)|
+      (?'lt'<)|
+      (?'eq'==)|
+      (?'noteq'!=)|
+      (?i:\b(?'like'like)|(?'seqeq'matches)|(?'is'is)\b)|
+      (?'and'&&)|
+      (?'or'\|\|)|
+      (?'int'-?\d+)|
+      (?'dec'-?\d*\.\d+)|
+      (?i:\b(?:(?'true'true)|(?'false'false)|(?'null'null)|(?'exists'exists)|(?'countof'countof)|(?'typeof'typeof))\b)|
+      (?'embed'\u0000+)|
+      (?'ws'\s+)|
+      (?'op'[-+*/%^]|\b(?i:root)\b)|
+      (?'err'.+)
+      """);
+    bool save_next_var = false;
+
+    var matches = Regex.Matches(Expression, conditionPattern, ROSL | ROIPW | ROML | ROEC, TimeSpan.FromSeconds(1));
+
+    foreach (Pair t in matches.Select(m => m.GetSingleGroupAndValue()))
     {
-      void processLiterals ()
+      string name = t.Name;
+      string value = t.Value;
+
+      if (name.Like("ws"))
+        continue;
+
+      if (name.Like("op"))
       {
-        foreach (KeyValuePair<string, KeyOption> item in literalReference)
-        {
-          if (m.Groups.ContainsKey(item.Key))
-            _workingSequence.Add(new ConditionValue(item.Value, m.Groups[item.Key].Value));
-        }
-      }
-      void processKeyGroups ()
-      {
-        foreach (KeyValuePair<string, KeyOption> item in groupKeyReference)
-        {
-          if (m.Groups.ContainsKey(item.Key))
-            _workingSequence.Add(new ConditionValue(item.Value, m.Groups["varname"].Value));
-        }
-      }
-      void processGroups ()
-      {
-        foreach (KeyValuePair<string, KeyOption> item in groupReference)
-        {
-          if (m.Groups.ContainsKey(item.Key))
-            _workingSequence.Add(new ConditionValue(item.Value, null));
-        }
+        _workingSequence.Add(new ConditionValue(opKeyReference[value], null));
+        continue;
       }
 
-      processKeyGroups();
-      processGroups();
-      processLiterals();
-
-      if (m.HasValidGroup("embed"))
+      if (name.Like("varname") && !save_next_var)
       {
-        string expr = LoadSubExpression(m.Index);
-        _workingSequence.Add(new ConditionValue(Embedded, expr));
+        _workingSequence.Add(new ConditionValue(LoadKey, value));
+        continue;
+      }
+      else if (name.Like("varname") && save_next_var)
+      {
+        _workingSequence[^1] = new ConditionValue(_workingSequence[^1].Type, value);
+        save_next_var = false;
+      }
+
+      if (name.Like("err"))
+      {
+        throw null!;
+      }
+
+      if (literalReference.Any(g => g.Key.Like(name)))
+      {
+        _workingSequence.Add(new ConditionValue(literalReference[name!], value));
+        continue;
+      }
+
+      if (groupReference.Any(g => g.Key.Like(name)))
+      {
+        _workingSequence.Add(new ConditionValue(groupReference[name!], null));
+      }
+
+      if (captureNextReference.Any(g => g.Key.Like(name)))
+      {
+        _workingSequence.Add(new ConditionValue(captureNextReference[name!], null));
+        save_next_var = true;
       }
     }
     Sequence = [.. _workingSequence];
@@ -193,7 +291,7 @@ public class ParsedExpression (string expr, ParsedExpression? parent = null) : I
         OpAnd => left_num > 0 && right_num > 0,
         OpOr => left_num > 0 || right_num > 0,
         OpSub => left_num - right_num,
-        OpRoot => Math.Pow(left_num, -right_num),
+        OpRoot => Math.Pow(left_num, 1.0 / right_num),
         OpXOr => left_num ^ right_num,
         _ => null
       };
@@ -225,9 +323,7 @@ public class ParsedExpression (string expr, ParsedExpression? parent = null) : I
     return null;
   }
 
-  /// <summary>
-  /// Evaluate the expression.
-  /// </summary>
+  /// <summary> Evaluate the expression. </summary>
   /// <param name="data">The <see cref="DataStore"/> reference.</param>
   /// <remarks>If the evaluation fails, it always returns <see langword="false"/>.</remarks>
   public virtual object? Evaluate (DataStore data)

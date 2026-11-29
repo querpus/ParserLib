@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Linq;
 
+using Parser.Condition;
 using Parser.Exceptions;
 using Parser.Nodes;
 
@@ -113,9 +114,17 @@ internal static class Program
   Start:
     Console.Clear();
     Log(MsgClass.GreenInfo, $"Library contains: {LibRef.Values.Select(s => s.Name).TextJoin(", ")}", This);
-    Log(MsgClass.Prompt, "Select a test. (wad/xml/mapinfo/acs/ini/json/ipl)", This);
+    Log(MsgClass.Prompt, "Select a test. (wad/xml/mapinfo/acs/ini/json/ipl/expr)", This);
     switch (GetInput())
     {
+      case "EXPR":
+        Log(MsgClass.Prompt, "Enter an expression to parse", This);
+        string expr = GetInput();
+        ParsedExpression pexpr = new(expr);
+        pexpr.GetSequence()?.Foreach(i => Log(MsgClass.BlueInfo, $"{i}", This));
+        if (pexpr is null)
+          Log(MsgClass.Error, "Expression parse failed.", This);
+        break;
       case "XML":
         Log(MsgClass.Prompt, "Select a version. (capture/group/match/xparser)", This);
         switch (GetInput())

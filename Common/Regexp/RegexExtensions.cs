@@ -21,6 +21,28 @@ public static class RegexExtensions
       from Group grp in match.Groups
       select new KeyValuePair<string, string>(grp.Name, grp.Value)
     ];
+    public Dictionary<string, OneOrMany<string>> ToOneOrManyDictionary () =>
+      [.. from Group grp in match.Groups
+        where grp.Value.Length > 0
+        select new KeyValuePair<string, OneOrMany<string>>(grp.Name, new(grp.Captures.Select(c => c.Value)))];
+    public Dictionary<string, GroupDataSet> ToGroupDictionary () =>
+      match is null ? [] :
+      [.. from Group grp in match.Groups
+          where grp.Value.Length > 0
+          select new KeyValuePair<string, GroupDataSet>(grp.Name, grp.ToGroupData())];
+    /// <summary>Creates a sorted dictionary from the match.</summary>
+    /// <returns>A <see cref="SortedDictionary{TKey, TValue}"/>.</returns>
+    public SortedDictionary<string, GroupDataSet> ToSortedDictionary () =>
+      match is null ? [] :
+      [.. from Group grp in match.Groups
+        where grp.Value.Length > 0
+        select new KeyValuePair<string, GroupDataSet>(grp.Name, grp.ToGroupData())];
+    public MatchDataSet ToMatchData () => new(match);
+    public (string, string) GetSingleGroupAndValue ()
+    {
+      var grp = match.Groups.Single<Group>(g => g.Name != "0" && g.Value.Length > 0);
+      return (grp.Name, grp.Value);
+    }
   }
 
   #region MatchCollection Extensions
@@ -30,19 +52,6 @@ public static class RegexExtensions
   public static IEnumerator<Match> GetEnumerator (this MatchCollection mc) => mc.ToImmutableList().GetEnumerator();
   public static MatchDataCollection ToMDDCollection (this MatchCollection mc) =>
     [.. mc.Select(item => item.ToMatchData())];
-  #endregion
-  #region Match Extensions
-  public static Dictionary<string, GroupDataSet> ToGroupDictionary (this Match match) =>
-    match is null ? [] :
-    [.. from Group grp in match.Groups
-        where grp.Value.Length > 0
-        select new KeyValuePair<string, GroupDataSet>(grp.Name, grp.ToGroupData())];
-  public static SortedDictionary<string, GroupDataSet> ToSortedDictionary (this Match match) =>
-    match is null ? [] :
-    [.. from Group grp in match.Groups
-        where grp.Value.Length > 0
-        select new KeyValuePair<string, GroupDataSet>(grp.Name, grp.ToGroupData())];
-  public static MatchDataSet ToMatchData (this Match match) => new(match);
   #endregion
   #region Group Extensions
   public static KeyValuePair<string, string> ToKvp (this Group group)

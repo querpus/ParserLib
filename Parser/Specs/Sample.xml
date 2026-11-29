@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Definition xmlns="Parser/Spec" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="Parser\Spec ..\Schemas\Spec.xsd">
-  <Spec>
-    <Name>sample</Name>
-    <TextFile>false</TextFile>
+  <Spec name="sample" type="text">
     <Instructions>
       <Label name="Start"/>
-      <GotoLabel name="Start"/>
+      <If condition="exists[d] == {true}">
+        <GotoLabel name="Start"/>
+      </If>
       <Terminate success="true"/>
     </Instructions>
   </Spec>
-  <Spec>
-    <Name>wad_test</Name>
-    <TextFile>false</TextFile>
+  <Spec name="wad_test" type="bytes">
     <Instructions>
       <Tokenize input_var="text" output_var="tokens" tokenizer="XParser"/>
       <Label name="Start"/>

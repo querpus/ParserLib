@@ -1,12 +1,12 @@
 namespace Parser.Ops;
 
-public sealed class OperationBreak : Operation
+public sealed class BreakOperation : Operation
 {
   /// <summary>Created during parsing as a placeholder until unpacking.</summary>
-  public static OperationBreak Null { get; } = new(-1, null!);
-  public OperationBreak () { }
+  public static BreakOperation Null { get; } = new(-1, null!);
+  public BreakOperation () { }
   [SetsRequiredMembers]
-  public OperationBreak (int breakTarget, string breakCursor)
+  public BreakOperation (int breakTarget, string breakCursor)
   {
     BreakTarget = breakTarget;
     BreakCursor = breakCursor;
