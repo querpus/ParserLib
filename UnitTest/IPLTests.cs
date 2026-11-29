@@ -21,13 +21,12 @@ public class IPLTests
   [InlineData(@"ParserLib\Specification.IPL\Samples\6458 Batch.txt")]
   public void IPL_ParseTestFull (string label_file)
   {
-    XParser parser = new();
-    OpStatus status = parser.ParseFile(Definition.Spec, Helper.GitDir + label_file);
+    (OpStatus status, DataStore data) = XParser.ParseFile(Definition.Spec, Helper.GitDir + label_file);
     Assert.True(status.IsPass);
-    Assert.Contains("initial", parser.Data.Keys);
-    Assert.Contains("text", parser.Data.Keys);
-    Assert.Contains("matches", parser.Data.Keys);
-    Assert.True(parser.Data.TryLoad("commands", out IEnumerable<CommandDataSet>? objects));
+    Assert.Contains("initial", data.Keys);
+    Assert.Contains("text", data.Keys);
+    Assert.Contains("matches", data.Keys);
+    Assert.True(data.TryLoad("commands", out IEnumerable<CommandDataSet>? objects));
     Collection<CommandDataSet> objs = [.. objects];
     Assert.Equal("c", objs[0].CmdLetter);
     Assert.Equal("P", objs[1].CmdLetter);

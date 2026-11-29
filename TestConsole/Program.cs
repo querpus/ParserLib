@@ -269,9 +269,9 @@ internal static class Program
     }
     DebugOut();
   }
-  internal static Result StepAndOutput<T> (T data)
+  internal static Result StepAndOutput<T> (T data, Spec spec)
   {
-    XParser parser = new();
+    XParser parser = new(spec);
     parser.SetInput(data);
     int i = 0;
     OpStatus result = OpStatus.AtStart;
@@ -290,7 +290,6 @@ internal static class Program
       Log(MsgClass.Warning, $"Starting test, using text data with '{spec.Name}'.", This);
     else
       Log(MsgClass.Warning, $"Starting test of '{Path.GetFileName(file)}' with '{spec.Name}'.", This);
-    XParser parser = new(spec);
     OpStatus status = OpStatus.AtStart;
 
     if (spec.IsTextFile && !use_file_as_text_input)
@@ -298,7 +297,7 @@ internal static class Program
       try
       {
         string data = File.ReadAllText(FinishPath(file));
-        status = StepAndOutput(data);
+        (status, _) = StepAndOutput(data, spec);
       }
       catch (FileNotFoundException)
       {
@@ -318,11 +317,11 @@ internal static class Program
         data = [];
       }
 
-      status = StepAndOutput(data);
+      (status, _) = StepAndOutput(data, spec);
     }
     else if (spec.IsTextFile && use_file_as_text_input)
     {
-      status = StepAndOutput(file);
+      (status, _) = StepAndOutput(file, spec);
     }
     else
     {
@@ -340,16 +339,16 @@ internal static class Program
     if (spec.IsTextFile)
     {
       string content = File.ReadAllText(path);
-      status = StepAndOutput(spec, content);
+      (status, data) = StepAndOutput(spec, spec);
     }
     else
     {
       Memory<byte> bytes = File.ReadAllBytes(path);
-      status = StepAndOutput(bytes);
+      (status, data) = StepAndOutput(bytes, spec);
     }
 
     Log(MsgClass.BlueInfo, $"The {spec.Name} test resulted in {status}.", This);
     DebugOut();
-    return Parser;
+    return (status, data);
   }
 }

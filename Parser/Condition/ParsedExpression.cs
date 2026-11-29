@@ -173,8 +173,6 @@ public class ParsedExpression (string expr, ParsedExpression? parent = null) : I
     }
     Collection<(int Index, int Depth, bool Open)> paren = charSearch('(', ')');
 
-
-
     while (true)
     {
       Match m = Regex.Match(Expression, innerGetter, ROSL | ROIPW | ROML, TimeSpan.FromSeconds(1));
