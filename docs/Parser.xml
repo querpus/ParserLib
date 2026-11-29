@@ -942,11 +942,6 @@
             <param name="typeToAssign">The type to assign to the assembled token.</param>
             <param name="ruleStringData">The assembly definition.</param>
         </member>
-        <member name="M:Parser.Tokens.TokenRule.#ctor(System.Object,System.String)">
-            <summary>Use this constructor to make a basic non-recursive group rule.</summary>
-            <param name="typeToAssign">The type to assign to the assembled token.</param>
-            <param name="ruleStringData">The assembly definition.</param>
-        </member>
         <member name="M:Parser.Tokens.TokenRule.MakeSingleCharRules(System.String,Parser.Tokens.TokenRuleType,System.Collections.ObjectModel.Collection{System.String})">
             <summary>Makes a series of single character TokenExact styled rules.</summary>
             <param name="chars">The characters to use.</param>
@@ -1042,11 +1037,14 @@
         <member name="P:Parser.XParser.NextOp">
             <summary>The next operation.</summary>
         </member>
-        <member name="P:Parser.XParser.LastStatus">
-            <summary>The status of the last operation performed.</summary>
-        </member>
         <member name="P:Parser.XParser.LocalDefaultSpec">
             <summary>Gets the file data as a list of bytes.</summary>
+        </member>
+        <member name="P:Parser.XParser.ParsedOperations">
+            <summary>The flattened and parsed operation strategy.</summary>
+        </member>
+        <member name="P:Parser.XParser.CurrentStrategy">
+            <summary>A sequence of <see cref="T:Parser.Ops.IOperation"/> objects that process data.</summary>
         </member>
         <member name="M:Parser.XParser.OperationLoad(Parser.OperationStrategy)">
             <summary>Loads the operations into a flat pattern.</summary>
