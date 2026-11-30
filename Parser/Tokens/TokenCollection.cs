@@ -47,7 +47,6 @@ public sealed class TokenCollection () : IReadOnlyList<IToken>, IMultiToken, IPr
   public void Print (int indent)
   {
     string sp = new(' ', indent);
-    DebugIn(this.TypeName, nameof(Print));
     if (Count == 0)
     {
       LogPart(MsgClass.Error, "Empty Token List Printed. Check Why.");
@@ -66,7 +65,6 @@ public sealed class TokenCollection () : IReadOnlyList<IToken>, IMultiToken, IPr
         item.Print(indent + 2);
       }
     }
-    DebugOut();
   }
   public void Clear () => _tokens.Clear();
   public IEnumerator<IToken> GetEnumerator () => _tokens.Cast<IToken>().GetEnumerator();

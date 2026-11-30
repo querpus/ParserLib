@@ -86,9 +86,10 @@ public class MatchToken : IToken
     return mtoken;
   }
   public string Serialize () => Content;
-  void IPrintable.Print (int indent)
+  public void Print (int indent)
   {
-    string val = ToString();
-    Log(MsgClass.BlueValue, val, this);
+    //TODO: Finish adding content to Print function.
+    LogPart(MsgClass.BlueValue, $"{Type}[{MatchIndex}] = {Content.ToString(true)}");
+    NewLine();
   }
 }

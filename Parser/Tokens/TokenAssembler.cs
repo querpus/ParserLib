@@ -4,7 +4,6 @@ namespace Parser.Tokens;
 
 public sealed class TokenAssembler
 {
-  private const string Area = nameof(TokenAssembler);
   private readonly Collection<TokenRule> _rules;
 
   // Temp fields
@@ -36,7 +35,6 @@ public sealed class TokenAssembler
   }
   public void Parse ()
   {
-    DebugIn(Area, "Parse");
 
     Validate();
     if (_rule.GroupSequence.IsEmpty)
@@ -49,7 +47,6 @@ public sealed class TokenAssembler
         catch (ArgumentException ae) { Log(MsgClass.Error, $"{ae.Message}", this); }
       }
     }
-    DebugOut();
   }
   private void Construct (int first_token_index, TokenCollection tokens_to_assemble)
   {
@@ -81,7 +78,6 @@ public sealed class TokenAssembler
   }
   private int ExecRule ()
   {
-    DebugIn(Area, "ExecRule");
     Validate();
     TokenCollection assembly = [];
     int first_token_index = -1;
@@ -184,12 +180,10 @@ public sealed class TokenAssembler
         continue;
       }
     }
-    DebugOut();
     return _constructed_items;
   }
   public TokenAssemblyResult Execute (IEnumerable<IToken> tokens)
   {
-    DebugIn(Area, "Execute");
     _tokens = [.. tokens.Order()];
     _pass_list = [.. tokens];
 
@@ -247,7 +241,6 @@ public sealed class TokenAssembler
     }
 
     Log(MsgClass.GreenInfo, "Token Assembly Complete", this);
-    DebugOut();
     return new(_pass_list, _parent_list, _tokens);
   }
 

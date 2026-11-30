@@ -63,17 +63,22 @@ internal static class Program
   [STAThread]
   internal static int Main (string[] args)
   {
-    DebugIn("Program", "Main");
 #if DEBUG
     Verbosity = LogClass.Debug;
 #else
     Verbosity = LogClass.Verbose;
 #endif
+
+    foreach (string file in Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory, "*.dll"))
+    {
+      Assembly.LoadFrom(file);
+    }
+
     LibRef = Library.InitializeLibrary(AppDomain.CurrentDomain);
 
     if (args.Length == 0)
     {
-      Log(MsgClass.Warning, "No files specified.", nameof(Program));
+      Log(MsgClass.Warning, "No files specified.", This);
     }
     else
     {
@@ -82,7 +87,7 @@ internal static class Program
 
     TestSelectionLoop();
 
-    Log(MsgClass.Prompt, "Press enter to exit.", nameof(Program));
+    Log(MsgClass.Prompt, "Press enter to exit.", This);
     _ = Console.ReadLine();
     return 0;
   }
@@ -258,7 +263,6 @@ internal static class Program
 
   internal static void InitialTest (string spec, string file)
   {
-    DebugIn("Program", "InitialTest");
     if (!LibRef.TryLookup(spec, out Spec? lookup_spec))
     {
       Log(MsgClass.Error, $"Cannot start test of '{Path.GetFileName(file)}' with '{spec}', the spec was not found.", This);
@@ -267,18 +271,16 @@ internal static class Program
     {
       InitialTest(lookup_spec, file);
     }
-    DebugOut();
   }
   internal static Result StepAndOutput<T> (T data, Spec spec)
   {
     XParser parser = new(spec);
     parser.SetInput(data);
-    int i = 0;
     OpStatus result = OpStatus.AtStart;
     foreach (var os in parser.StepThrough())
     {
       result = os;
-      Log(MsgClass.Warning, "The operation " + parser.ParsedOperations[i++] + "resulted in " + os, This);
+      Log(MsgClass.Warning, "The operation " + parser.CurrentOp + "resulted in " + os, This);
       parser.QueryOperation();
     }
     return (result, parser.Data);
@@ -335,11 +337,10 @@ internal static class Program
   {
     DataStore data;
     OpStatus status;
-    DebugIn("Program", "TestTextParser");
     if (spec.IsTextFile)
     {
       string content = File.ReadAllText(path);
-      (status, data) = StepAndOutput(spec, spec);
+      (status, data) = StepAndOutput(content, spec);
     }
     else
     {
@@ -348,7 +349,6 @@ internal static class Program
     }
 
     Log(MsgClass.BlueInfo, $"The {spec.Name} test resulted in {status}.", This);
-    DebugOut();
     return (status, data);
   }
 }
