@@ -13,7 +13,7 @@ public sealed class TokenFactory : ITokenizer<IToken>
   IEnumerable<IToken> ITokenizer<IToken>.Tokenize (string input) => Tokenize(input);
   IEnumerable<IToken> ITokenizer<IToken>.Tokens => Tokens;
   #region Private Fields
-  private readonly TokenRuleCollection _rules = [];
+  private readonly Collection<TokenRule> _rules = [];
   private readonly TokenCollection _result = [];
   private TokenRule? _currentRule;
   private int _ruleIndex;

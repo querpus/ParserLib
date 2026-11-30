@@ -14,7 +14,7 @@ public sealed class TokenAssembler
   private TokenCollection _pass_list = [];
   private readonly TokenCollection _parent_list = [];
 
-  public TokenAssembler (TokenRuleCollection rules, Spec spec)
+  public TokenAssembler (Collection<TokenRule> rules, Spec spec)
   {
     _rules = rules;
     _spec = spec;

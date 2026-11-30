@@ -39,7 +39,7 @@ public class Spec : IHasTokenRuleSet, IHasNodeRuleSet, ISerializable
   /// <remarks>Useful for adding ignore case to the entire defintion.</remarks>
   public RT DefaultRuleSet { get; init; } = RT.None;
   /// <summary>Token rules for the tokenize operation.</summary>
-  public TokenRuleCollection TokenRules { get; init; } = [];
+  public Collection<TokenRule> TokenRules { get; init; } = [];
   /// <summary>Group token rules for the token assembly operation.</summary>
   public Collection<TokenRule> GroupTokenRules { get; init; } = [];
   /// <summary>A rule set for a capture tokenizer.</summary>

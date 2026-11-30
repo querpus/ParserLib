@@ -76,9 +76,9 @@ public static class SpecInstructionParser
     return attr;
   }
 
-  private static TokenRuleCollection ParseRules (XElement? rulesElement)
+  private static Collection<TokenRule> ParseRules (XElement? rulesElement)
   {
-    TokenRuleCollection result = [];
+    Collection<TokenRule> result = [];
 
     if (rulesElement == null)
       return result;

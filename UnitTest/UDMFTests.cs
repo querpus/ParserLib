@@ -14,11 +14,9 @@ public class UDMFTests
 
     //Load Spec
     Spec spec = Definition.UDMF;
-    TokenRuleCollection rules = [];
-    rules.AddRange(spec.TokenRules);
     TokenFactory factory = new(spec);
     TokenCollection result = [.. factory.Tokenize(input)];
-    TokenAssembler assembler = new([.. spec.GroupTokenRules], spec);
+    TokenAssembler assembler = new(spec);
     int count = result.Count;
     TokenAssemblyResult tar = assembler.Execute(result);
     int count2 = tar.Parents.Count;

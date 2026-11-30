@@ -5,7 +5,7 @@ namespace Parser.Ops.Text;
 /// <summary>Tokenizes a string or list of strings.</summary>
 public class TokenizeOperation : Operation
 {
-  protected TokenRuleCollection Rules { get; }
+  protected Collection<TokenRule> Rules { get; }
   public required string InputKey { get; init; }
   public required string OutputKey { get; init; }
   public string? Tokenizer { get; init; }
