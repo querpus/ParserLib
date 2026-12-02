@@ -19,8 +19,8 @@ public abstract class LoopOperation : Operation, IPlaceholderOperation
   /// <summary>The inner operations with the breaks and continues configured.</summary>
   protected IEnumerable<IOperation> InnerOperations => Operations.Select(item => item switch
   {
-    OperationBreak ob => new OperationBreak(CurrentIndex + 1, CursorKey),
-    OperationContinue oc => ContinueOp,
+    BreakOperation ob => new BreakOperation(CurrentIndex + 1, CursorKey),
+    ContinueOperation oc => ContinueOp,
     _ => item
   });
 

@@ -61,7 +61,7 @@ public sealed class XParser
   /// <summary>The current operation.</summary>
   public IOperation CurrentOp => ParsedOperations[OpIndex];
   /// <summary>The next operation.</summary>
-  public IOperation NextOp => (NextOpIndex == -1 || NextOpIndex >= OpCount) ? new OperationEnd() : ParsedOperations[NextOpIndex];
+  public IOperation NextOp => (NextOpIndex == -1 || NextOpIndex >= OpCount) ? new EndOperation() : ParsedOperations[NextOpIndex];
   /// <summary>Gets the file data as a list of bytes.</summary>
   public Spec LocalDefaultSpec =>
     Data?.HasData != true ? LibRef["unknown"] :
@@ -113,9 +113,9 @@ public sealed class XParser
     Collection<IOperation> result = [.. strategy.Operations];
     Collection<Action<XParser>> actions = [];
 
-    if (result.IsEmpty || result[^1] is not OperationEnd)
+    if (result.IsEmpty || result[^1] is not EndOperation)
     {
-      result.Add(new OperationEnd());
+      result.Add(new EndOperation());
     }
     else // Unpack all operations in main list
     {
@@ -272,7 +272,7 @@ public sealed class XParser
   public static (OpStatus, DataStore) ParseFile (Spec spec, string path)
   {
     XParser parser = new(spec);
-    OpStatus status = AtStart;
+    OpStatus status;
 
     parser.Data["file_path"] = path;
     if (spec.IsTextFile)

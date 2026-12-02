@@ -37,7 +37,7 @@ public class TokenRule
   }
   #endregion
   #region Static Generation
-  public static TokenRule[] CopyOfRuleSet (TokenRuleCollection rules)
+  public static TokenRule[] CopyOfRuleSet (IEnumerable<TokenRule> rules)
   {
     Collection<TokenRule> new_rules = [];
     rules ??= [];

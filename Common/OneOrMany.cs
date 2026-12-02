@@ -2,8 +2,12 @@
 
 namespace Common;
 
-public class OneOrMany<T> : IOneOrMany<T>
+/// <summary>This can represent a single object, no objects, or multiple objects.</summary>
+/// <typeparam name="T">The type of object.</typeparam>
+public class OneOrMany<T> () : IOneOrMany<T> where T : notnull
 {
+  public OneOrMany (T single) : this() => Value = single;
+  public OneOrMany (IEnumerable<T> multiple) : this() => Values = [.. multiple];
   protected Collection<T> Items { get; } = [];
   public T? Value
   {
@@ -34,8 +38,8 @@ public class OneOrMany<T> : IOneOrMany<T>
   public static implicit operator T? (OneOrMany<T> combo) => combo.Value;
   public static implicit operator ImmutableList<T>? (OneOrMany<T> combo) => [.. combo.Values];
 
-  public static implicit operator OneOrMany<T> (T single) => new() { Value = single };
-  public static implicit operator OneOrMany<T> (Collection<T> many) => new() { Values = many };
-  public static implicit operator OneOrMany<T> (T[] many) => new() { Values = many };
+  public static implicit operator OneOrMany<T> (T single) => new(single);
+  public static implicit operator OneOrMany<T> (Collection<T> many) => new(many);
+  public static implicit operator OneOrMany<T> (T[] many) => new(many);
 }
 

@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 using Specification.JSON;
 
 namespace UnitTest;
@@ -18,9 +20,11 @@ public class JSONTests
     }
     Assert.True(parser.Data.Keys.Count > 3);
   }
+  [StringSyntax("Json")]
+  private const string Json = "{'key':'value','key2':'value2'}";
 
   [Theory]
-  [InlineData(/*lang=json,strict*/ @"{""key"":""value"",""key2"":""value2""}")]
+  [InlineData(Json)]
   public void JSON_FunctionalTest2 (string content)
   {
     XParser parser = new();

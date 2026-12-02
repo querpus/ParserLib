@@ -13,8 +13,7 @@ public sealed class TokenFactory : ITokenizer<IToken>
   IEnumerable<IToken> ITokenizer<IToken>.Tokenize (string input) => Tokenize(input);
   IEnumerable<IToken> ITokenizer<IToken>.Tokens => Tokens;
   #region Private Fields
-  private const string Area = "TokenFactory";
-  private readonly TokenRuleCollection _rules = [];
+  private readonly Collection<TokenRule> _rules = [];
   private readonly TokenCollection _result = [];
   private TokenRule? _currentRule;
   private int _ruleIndex;
@@ -96,7 +95,6 @@ public sealed class TokenFactory : ITokenizer<IToken>
   private static RT GetMaskedType (RT type) => type.RemoveBitLong<RT>(RT.FlagBits);
   private int GetRuleGroupIndex (Match match)
   {
-    DebugIn(Area, "GetRuleGroupIndex");
     string num = match.Groups.
       AsReadOnly().
       First(static g => g.Name.StartsWith("_R", SCO) && g.Value.Length > 0).
@@ -106,7 +104,6 @@ public sealed class TokenFactory : ITokenizer<IToken>
     {
       Log(MC.Error, "GetRuleGroupIndex Returned -1", this);
     }
-    DebugOut();
     return result;
   }
   #endregion
@@ -135,21 +132,20 @@ public sealed class TokenFactory : ITokenizer<IToken>
   }
   private void StoreOther ()
   {
-    DebugIn(Area, "StoreOther");
     DebugLog("Storing remaining zones.");
     foreach (Pos applicant in CannotMatch.Inverse())
     {
-      DebugLog($"Section: {applicant} Found with no token.");
+      (int line, int col) = Input.Get2DPosition(applicant.Start);
+      Section section = new(applicant.Start, applicant.Length, Input);
+      DebugLog($"Section: '{section.Content}' Found uncaptured. (Line {line}, Col {col})");
       CannotMatch.Add(applicant.Start, applicant.Length);
       MakeAddToken(applicant);
     }
-    DebugOut();
   }
   /// <summary>Checks every unmatched section for a match, and if said section matches, adds the token.</summary>
   /// <remarks>This will NOT see anything but the unmatched section, so any lookaheads or lookbehinds will FAIL.</remarks>
   private void StoreExtra ()
   {
-    DebugIn(Area, "StoreExtra");
     DebugLog($"Storing remaining zones matching {RuleData}");
     foreach (Pos applicant in CannotMatch.Inverse())
     {
@@ -164,12 +160,10 @@ public sealed class TokenFactory : ITokenizer<IToken>
         }
       }
     }
-    DebugOut();
   }
   /// <summary>Exact (no regex) match, uses the rule's ignore case property, not the spec's one.</summary>
   private void ExactMatch ()
   {
-    DebugIn(Area, "ExactMatch");
     DebugLog("Token Exact starting, from input string.");
     int length = 0;
     if (RuleData.Length > 0)
@@ -194,11 +188,9 @@ public sealed class TokenFactory : ITokenizer<IToken>
       cursor = next + 1;
       next = Input.IndexOf(RuleData, cursor, IC);
     }
-    DebugOut();
   }
   private void RegexMatch ()
   {
-    DebugIn(Area, "RegexMatch");
     DebugLog("Token matching starting, from input string.");
     Regex regex = new(RuleData, IgnoreCase ? Spec.RxOpt | ROIC : Spec.RxOpt);
 
@@ -223,11 +215,9 @@ public sealed class TokenFactory : ITokenizer<IToken>
         CannotMatch.Add(rng);
       }
     }
-    DebugOut();
   }
   private void ErrorMatch ()
   {
-    DebugIn(Area, "ErrorMatch");
     DebugLog("Error matching starting, from input string.");
     Regex regex = new(RuleData, IgnoreCase ? Spec.RxOpt | ROIC : Spec.RxOpt);
 
@@ -250,7 +240,6 @@ public sealed class TokenFactory : ITokenizer<IToken>
     }
     if (failUponEnding)
       _ = Err.ThrowBadResult("You must correct the above listed errors to parse this file.");
-    DebugOut();
   }
   private Collection<(TokenRule Rule, int Index)> GetCompeteBlock ()
   {
@@ -272,7 +261,6 @@ public sealed class TokenFactory : ITokenizer<IToken>
   }
   private void RunCompete ()
   {
-    DebugIn(Area, "RunCompete");
     Log(MC.GreenInfo, "Running competition.", this);
     IEnumerable<(TokenRule Rule, int Index)> contestants = GetCompeteBlock();
     string regexPatterns = contestants.Select(r => GetRuleRegex(r.Rule, r.Index)).TextJoin("|");
@@ -291,13 +279,11 @@ public sealed class TokenFactory : ITokenizer<IToken>
       CannotMatch.Add(rng);
     }
     _ruleIndex = _ruleIndexAfterCompete > _ruleIndex ? _ruleIndexAfterCompete : _ruleIndex;
-    DebugOut();
   }
   #region Public Methods
   [MemberNotNull(nameof(CannotMatch))]
   public ImmutableList<IToken> Tokenize (string input)
   {
-    DebugIn(Area, "Produce");
     _result.Clear();
     CannotMatch = new(input);
     input.ThrowIfNull();
@@ -317,7 +303,6 @@ public sealed class TokenFactory : ITokenizer<IToken>
       }
       _result.SortByIndex();
     }
-    DebugOut();
     return [.. _result];
   }
   #endregion

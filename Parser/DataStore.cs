@@ -138,7 +138,6 @@ public sealed class DataStore
   }
   internal void Initialize<T> (T initial)
   {
-    DebugIn("DataStore", "Initialize");
     initial.ThrowIfNull();
     Save("initial", initial);
 
@@ -160,7 +159,6 @@ public sealed class DataStore
       Save("list", coll);
       Save("list_size", coll.Count);
     }
-    DebugOut();
   }
   public bool CanLoad ([NotNullWhen(true)] string? key) =>
     key is not null && _dict.ContainsKey(key) && _dict[key] != null;

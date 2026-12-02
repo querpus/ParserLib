@@ -4,7 +4,7 @@ namespace Parser.Ops;
 public sealed class ForEachOperation : LoopOperation
 {
   public required string ListKey { get; init; }
-  protected override IOperation ContinueOp => new OperationContinue(LoopIndex, 1, CursorKey);
+  protected override IOperation ContinueOp => new ContinueOperation(LoopIndex, 1, CursorKey);
   protected override IOperation StartLoop => new OperationCheckCount(CursorKey, CurrentIndex);
   protected override void Execute ()
   {

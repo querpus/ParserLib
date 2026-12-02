@@ -12,7 +12,6 @@ public class IPLCommandOperation : Operation
   /// <inheritdoc/>
   protected override void Execute ()
   {
-    DebugIn(nameof(IPLCommandOperation), nameof(Execute));
     Collection<CommandDataSet> newData = [];
     CommandDataSet? current = null;
     IPLPrinterMode mode = IPLPrinterMode.None;
@@ -145,6 +144,5 @@ public class IPLCommandOperation : Operation
       }
     }
     Data[OutputKey] = newData;
-    DebugOut();
   }
 }

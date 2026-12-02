@@ -71,6 +71,14 @@ public static class StringExtensions
   private static readonly FrozenSet<ReplaceNode> XMLReplaces = [("&", "&amp;"), ("\"", "&quot;"), ("'", "&apos;"), ("<", "&lt;"), (">", "&gt;")];
   extension(string s)
   {
+    public string FormatControlChars ()
+    {
+      foreach ((char Control, char Display) c in Chars.ReplaceList)
+      {
+        s = s.Replace(c.Control, c.Display);
+      }
+      return s;
+    }
     public bool IsAlphanumeric => s.All(item => item.IsAlphanumeric());
     public bool IsControl => s.All(item => item.IsCtrl);
     /// <summary>Checks to see if the string contains only whitespace.</summary>

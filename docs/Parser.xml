@@ -52,9 +52,7 @@
             <summary>Represents the start operation.</summary>
         </member>
         <member name="M:Parser.Condition.ParsedExpression.Evaluate(Parser.DataStore)">
-            <summary>
-            Evaluate the expression.
-            </summary>
+            <summary> Evaluate the expression. </summary>
             <param name="data">The <see cref="T:Parser.DataStore"/> reference.</param>
             <remarks>If the evaluation fails, it always returns <see langword="false"/>.</remarks>
         </member>
@@ -191,7 +189,15 @@
             <summary>Thrown when there is a problem parsing the file inferences.</summary>
         </member>
         <member name="T:Parser.Exceptions.InvalidDefinitionException">
-            <summary>Represents an exception that is thrown when an invalid parse type is passed to a generate operation.</summary>
+            <summary>Represents an exception that is thrown when there is an error parsing a Spec.</summary>
+        </member>
+        <member name="M:Parser.Exceptions.InvalidDefinitionException.#ctor">
+            <summary>Creates a generic error message.</summary>
+        </member>
+        <member name="M:Parser.Exceptions.InvalidDefinitionException.#ctor(System.String,System.Exception)">
+            <summary>Creates a specific error message and references another <see cref="T:System.Exception"/>.</summary>
+            <param name="message">The message to display.</param>
+            <param name="innerException">The inner <see cref="T:System.Exception"/>.</param>
         </member>
         <member name="T:Parser.Exceptions.OperationBadInputTypeException">
             <summary>Thrown when the operation expects a different type of input than what it was given.</summary>
@@ -354,6 +360,16 @@
         <member name="P:Parser.Ops.AddItemOperation.ParameterKeys">
             <summary>A dictionary of property names and data keys to pull their value from.</summary>
         </member>
+        <member name="P:Parser.Ops.BreakOperation.Null">
+            <summary>Created during parsing as a placeholder until unpacking.</summary>
+        </member>
+        <member name="P:Parser.Ops.BreakOperation.BreakTarget">
+            <summary>The position to break to.</summary>
+            <remarks>This will usually be the position after the original loop statement.</remarks>
+        </member>
+        <member name="P:Parser.Ops.BreakOperation.BreakCursor">
+            <summary>The key storing the cursor for the current loop.</summary>
+        </member>
         <member name="T:Parser.Ops.DebugPrintKeyOperation">
             <summary>Prints a key that implements <see cref="T:Common.IPrintable"/>.</summary>
             <remarks>If the key does not implement <see cref="T:Common.IPrintable"/>, nothing happens, and the operation returns <see cref="F:Parser.OpStatus.Skipped"/>.</remarks>
@@ -384,6 +400,12 @@
         </member>
         <member name="T:Parser.Ops.DivideOperation">
             <summary>Divides 2 integers to find the quotient.</summary>
+        </member>
+        <member name="T:Parser.Ops.EndOperation">
+            <summary>This operation ends the operation sequence with a success.</summary>
+        </member>
+        <member name="M:Parser.Ops.EndOperation.#ctor(System.Boolean)">
+            <summary>This operation ends the operation sequence with a success.</summary>
         </member>
         <member name="T:Parser.Ops.ForEachOperation">
             <summary>Iterates over the specified key, storing the current item in another key to be accessed.</summary>
@@ -484,16 +506,6 @@
             <exception cref="T:Parser.Exceptions.OperationException"></exception>
             <exception cref="T:Parser.Exceptions.OperationBadDefinitionException">Method was not overridden, or NoExecute was not set.</exception>
         </member>
-        <member name="P:Parser.Ops.OperationBreak.Null">
-            <summary>Created during parsing as a placeholder until unpacking.</summary>
-        </member>
-        <member name="P:Parser.Ops.OperationBreak.BreakTarget">
-            <summary>The position to break to.</summary>
-            <remarks>This will usually be the position after the original loop statement.</remarks>
-        </member>
-        <member name="P:Parser.Ops.OperationBreak.BreakCursor">
-            <summary>The key storing the cursor for the current loop.</summary>
-        </member>
         <member name="T:Parser.Ops.OperationCheckLoopCondition">
             <summary>This is placed at the start of a while loop.</summary>
             <param name="condition">The condition to check.</param>
@@ -505,12 +517,6 @@
             <param name="condition">The condition to check.</param>
             <param name="cursor_key">The key for the cursor.</param>
             <param name="break_target">The target index to break to.</param>
-        </member>
-        <member name="T:Parser.Ops.OperationEnd">
-            <summary>This operation ends the operation sequence with a success.</summary>
-        </member>
-        <member name="M:Parser.Ops.OperationEnd.#ctor(System.Boolean)">
-            <summary>This operation ends the operation sequence with a success.</summary>
         </member>
         <member name="T:Parser.Ops.OperationLabel">
             <summary>A label that can be referenced from a jump statement.</summary>
@@ -805,6 +811,12 @@
         </member>
         <member name="P:Parser.Spec.TokenRuleSet">
             <summary>A rule set for a capture tokenizer.</summary>
+        </member>
+        <member name="M:Parser.SpecInstructionParser.LoadSpecXML(System.String)">
+            <summary>Loads a spec as an XML document.</summary>
+            <param name="path">The path to the file.</param>
+            <returns>A list of <see cref="T:Parser.Spec"/> objects that were parsed.</returns>
+            <exception cref="T:System.IO.InvalidDataException"></exception>
         </member>
         <member name="T:Parser.Tokens.ChkToken">
             <summary>Builds a <see cref="T:Parser.Tokens.ChkToken"/> from a <see langword="string"/>.<br/>

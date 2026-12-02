@@ -184,7 +184,6 @@ public sealed class ComplexToken : IToken, IMultiToken
   }
   public string ToString (int indent)
   {
-    DebugIn("ComplexToken", "ToString");
     static string sp (int i) => new(' ', i);
     int spCount = indent + 2;
     string indent2 = $"{sp(spCount)}";
@@ -205,7 +204,6 @@ public sealed class ComplexToken : IToken, IMultiToken
 
       temp += $"\n{indent2}{kvp.Key} = {kvp.Value.ToString(spCount + 2)}";
     });
-    DebugOut();
     return temp;
   }
 

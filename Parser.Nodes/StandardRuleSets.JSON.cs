@@ -9,6 +9,7 @@ namespace Parser.Nodes;
 
 public static partial class StandardRuleSets
 {
+
   private static class JSON
   {
     [SS("regex")] public const string RxAfterKey = @"(?<=[:=]\s*)";

@@ -59,4 +59,17 @@ public static class Chars
   public const string QTs = "\"";
   #endregion
   public static readonly ImmutableList<string> NewLines = [CRLF, LFs, CRs, "\v"];
+
+  private static ReadOnlyCollection<char> ControlReplaceChars => [.. Iterate('\u0000', '\u001f'), '\u007f'];
+  private static ReadOnlyCollection<char> DisplayReplaceChars => [.. Iterate('␀', '␟'), '␡'];
+  public static ReadOnlyCollection<(char, char)> ReplaceList => [.. ControlReplaceChars.Zip(DisplayReplaceChars)];
+  public static ReadOnlyCollection<char> Iterate (char start, char end)
+  {
+    Collection<char> result = [];
+    for (char i = start; i <= end; i++)
+    {
+      result.Add(i);
+    }
+    return [.. result];
+  }
 }

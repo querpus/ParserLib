@@ -184,12 +184,12 @@ public static class OperationFactory
           InputKey = input_var,
           OutputKey = output_var
         },
-        "Terminate" => new OperationEnd(success.Like("false")),
+        "Terminate" => new EndOperation(success.Like("false")),
         // These are setup during unpacking, so they can be used as placeholders for
         // break/continue targets in loops and switches. They will be replaced with the
         // correct target index during unpacking.
-        "Break" => OperationBreak.Null,
-        "Continue" => OperationContinue.Null,
+        "Break" => BreakOperation.Null,
+        "Continue" => ContinueOperation.Null,
         "Switch" => new OperationSwitch
         {
           ConditionString = condition,

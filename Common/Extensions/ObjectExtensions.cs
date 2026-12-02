@@ -60,7 +60,9 @@ public static class ObjectExtensions
 
       _ => obj.ToString(),
     } ?? SE;
-    public string ToString (bool strip_special_chars) => (strip_special_chars ? obj?.ToString()?.Select(c => c.Display).ToString() : obj?.ToString()) ?? NullString;
+    public string ToString (bool strip_special_chars) =>
+      strip_special_chars ? obj?.ToString()?.FormatControlChars() ?? NullString : obj?.ToString() ?? NullString;
+
     public string DecodeAsEnum (Type enumType)
     {
       ANEx.ThrowIfNull(enumType);

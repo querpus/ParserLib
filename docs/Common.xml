@@ -903,6 +903,14 @@
             <summary>Reference to an empty <see langword="string"/>.</summary>
             <remarks>This one is a compile-time constant.</remarks>
         </member>
+        <member name="T:Common.OneOrMany`1">
+            <summary>This can represent a single object, no objects, or multiple objects.</summary>
+            <typeparam name="T">The type of object.</typeparam>
+        </member>
+        <member name="M:Common.OneOrMany`1.#ctor">
+            <summary>This can represent a single object, no objects, or multiple objects.</summary>
+            <typeparam name="T">The type of object.</typeparam>
+        </member>
         <member name="T:Common.Pos">
             <summary>A lightweight variant of section that holds a start position and a length for operating on a <see cref="T:System.Span`1"/>, <see cref="T:System.Memory`1"/> or <see langword="string"/>.</summary>
         </member>
@@ -1150,6 +1158,9 @@
         <member name="M:Common.RegExp.RegexExtensions.GroupCaptureCount(System.Text.RegularExpressions.Match,System.String)">
             <inheritdoc cref="M:Common.RegExp.RegexExtensions.&lt;G&gt;$D6B04C75D74BF86D0F6D307C4FF829EA.GroupCaptureCount(System.String)"/>
         </member>
+        <member name="M:Common.RegExp.RegexExtensions.ToSortedDictionary(System.Text.RegularExpressions.Match)">
+            <inheritdoc cref="M:Common.RegExp.RegexExtensions.&lt;G&gt;$D6B04C75D74BF86D0F6D307C4FF829EA.ToSortedDictionary"/>
+        </member>
         <member name="M:Common.RegExp.RegexExtensions.GetEnumerator(System.Text.RegularExpressions.MatchCollection)">
             <summary>Exposes the <see cref="T:System.Collections.Generic.IEnumerator`1"/> for <paramref name="mc"/>.</summary>
             <param name="mc">The <see cref="T:System.Text.RegularExpressions.MatchCollection"/> to enumerate.</param>
@@ -1166,6 +1177,10 @@
             <param name="group">The name of the group.</param>
             <returns>0 if the group does not exist, otherwise the number of captures in the group, with a minimum value of 1 if the group exists.</returns>
             <remarks>This implementation is case-insensitive.</remarks>
+        </member>
+        <member name="M:Common.RegExp.RegexExtensions.&lt;G&gt;$D6B04C75D74BF86D0F6D307C4FF829EA.ToSortedDictionary">
+            <summary>Creates a sorted dictionary from the match.</summary>
+            <returns>A <see cref="T:System.Collections.Generic.SortedDictionary`2"/>.</returns>
         </member>
         <member name="T:Common.RegExp.RegexStaticFunctions">
             <summary>Static functions to shorthand frequent definitions.</summary>

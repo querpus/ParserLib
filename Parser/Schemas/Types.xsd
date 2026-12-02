@@ -462,7 +462,7 @@ True by default.
         <xs:element name="ExtOperation">
           <xs:complexType>
             <xs:complexContent>
-              <xs:extension base="InputOutputType">
+              <xs:extension base="RequiredNameType">
                 <xs:sequence>
                   <xs:element name="Parameter" maxOccurs="unbounded">
                     <xs:complexType>
@@ -474,7 +474,7 @@ True by default.
                     </xs:complexType>
                   </xs:element>
                 </xs:sequence>
-                <xs:attribute name="name" use="required" type="NonEmptyTokenType"/>
+                <xs:attributeGroup ref="InputOutputGroup"/>
               </xs:extension>
             </xs:complexContent>
           </xs:complexType>
@@ -537,12 +537,15 @@ True by default.
             </xs:documentation>
           </xs:annotation>
         </xs:element>
-        <xs:element name="TokenAssemble" type="InputOutputType">
+        <xs:element name="TokenAssemble">
           <xs:annotation>
             <xs:documentation>
               Assembles tokens into ComplexTokens from basic tokens based on the GroupTokenRules.
             </xs:documentation>
           </xs:annotation>
+          <xs:complexType>
+            <xs:attributeGroup ref="InputOutputGroup"/>
+          </xs:complexType>
         </xs:element>
         <xs:element name="ReadData">
           <xs:complexType>
