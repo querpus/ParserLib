@@ -63,7 +63,13 @@ public static class SpecInstructionParser
         GroupTokenRules = ParseRules(specElement.Element(Ns + "GroupTokenRules")),
         //TokenCompatLookup = ParseTokenLookups(specElement.Element(Ns + "TokenLookups")),
         FileInferences = [InferenceNodeFactory.Produce(specElement.Element(Ns + "FileInferences"))],
-        Operations = [.. specElement.Element(Ns + "Instructions")?.Elements()?.Select(OperationFactory.Produce).Where(c => c is not null).Cast<IOperation>() ?? []]
+        Operations = [.. specElement.
+          Elements(Ns + "Strategy")?.
+          Where(s => s.Attribute("name")?.Value.Like("default") ?? true).
+          Elements()?.
+          Select(OperationFactory.Produce).
+          Where(c => c is not null).
+          Cast<IOperation>() ?? []]
       };
     }
   }

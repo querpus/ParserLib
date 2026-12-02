@@ -23,14 +23,14 @@
         <Data> n:Key x:Eq v:value </Data>
       </Rule>
     </GroupTokenRules>
-    <Instructions>
+    <Strategy name="default">
       <Label name="Start"/>
       <Tokenize input_var="text" output_var="tokens" tokenizer="xparser"/>
       <Print check_var="tokens"/>
       <TokenAssemble input_var="tokens" output_var="token_groups"/>
       <Print check_var="tokengroups"/>
       <Terminate success="true"/>
-    </Instructions>
+    </Strategy>
     <FileInferences initial="or">
       <Extension>ini</Extension>
       <Extension>vnc</Extension>

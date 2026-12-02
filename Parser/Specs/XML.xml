@@ -50,13 +50,13 @@
         <Data>d:ElementStart va:ValidContent x:ElementEnd</Data>
       </Rule>
     </GroupTokenRules>
-    <Instructions>
+    <Strategy name="default">
       <Tokenize input_var="text" output_var="tokens" tokenizer="XParser"/>
       <Print check_var="tokens"/>
       <TokenAssemble input_var="tokens" output_var="token_groups"/>
       <Print check_var="token_groups"/>
       <Terminate success="true"/>
-    </Instructions>
+    </Strategy>
     <FileInferences initial="or">
       <Extension>xml</Extension>
       <Extension>xaml</Extension>

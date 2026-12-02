@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Definition xmlns="Parser/Spec" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="Parser\Spec ..\Schemas\Spec.xsd">
   <Spec name="sample" type="text">
-    <Instructions>
+    <Strategy name="default">
       <Label name="Start"/>
       <If condition="exists[d] == {true}">
         <GotoLabel name="Start"/>
       </If>
       <Terminate success="true"/>
-    </Instructions>
+    </Strategy>
   </Spec>
   <Spec name="wad_test" type="bytes">
-    <Instructions>
+    <Strategy name="default">
       <Tokenize input_var="text" output_var="tokens" tokenizer="XParser"/>
       <Label name="Start"/>
       <MakeCursor cursor_var="current_pos" position="0"/>
@@ -44,7 +44,7 @@
         </Default>
       </Switch>-->
       <Terminate success="true"/>
-    </Instructions>
+    </Strategy>
     <FileInferences initial="and">
       <Extension>wad</Extension>
       <Or>
