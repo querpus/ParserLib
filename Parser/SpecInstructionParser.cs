@@ -40,7 +40,7 @@ public static class SpecInstructionParser
     {
       yield return new Spec
       {
-        Name = GetRequiredString(specElement, "Name"),
+        Name = GetRequiredString(specElement, "name"),
         IsTextFile = GetBool(specElement, "TextFile"),
         RxOpt = ParseRegex(specElement.Element(Ns + "RegexOptions")?.Value ?? ""),
         DefaultRuleSet = ParseRuleTypes(specElement.Element(Ns + "DefaultRuleSet")?.Value ?? ""),
@@ -53,7 +53,7 @@ public static class SpecInstructionParser
     }
   }
   private static string GetRequiredString (XElement parent, string name) =>
-    parent.Element(Ns + name)?.Value.Trim()
+    parent.Attribute(name)?.Value.Trim()
         ?? throw new InvalidDataException($"Missing required element '{name}'.");
 
   private static bool GetBool (XElement parent, string name, bool defaultIfAbsent = false, bool defaultIfEmpty = true)

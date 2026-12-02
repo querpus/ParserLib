@@ -734,7 +734,7 @@ True by default.
     <xs:attribute name="tokentype" type="xs:token"/>
     <xs:attribute name="class" type="xs:token"/>
     <xs:attribute name="class_type_params" type="xs:normalizedString"/>
-  </xs:attributeGroup>-->
+  </xs:attributeGroup>
   <xs:attributeGroup name="DataReadLengthAttrGroup">
     <xs:attribute name="length" type="DataReadLength">
       <xs:annotation>
