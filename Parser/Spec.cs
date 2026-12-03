@@ -61,8 +61,12 @@ public class Spec : IHasTokenRuleSet, IHasNodeRuleSet, ISerializable
     spec_root.Children.Add(inferences);
     spec_root.Children.Add(token_lookups);
 
-    XMLContentNode attr_value_textfile = new() { Content = IsTextFile.ToString() };
+    XMLContentNode attr_value_spectype = new() { Content = IsTextFile ? "text" : "bytes" };
     XMLContentNode attr_value_ignorecase = new() { Content = (SC == SCOIC).ToString() };
+    XMLContentNode attr_value_name = new() { Content = Name };
+
+    spec_root.Attributes.Add("type", attr_value_spectype);
+    spec_root.Attributes.Add("name", attr_value_name);
 
     foreach (var rule in TokenRules)
     {

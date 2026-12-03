@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Definition xmlns="Parser/Spec" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="Parser\Spec ..\Schemas\Spec.xsd">
   <Spec type="bytes" name="wad">
-    <Instructions>
+    <Strategy name="default">
       <MakeCursor cursor_var="current_pos" content_var="bytes" position="0"/>
       <ReadData output_var="file_id" type="text" length="4" cursor_var="current_pos"/>
       <ReadData output_var="numlumps" type="int" cursor_var="current_pos"/>
@@ -20,7 +20,7 @@
         </AddItem>
       </ForCount>
       <Terminate success="true"/>
-    </Instructions>
+    </Strategy>
     <FileInferences initial="and">
       <Extension>wad</Extension>
       <Or>

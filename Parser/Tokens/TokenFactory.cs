@@ -76,7 +76,6 @@ public sealed class TokenFactory : ITokenizer<IToken>
   #endregion
   #region Private Logging Methods
   private void DebugLog (string msg) => Log(MC.Debug, msg, this);
-  private void WarnLog (string msg) => Log(MC.Warning, msg, this);
   #endregion
   #region Private Static Methods
   private static string GetRuleRegex (TokenRule rule, int index)
@@ -234,7 +233,7 @@ public sealed class TokenFactory : ITokenizer<IToken>
       (int err_line, int err_col) = Input.Get2DPosition(error_pos);
       //string[] lines = Input.Split('\n');
       //int line_max = lines.Length;
-      WarnLog($"Error at line {err_line}, column {err_col}.");
+      Log(MC.Warning, $"Error at line {err_line}, column {err_col}.", this);
       ErrorPlacement err = new() { Error = match, Text = Input };
       err.WriteError();
     }
@@ -282,7 +281,7 @@ public sealed class TokenFactory : ITokenizer<IToken>
   }
   #region Public Methods
   [MemberNotNull(nameof(CannotMatch))]
-  public ImmutableList<IToken> Tokenize (string input)
+  public IEnumerable<IToken> Tokenize (string input)
   {
     _result.Clear();
     CannotMatch = new(input);
@@ -298,8 +297,8 @@ public sealed class TokenFactory : ITokenizer<IToken>
       }
       catch (OperationException e)
       {
-        Log(MsgClass.Error, e.Message, this);
-        throw new OperationException("Error found.", e);
+        Log(MC.Error, e.Message, this);
+        throw;
       }
       _result.SortByIndex();
     }
