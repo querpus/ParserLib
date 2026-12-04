@@ -13,7 +13,7 @@ namespace Parser;
 public class Spec : IHasTokenRuleSet, IHasNodeRuleSet, ISerializable
 {
   /// <summary>The name of this Spec.</summary>
-  [XmlElement(DataType = "string", Order = 1)]
+  [XmlAttribute(DataType = "string", AttributeName = "name")]
   public required string Name { get; init; }
   /// <summary>An <see cref="OperationStrategy"/> of <see cref="IOperation"/> objects that are executed in order to produce the result.</summary>
   public OperationStrategy Operations { get; init; } = [];

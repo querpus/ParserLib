@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Definition xmlns="Parser/Spec" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="Parser\Spec ..\Schemas\Spec.xsd">
   <Spec name="ini" type="text" ignore_case="true">
-    <TokenRules RegexDotMatchesNewline="false">
+    <TokenRules default_rule="CaseInsensitive MultiLine">
       <Rule type="TokenComment">
         <Data> ;.* </Data>
       </Rule>
