@@ -280,6 +280,75 @@
       <xs:enumeration value=""/>
     </xs:restriction>
   </xs:simpleType>
+  <xs:simpleType name="DataReadType">
+    <xs:restriction base="NonEmptyTokenType">
+      <xs:enumeration value="binary">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of bytes, stored internally as a Memory&lt;byte&gt; object.
+            If the length attribute is not defined, it reads until the cursor reaches the end.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="string">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of charcters, stored internally as a string.
+            If the length attribute is not defined, it reads until the cursor reaches the end.
+            If the encoding attribute is not defined, it uses ASCII by default.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="text">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of charcters, stored internally as a string.
+            If the length attribute is not defined, it reads until the cursor reaches the end.
+            If the encoding attribute is not defined, it uses ASCII by default.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="int">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of 4 bytes, stored internally as an int.
+            If the endian attribute is not defined, this uses little-endian order.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="long">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of 8 bytes, stored internally as a long integer (64 bit).
+            If the endian attribute is not defined, this uses little-endian order.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="int64">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of 8 bytes, stored internally as a long integer (64 bit).
+            If the endian attribute is not defined, this uses little-endian order.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="short">
+        <xs:annotation>
+          <xs:documentation>
+            Reads 2 bytes, stored internally as a short integer.
+            If the endian attribute is not defined, this uses little-endian order.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="byte">
+        <xs:annotation>
+          <xs:documentation>
+            Reads 1 byte, stored internally as an unsigned byte.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
   <!-- Groups TODO: Finish Documentation -->
   <xs:group name="IfGroup">
     <xs:sequence>
@@ -507,12 +576,19 @@ True by default.
             <xs:attributeGroup ref="PositionAttrGroup"/>
           </xs:complexType>
         </xs:element>
-        <xs:element name="Tokenize" type="TokenizeType">
+        <xs:element name="Tokenize">
           <xs:annotation>
             <xs:documentation>
               Tokenizes the string(s) in input_var and stores the resulting tokens in output_var as a TokenCollection.
             </xs:documentation>
           </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Rules" type="TokenRuleList"/>
+            </xs:sequence>
+            <xs:attributeGroup ref="InputOutputGroup"/>
+            <xs:attribute name="tokenizer" use="required" type="TokenizerType"/>
+          </xs:complexType>
         </xs:element>
         <xs:element name="TokenAssemble">
           <xs:annotation>
@@ -637,9 +713,7 @@ True by default.
     <xs:sequence>
       <xs:element name="Rule" type="TokenRuleDef" maxOccurs="unbounded" minOccurs="0"/>
     </xs:sequence>
-    <xs:attribute name="RegexDotMatchesNewline" type="xs:boolean" use="optional"/>
-    <xs:attribute name="RegexMultiLine" type="xs:boolean" use="optional"/>
-    <xs:attribute name="RegexRightToLeft" type="xs:boolean" use="optional"/>
+    <xs:attribute name="default_rule" type="TokenRuleTypeList" use="optional"/>
   </xs:complexType>
   <xs:complexType name="GroupRuleList">
     <xs:sequence>
@@ -728,81 +802,12 @@ Referenced data should be an integer equal to or greater than 0.
     </xs:attribute>
   </xs:attributeGroup>
   <xs:attributeGroup name="DataTypeAttrGroup">
-    <xs:attribute name="type" use="required">
+    <xs:attribute name="type" use="required" type="DataReadType">
       <xs:annotation>
         <xs:documentation>
           The type of data.
         </xs:documentation>
       </xs:annotation>
-      <xs:simpleType>
-        <xs:restriction base="NonEmptyTokenType">
-          <xs:enumeration value="binary">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of bytes, stored internally as a Memory&lt;byte&gt; object.
-                If the length attribute is not defined, it reads until the cursor reaches the end.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="string">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of charcters, stored internally as a string.
-                If the length attribute is not defined, it reads until the cursor reaches the end.
-                If the encoding attribute is not defined, it uses ASCII by default.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="text">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of charcters, stored internally as a string.
-                If the length attribute is not defined, it reads until the cursor reaches the end.
-                If the encoding attribute is not defined, it uses ASCII by default.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="int">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of 4 bytes, stored internally as an int.
-                If the endian attribute is not defined, this uses little-endian order.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="long">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of 8 bytes, stored internally as a long integer (64 bit).
-                If the endian attribute is not defined, this uses little-endian order.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="int64">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of 8 bytes, stored internally as a long integer (64 bit).
-                If the endian attribute is not defined, this uses little-endian order.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="short">
-            <xs:annotation>
-              <xs:documentation>
-                Reads 2 bytes, stored internally as a short integer.
-                If the endian attribute is not defined, this uses little-endian order.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="byte">
-            <xs:annotation>
-              <xs:documentation>
-                Reads 1 byte, stored internally as an unsigned byte.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-        </xs:restriction>
-      </xs:simpleType>
     </xs:attribute>
   </xs:attributeGroup>
   <xs:attributeGroup name="ConditionAttrGroupReq">
