@@ -507,12 +507,19 @@ True by default.
             <xs:attributeGroup ref="PositionAttrGroup"/>
           </xs:complexType>
         </xs:element>
-        <xs:element name="Tokenize" type="TokenizeType">
+        <xs:element name="Tokenize">
           <xs:annotation>
             <xs:documentation>
               Tokenizes the string(s) in input_var and stores the resulting tokens in output_var as a TokenCollection.
             </xs:documentation>
           </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Rules" type="TokenRuleList"/>
+            </xs:sequence>
+            <xs:attributeGroup ref="InputOutputGroup"/>
+            <xs:attribute name="tokenizer" use="required" type="TokenizerType"/>
+          </xs:complexType>
         </xs:element>
         <xs:element name="TokenAssemble">
           <xs:annotation>
@@ -637,9 +644,7 @@ True by default.
     <xs:sequence>
       <xs:element name="Rule" type="TokenRuleDef" maxOccurs="unbounded" minOccurs="0"/>
     </xs:sequence>
-    <xs:attribute name="RegexDotMatchesNewline" type="xs:boolean" use="optional"/>
-    <xs:attribute name="RegexMultiLine" type="xs:boolean" use="optional"/>
-    <xs:attribute name="RegexRightToLeft" type="xs:boolean" use="optional"/>
+    <xs:attribute name="default_rule" type="RegexOptionListType" use="optional"/>
   </xs:complexType>
   <xs:complexType name="GroupRuleList">
     <xs:sequence>

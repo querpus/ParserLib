@@ -16,13 +16,6 @@
               <xs:element name="TokenRules" type="TokenRuleList" minOccurs="0" maxOccurs="1"/>
               <xs:element name="GroupTokenRules" type="GroupRuleList" minOccurs="0" maxOccurs="1"/>
               <xs:element name="TokenLookups" type="TokenLookupsType" minOccurs="0" maxOccurs="1"/>
-              <xs:element name="DefaultRuleSet" type="TokenRuleTypeList" minOccurs="0" maxOccurs="1">
-                <xs:annotation>
-                  <xs:documentation>
-                    This specifies the default rule options applied to every token rule. This does not affect group rules.
-                  </xs:documentation>
-                </xs:annotation>
-              </xs:element>
               <xs:element name="Strategy" minOccurs="1" type="NamedInnerInstructionSet" maxOccurs="unbounded">
                 <xs:annotation>
                   <xs:documentation>

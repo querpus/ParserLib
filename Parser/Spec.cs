@@ -67,6 +67,7 @@ public class Spec : IHasTokenRuleSet, IHasNodeRuleSet, ISerializable
 
     spec_root.Attributes.Add("type", attr_value_spectype);
     spec_root.Attributes.Add("name", attr_value_name);
+    spec_root.Attributes.Add("ignore_case", attr_value_ignorecase);
 
     foreach (var rule in TokenRules)
     {
