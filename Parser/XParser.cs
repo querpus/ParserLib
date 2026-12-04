@@ -134,6 +134,8 @@ public sealed class XParser
             Log(MsgClass.Debug, $"Operation Group Expanded From {oldCount} to {newCount}.", nameof(XParser));
         }
       }
+
+      result.OfType<IValidateOperation>().Foreach(static a => a.Validate());
     }
     return (result, actions);
   }
@@ -178,7 +180,7 @@ public sealed class XParser
   [MemberNotNull(nameof(Data), nameof(Spec))]
   private void InitializeParser (Spec spec)
   {
-    Data = new() { Parser = this };
+    Data = new();
     Spec = spec;
 
     ApplyState(State.Initialize(spec.Operations));
@@ -259,17 +261,22 @@ public sealed class XParser
   /// <param name="data">The data to pass to the parser.</param>
   /// <typeparam name="TData">The type of data to pass to the parser.</typeparam>
   /// <returns>The <see cref="OpStatus"/> representing the result.</returns>
-  public OpStatus ParseData<TData> (Spec spec, TData data)
+  public static (OpStatus Status, DataStore Data) ParseData<TData> (Spec spec, TData data)
   {
-    InitializeParser(spec);
-    InitializeData(data);
-    return ParseLoop();
+    XParser parser = new(spec);
+    OpStatus status;
+
+    parser.InitializeParser(spec);
+    parser.InitializeData(data);
+
+    status = parser.ParseLoop();
+    return (status, parser.Data);
   }
   /// <summary>Parses the specified file based on the spec assigned to this <see cref="XParser"/> object.</summary>
   /// <param name="spec">The spec to use.</param>
   /// <param name="path">The path to the file to parse.</param>
   /// <returns>The <see cref="OpStatus"/> representing the result.</returns>
-  public static (OpStatus, DataStore) ParseFile (Spec spec, string path)
+  public static (OpStatus Status, DataStore Data) ParseFile (Spec spec, string path)
   {
     XParser parser = new(spec);
     OpStatus status;
@@ -339,7 +346,6 @@ public sealed class XParser
       Log(MsgClass.Prompt, "Enter a command to analyze parser state.", this);
       promptUser();
 
-      checkPrompt("quit", "are you sure? (y/n)", user => _ = user.Like("y") ? throw new QuitException() : "no quit");
       checkAction("data", Data.ToString(), data => Log(MsgClass.Debug, data, this));
       checkPrompt("print", "Enter the key to display.", obj =>
       {
@@ -357,6 +363,7 @@ public sealed class XParser
       });
       checkAction("show next", $"Next Operation: {NextOpIndex} : {NextOp}", data => Log(MsgClass.Debug, data, this));
       checkPrompt("data in", "Enter the key to display.", _ => Log(MsgClass.Debug, $"[{userInput}] = {(Data.TryLoad(userInput, out object? data) ? data : "<Load Failure>")}", this));
-    } while (!userInput.EqualsAny(SCOIC, [.. allow_continue]) || userInput.IsNotEmpty);
+    }
+    while (!userInput.EqualsAny(SCOIC, [.. allow_continue]));
   }
 }

@@ -48,11 +48,10 @@ public class ParserTests
         ]
     };
 
-    XParser textParser = new();
-    OpStatus status = textParser.ParseData(spec, initial_string);
+    (OpStatus status, DataStore data) = XParser.ParseData(spec, initial_string);
     Assert.True(status.IsPass);
-    Assert.Equivalent(initial_string, textParser.Data["test_key"].AsCollection()[0]);
-    Assert.Equivalent("", textParser.Data["out_key"]);
+    Assert.Equivalent(initial_string, data["test_key"].AsCollection()[0]);
+    Assert.Equivalent("", data["out_key"]);
   }
 
   [Theory]

@@ -11,14 +11,13 @@ public class JSONTests
   public void JSON_FunctionalTest (string file)
   {
     string content = File.ReadAllText(Helper.GitDir + file);
-    XParser parser = new();
-    OpStatus result = parser.ParseData(Definition.Spec, content);
+    (OpStatus status, DataStore data) = XParser.ParseData(Definition.Spec, content);
 
-    if (result is not OpStatus.Pass and not OpStatus.EndCommand)
+    if (status.IsFail)
     {
-      Assert.Fail("Operation not Pass or EndCommand");
+      Assert.Fail("Operation failed");
     }
-    Assert.True(parser.Data.Keys.Count > 3);
+    Assert.True(data.Keys.Count > 3);
   }
   [StringSyntax("Json")]
   private const string Json = "{'key':'value','key2':'value2'}";
@@ -27,13 +26,12 @@ public class JSONTests
   [InlineData(Json)]
   public void JSON_FunctionalTest2 (string content)
   {
-    XParser parser = new();
-    OpStatus result = parser.ParseData(Definition.Spec, content);
+    (OpStatus status, DataStore data) = XParser.ParseData(Definition.Spec, content);
 
-    if (result is not OpStatus.Pass and not OpStatus.EndCommand)
+    if (status.IsFail)
     {
-      Assert.Fail("Operation not Pass or EndCommand");
+      Assert.Fail("Operation failed");
     }
-    Assert.True(parser.Data.Keys.Count > 3);
+    Assert.True(data.Keys.Count > 3);
   }
 }

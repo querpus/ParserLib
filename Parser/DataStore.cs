@@ -14,8 +14,6 @@ namespace Parser;
 public sealed class DataStore
 {
   private readonly Dictionary<string, object> _dict = [];
-  /// <summary>A reference to the parser containting this data.</summary>
-  public required XParser Parser { get; init; }
   /// <summary>Gets a value indicating whether the collection contains any elements.</summary>
   public bool HasData => Count > 0;
   /// <summary>Gets the number of elements contained in the collection.</summary>
@@ -46,7 +44,7 @@ public sealed class DataStore
   [NotNull]
   public object this[string? key]
   {
-    get => key is null ? null! : LoadOrFail(key);
+    get => key is null ? Err.ThrowNoVar("<null>") : LoadOrFail(key);
     set
     {
       key.ThrowIfNull();
@@ -72,10 +70,8 @@ public sealed class DataStore
   /// <param name="key">The key to load.</param>
   /// <returns>The value of the key.</returns>
   /// <exception cref="OperationNoSuchVarException">The key is not present in the <see cref="DataStore"/>.</exception>
-  internal object LoadOrFail (string key) => TryLoad(key, out object? value) ? value : Err.ThrowNoVar(key);
-  internal T LoadOrFail<T> (string key) => TryLoad(key, out T? value) ? value : Err.ThrowNoVar(key);
-  internal object? LoadIfAble (string key) => TryLoad(key, out object? value) ? value : null;
-  internal T? LoadIfAble<T> (string key) => TryLoad(key, out T? value) ? value : default;
+  private object LoadOrFail (string key) => TryLoad(key, out object? value) ? value : Err.ThrowNoVar(key);
+  private object? LoadIfAble (string key) => TryLoad(key, out object? value) ? value : null;
 
   public override string ToString ()
   {
@@ -159,6 +155,10 @@ public sealed class DataStore
       Save("list", coll);
       Save("list_size", coll.Count);
     }
+    else
+    {
+      Log(MsgClass.Warning, "Initialization of an unknown object.", this);
+    }
   }
   public bool CanLoad ([NotNullWhen(true)] string? key) =>
     key is not null && _dict.ContainsKey(key) && _dict[key] != null;
@@ -181,11 +181,6 @@ public sealed class DataStore
   {
     data = CanLoad<IEnumerable<T>>(key) ? this[key] as IEnumerable<T> : null;
     return data is not null;
-  }
-  public void Save<T> ([NotNull] string key, object data, DM mode = DM.Overwrite)
-  {
-    if (!DoSave<T>(key, data, mode))
-      throw new OperationException("DATA NOT SAVED");
   }
   public int GetCountOfKey (string key) =>
     !CanLoad(key) ? 0 :

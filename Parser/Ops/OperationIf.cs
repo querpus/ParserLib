@@ -2,7 +2,7 @@ using Parser.Condition;
 
 namespace Parser.Ops;
 
-public class OperationIf : Operation
+public class IfOperation : Operation
 {
   public Collection<IfBlockConditional> Options { get; init; } = [];
 

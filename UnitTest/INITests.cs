@@ -1,3 +1,5 @@
+using System;
+
 using Specification.INI;
 
 namespace UnitTest;
@@ -14,34 +16,45 @@ public class INITests
   }
 
   [Theory]
-  [InlineData(Helper.Default)]
-  public void ParserInit (string file)
+  [InlineData(Helper.Default, "ini")]
+  public void ParserInit (string file, string spec_key)
   {
+    var lib = Library.InitializeLibrary(AppDomain.CurrentDomain);
     string file_text = File.ReadAllText(Helper.GitDir + file);
-    XParser parser = new(Definition.Spec);
-    parser.SetInput(file_text);
-    Assert.True(parser.ParseData(Definition.Spec, file_text).IsPass);
-    Assert.NotNull(parser.Result);
+    Spec spec = lib[spec_key];
+
+    (OpStatus status, DataStore data) = XParser.ParseData(spec, file_text);
+
+    Assert.True(status.IsPass);
+    Assert.NotNull(data["result"]);
   }
 
   [Theory]
-  [InlineData(Helper.Default)]
-  public void ParserTypeInit (string file)
+  [InlineData(Helper.Default, "ini")]
+  public void ParserTypeInit (string file, string spec_key)
   {
+    var lib = Library.InitializeLibrary(AppDomain.CurrentDomain);
     string file_text = File.ReadAllText(Helper.GitDir + file);
-    XParser parser = new();
-    Assert.True(parser.ParseData(Definition.Spec, file_text).IsPass);
-    _ = Assert.IsType<INIDocument>(parser.Result);
+    Spec spec = lib[spec_key];
+
+    (OpStatus status, DataStore data) = XParser.ParseData(spec, file_text);
+
+    Assert.True(status.IsPass);
+    _ = Assert.IsType<INIDocument>(data["result"]);
   }
 
   [Theory]
-  [InlineData(Helper.Default)]
-  public void ParserTypeInit_Sections (string file)
+  [InlineData(Helper.Default, "ini")]
+  public void ParserTypeInit_Sections (string file, string spec_key)
   {
+    var lib = Library.InitializeLibrary(AppDomain.CurrentDomain);
     string file_text = File.ReadAllText(Helper.GitDir + file);
-    XParser parser = new();
-    Assert.True(parser.ParseData(Definition.Spec, file_text).IsPass);
-    INIDocument doc = Assert.IsType<INIDocument>(parser.Result);
+    Spec spec = lib[spec_key];
+
+    (OpStatus status, DataStore data) = XParser.ParseData(spec, file_text);
+
+    Assert.True(status.IsPass);
+    INIDocument doc = Assert.IsType<INIDocument>(data["result"]);
     Assert.Equal(2, doc.Count);
   }
 }

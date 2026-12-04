@@ -83,11 +83,34 @@ public abstract class Operation : IOperation
 
     if (!NoExecution)
     {
-      Execute();
+      try
+      {
+        Execute();
+      }
+      catch (Exception) when (ContinueOnFail)
+      {
+        Log(MsgClass.Warning, $"Failure overriden by {this.TypeName}. (ContinueOnFail = true)", this);
 
+        if (!Status.IsFail)
+        {
+          Status = OpStatus.FailOverride;
+        }
+      }
       if (Status is OpStatus.AtStart)
         Log(MsgClass.Warning, $"Status was not defined in operation {this.TypeName}.", this);
     }
+    else
+    {
+      Status = OpStatus.NoExecute;
+    }
+
+    if (Status.IsFail)
+    {
+      Status = ContinueOnFail
+        ? OpStatus.FailOverride
+        : throw new OperationException($"Operation {this.TypeName} failed with status {Status}.");
+    }
+
     return Status;
   }
   /// <summary>

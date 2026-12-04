@@ -48,7 +48,7 @@ public static class OperationFactory
   private static Dictionary<string, string> GetValueList (XElement? parent = null) => [.. parent?.Elements().Select(i => new KeyValuePair<string, string>(i.Attribute("name")?.Value ?? SE, i.Attribute("content_var")?.Value ?? SE)) ?? []];
   //private static IEnumerable<XElement> GetElems (XElement? parent = null) => parent?.Elements() ?? [];
   private static IEnumerable<XElement> GetElems (string name, XElement? parent = null) => parent?.Elements(NS + name) ?? [];
-  private static readonly Dictionary<int, OperationIf?> IfDictionary = new() { [0] = null };
+  private static readonly Dictionary<int, IfOperation?> IfDictionary = new() { [0] = null };
   private static int IfDepth;
   public static IOperation? Produce (XElement? element)
   {
@@ -101,14 +101,14 @@ public static class OperationFactory
       if (lname is "If")
       {
         IfBlockConditional section = GetIfOption(element);
-        OperationIf block = new() { Options = [section] };
+        IfOperation block = new() { Options = [section] };
         IfDictionary[IfDepth] = block;
         return block;
       }
 
       if (lname is "ElseIf")
       {
-        OperationIf? @if = IfDictionary[IfDepth] ?? throw Err.ThrowBadDef("ElseIf block without preceding If block.");
+        IfOperation? @if = IfDictionary[IfDepth] ?? throw Err.ThrowBadDef("ElseIf block without preceding If block.");
         IfBlockConditional section = GetIfOption(element);
         @if.Options.Add(section);
         return null;
@@ -116,7 +116,7 @@ public static class OperationFactory
 
       if (lname is "Else")
       {
-        OperationIf? @if = IfDictionary[IfDepth] ?? throw Err.ThrowBadDef("ElseIf block without preceding If block.");
+        IfOperation? @if = IfDictionary[IfDepth] ?? throw Err.ThrowBadDef("ElseIf block without preceding If block.");
         IfBlockConditional section = GetIfOption(element);
         @if.Options.Add(section);
         _ = IfDictionary.Remove(IfDepth);

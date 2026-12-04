@@ -24,9 +24,9 @@ public enum OpStatus
   ConditionFail = 32,
   /// <summary>The loop was exited.</summary>
   LoopBreak = 64,
-  /// <summary>The loop advanced to the next iteration.</summary>
-  /// <remarks>This is set by <see cref="ForCountOperation"/>, <see cref="ForEachOperation"/>, and <see cref="WhileOperation"/> loops.</remarks>
-  LoopContinue = 128,
+  /// <summary>The operation does not have an execute step.</summary>
+  /// <remarks>This is set by operations that specify the <see cref="IOperation.NoExecution"/> flag.</remarks>
+  NoExecute = 128,
   /// <summary>A generic failure status that indicates an operation has failed.</summary>
   /// <remarks>Caused by a generic <see cref="OperationException"/>.</remarks>
   Fail = 256,

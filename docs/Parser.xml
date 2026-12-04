@@ -94,9 +94,6 @@
             </summary>
             <remarks>Any string may be used as a key.</remarks>
         </member>
-        <member name="P:Parser.DataStore.Parser">
-            <summary>A reference to the parser containting this data.</summary>
-        </member>
         <member name="P:Parser.DataStore.HasData">
             <summary>Gets a value indicating whether the collection contains any elements.</summary>
         </member>
@@ -293,9 +290,9 @@
         <member name="F:Parser.OpStatus.LoopBreak">
             <summary>The loop was exited.</summary>
         </member>
-        <member name="F:Parser.OpStatus.LoopContinue">
-            <summary>The loop advanced to the next iteration.</summary>
-            <remarks>This is set by <see cref="T:Parser.Ops.ForCountOperation"/>, <see cref="T:Parser.Ops.ForEachOperation"/>, and <see cref="T:Parser.Ops.WhileOperation"/> loops.</remarks>
+        <member name="F:Parser.OpStatus.NoExecute">
+            <summary>The operation does not have an execute step.</summary>
+            <remarks>This is set by operations that specify the <see cref="P:Parser.Ops.IOperation.NoExecution"/> flag.</remarks>
         </member>
         <member name="F:Parser.OpStatus.Fail">
             <summary>A generic failure status that indicates an operation has failed.</summary>
@@ -432,6 +429,12 @@
             <param name="cont">Specifies that the operation should not stop the parser upon failure.</param>
             <param name="skip">Specifies that the operation should be skipped.</param>
         </member>
+        <member name="T:Parser.Ops.IValidateOperation">
+            <summary>The interface for having an operation validate itself when the strategy is loaded.</summary>
+        </member>
+        <member name="M:Parser.Ops.IValidateOperation.Validate">
+            <summary>This does not return if validation fails.</summary>
+        </member>
         <member name="T:Parser.Ops.IPlaceholderOperation">
             <summary>For operations that require some work by the parser before they can be iterated through.</summary>
         </member>
@@ -446,6 +449,10 @@
             <summary>Checks if the operation properly unpacked.</summary>
             <returns>Returns if the operation unpacked correctly, otherwise it will throw a <see  cref="T:Parser.Exceptions.OperationUnpackingException"/>.</returns>
             <exception cref="T:Parser.Exceptions.OperationUnpackingException">The operation did not unpack correctly.</exception>
+        </member>
+        <member name="T:Parser.Ops.JumpOperation">
+            <summary>A Jump operation. One of the target properties must be set.</summary>
+            <remarks>You cannot end the strategy by jumping to target index -1.</remarks>
         </member>
         <member name="P:Parser.Ops.LoopOperation.CursorKey">
             <summary>The key name to store this loop operation's <see cref="T:Parser.CursorData"/>.</summary>

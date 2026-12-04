@@ -8,13 +8,12 @@ public class IPLTests
   [InlineData("<STX><ESC>P;<ESC>C;E3;F3;<ETX>\n<STX>H2;o200,399;c20;l2;w2;d3,string me;<ETX>")]
   public void IPL_ParseTest (string initial_string)
   {
-    XParser parser = new();
-    OpStatus status = parser.ParseData(Definition.Spec, initial_string);
+    (OpStatus status, DataStore data) = XParser.ParseData(Definition.Spec, initial_string);
     Assert.False(status.IsFail, "Status was a failure condition.");
-    Assert.Contains("initial", parser.Data.Keys);
-    Assert.Contains("text", parser.Data.Keys);
-    Assert.Equal(10, (parser.Data["commands"] as IList<object>)?.Count);
-    Assert.Equal("E", (parser.Data["commands"] as IList<CommandDataSet>)?[2].CmdLetter);
+    Assert.Contains("initial", data.Keys);
+    Assert.Contains("text", data.Keys);
+    Assert.Equal(10, (data["commands"] as IList<object>)?.Count);
+    Assert.Equal("E", (data["commands"] as IList<CommandDataSet>)?[2].CmdLetter);
   }
 
   [Theory]
@@ -35,11 +34,10 @@ public class IPLTests
 
   [Theory]
   [InlineData("", true)]
-  [InlineData(null, true)]
-  public void IPL_ParseFailure (string? initial_string, bool pass)
+  [InlineData(null, false)]
+  public void IPL_ParseFailure (object? initial, bool pass)
   {
-    XParser textParser = new();
-    OpStatus status = textParser.ParseData(Definition.Spec, initial_string ?? "");
+    (OpStatus status, DataStore _) = XParser.ParseData(Definition.Spec, initial);
     Assert.Equal(pass, status.IsPass);
   }
 }

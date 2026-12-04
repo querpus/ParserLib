@@ -1,32 +1,40 @@
 namespace Parser.Ops;
 
-public class JumpOperation : Operation
+/// <summary>A Jump operation. One of the target properties must be set.</summary>
+/// <remarks>You cannot end the strategy by jumping to target index -1.</remarks>
+public class JumpOperation : Operation, IValidateOperation
 {
   public int TargetIndex { get; init; } = DNE;
   public string? TargetIndexVar { get; init; }
   public string? TargetLabel { get; init; }
 
+  public void Validate ()
+  {
+    if (TargetIndex == DNE && TargetIndexVar.IsEmpty && TargetLabel.IsEmpty)
+    {
+      Err.ThrowBadDef("Jump operation requires one of the target properties to be set.");
+    }
+  }
+
   protected override void Execute ()
   {
-    int index = DNE;
+    int index = TargetIndex;
 
-    if (TargetLabel is not null)
+    if (TargetLabel.IsNotEmpty)
     {
       index = Parser.Labels[TargetLabel];
     }
-    else if (TargetIndex is not DNE)
+    else if (TargetIndexVar.IsNotEmpty)
     {
-      index = TargetIndex;
+      index = (int) Data[TargetIndexVar, DNE];
     }
-    else if (TargetIndexVar is not null)
-    {
-      index = (int) Data[TargetIndexVar];
-    }
-    else
+
+    if (index == DNE)
     {
       Err.ThrowBadDef("Required property not set.");
     }
 
     Parser.SetNextOperationIndex(index);
+    Status = OpStatus.Pass;
   }
 }
