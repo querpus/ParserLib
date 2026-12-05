@@ -71,11 +71,14 @@ public static class StringExtensions
   private static readonly FrozenSet<ReplaceNode> XMLReplaces = [("&", "&amp;"), ("\"", "&quot;"), ("'", "&apos;"), ("<", "&lt;"), (">", "&gt;")];
   extension(string s)
   {
-    public string FormatControlChars ()
+    public string FormatControlChars (bool replace_line_endings = false)
     {
-      foreach ((char Control, char Display) c in Chars.ReplaceList)
+      foreach (var (control, display) in Chars.ReplaceList)
       {
-        s = s.Replace(c.Control, c.Display);
+        if (!replace_line_endings && control.IsLineEnding)
+          continue;
+
+        s = s.Replace(control, display);
       }
       return s;
     }
@@ -320,14 +323,14 @@ public static class StringExtensions
   }
   /// <summary>string extensions</summary>
   /// <param name="lines">The <see langword="string"/>[] to check.</param>
-  extension(string[] lines)
+  extension(IEnumerable<string> lines)
   {
-    public int Get1DPosition (int line, int col)
+    public int Get1DPosition (int line, int col, string newline_characters = "\n")
     {
-      if (lines is null || lines.Length == 0 || line < 0 || col < 0)
+      if (lines?.Any() != true || line < 0 || col < 0)
         return DNE;
       string[] beforelns = lines[0..line];
-      string flat = beforelns.TextJoin("\n");
+      string flat = beforelns.TextJoin(newline_characters);
       return flat.Length + col;
     }
   }

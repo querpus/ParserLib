@@ -14,6 +14,6 @@ public abstract class SimpleFactory<TOut> () : IObjectFactory<TOut> where TOut :
   [SetsRequiredMembers]
   protected SimpleFactory (XParser parser) : this() => Parser = parser;
 
-  public abstract TOut Produce (IToken input);
+  public abstract TOut Produce (IExtToken input);
   public virtual IEnumerable<TOut> ProduceAll (TokenCollection tokens) => tokens.Select(Produce);
 }

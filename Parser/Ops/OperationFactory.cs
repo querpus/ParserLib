@@ -127,9 +127,15 @@ public static class OperationFactory
 
       return lname switch
       {
-        "GotoOpIndex" when target is not DNE and not 0 => new JumpOperation { TargetIndex = target },
-        "GotoOpIndex" when target_var.IsNotEmpty => new JumpOperation { TargetIndexVar = target_var },
-        "GotoLabel" => new JumpOperation
+        "Jump" when target > 0 => new JumpOperation
+        {
+          TargetIndex = target
+        },
+        "Jump" when target_var.IsNotEmpty => new JumpOperation
+        {
+          TargetIndexVar = target_var
+        },
+        "Jump" => new JumpOperation
         {
           TargetLabel = name
         },
@@ -184,7 +190,10 @@ public static class OperationFactory
           InputKey = input_var,
           OutputKey = output_var
         },
-        "Terminate" => new EndOperation(success.Like("false")),
+        "Terminate" => new EndOperation
+        {
+          Success = success.Like("true", "yes")
+        },
         // These are setup during unpacking, so they can be used as placeholders for
         // break/continue targets in loops and switches. They will be replaced with the
         // correct target index during unpacking.

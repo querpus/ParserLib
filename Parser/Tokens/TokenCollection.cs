@@ -3,23 +3,21 @@ using Parser.Nodes;
 namespace Parser.Tokens;
 
 /// <summary>A collection of tokens, use this to keep token operations consistent.</summary>
-public sealed class TokenCollection () : IReadOnlyList<IToken>, IMultiToken, IPrintable, IToken
+public sealed class TokenCollection () : IReadOnlyList<IExtToken>, IMultiToken, IPrintable, IExtToken
 {
   #region Private Fields
   /// <summary>The internal token list.</summary>
   private readonly List<Nodes.IToken> _tokens = [];
   #endregion
 
-  public TokenRef? AssignTo { get; set; }
-
   /// <summary>Creates the collection from a collection of tokens.</summary>
   /// <param name="tokens">The tokens to add to the list.</param>
-  public TokenCollection (IEnumerable<IToken> tokens) : this() => _tokens = tokens.Any() ? [.. tokens] : [];
-  public Spec Spec => (_tokens[0] as IToken)!.Spec;
+  public TokenCollection (IEnumerable<IExtToken> tokens) : this() => _tokens = tokens.Any() ? [.. tokens] : [];
+  //public Spec Spec => (_tokens[0] as IExtToken)!.Spec;
   /// <summary>Gets the token at a given index.</summary>
   /// <param name="index">The index to retrieve.</param>
   /// <returns>A token at the specified index.</returns>
-  public IToken this[int index] => (IToken) _tokens[index];
+  public IExtToken this[int index] => (IExtToken) _tokens[index];
   int IComparable.CompareTo (object? other) => CompareTo(other is IIndexSortable isort ? isort : null);
 
   public int Count => _tokens.Count;
@@ -27,7 +25,7 @@ public sealed class TokenCollection () : IReadOnlyList<IToken>, IMultiToken, IPr
   public string Delim { get; init; } = " ";
 
   public bool HasType => !(Type is null or "-" or EmptyString || Type.Like("None"));
-  public IToken? Parent { get; set; }
+  public IExtToken? Parent { get; set; }
   public IList<Nodes.IToken> Children => _tokens;
   public int Index => _tokens.Count > 0 ? _tokens[0].Index : -1;
   public string ContentNoNewLine => this.ToString(true);
@@ -39,7 +37,7 @@ public sealed class TokenCollection () : IReadOnlyList<IToken>, IMultiToken, IPr
 
   IList<Nodes.IToken> IMultiToken.Children => Children;
 
-  public void Add (IToken item)
+  public void Add (IExtToken item)
   {
     item.ThrowIfNull();
     _tokens.Add(item);
@@ -67,8 +65,8 @@ public sealed class TokenCollection () : IReadOnlyList<IToken>, IMultiToken, IPr
     }
   }
   public void Clear () => _tokens.Clear();
-  public IEnumerator<IToken> GetEnumerator () => _tokens.Cast<IToken>().GetEnumerator();
-  public void Insert (int index, IToken item)
+  public IEnumerator<IExtToken> GetEnumerator () => _tokens.Cast<IExtToken>().GetEnumerator();
+  public void Insert (int index, IExtToken item)
   {
     item.ThrowIfNull();
     _tokens.Insert(index, item);
@@ -109,7 +107,7 @@ public sealed class TokenCollection () : IReadOnlyList<IToken>, IMultiToken, IPr
   }
   public string Serialize () => _tokens.TextJoin(Delim);
   public int CompareTo (IIndexSortable? other) => Index.CompareTo(other?.Index);
-  public bool Equals (IToken? other) => other is TokenCollection tc && _tokens.SequenceEqual(tc._tokens);
+  public bool Equals (IExtToken? other) => other is TokenCollection tc && _tokens.SequenceEqual(tc._tokens);
   public override bool Equals (object? obj) => obj is not null && obj is TokenCollection tc && Equals(tc);
   public override int GetHashCode () => _tokens.GetHashCode();
   void IMultiToken.Add (Nodes.IToken token) => Children.Add(token);

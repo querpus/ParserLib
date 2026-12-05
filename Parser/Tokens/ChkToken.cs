@@ -160,10 +160,10 @@ public sealed class ChkToken
     }
     return [.. all_types_allowed];
   }
-  internal bool Check_Type (IToken? token) => (token?.HasType == true && AllowedTypes.Any(type => token.Type.Like(type))) || AllowedTypes.Count == 0;
+  internal bool Check_Type (IExtToken? token) => (token?.HasType == true && AllowedTypes.Any(type => token.Type.Like(type))) || AllowedTypes.Count == 0;
 
   public override string ToString () => $"ChkToken: {AllowedTypes.TextJoin("-")}" + (RegexValidator.Length > 0 ? $"{{{RegexValidator}}}" : "");
-  internal bool IsStatisfiedBy (IToken token, Spec spec) =>
+  internal bool IsStatisfiedBy (IExtToken token, Spec spec) =>
     token is not null &&
     (RegexValidator.IsEmpty || Regex.Match(token.Content, RegexValidator, ROEC | ROML | ROIPW | (TokenRule.HasFlag(RT.IgnoreCase) || spec.SC == SCOIC ? ROIC : RON)).Value.Length == token.Content.Length) &&
     Check_Type(token);

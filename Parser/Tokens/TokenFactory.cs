@@ -8,10 +8,10 @@ namespace Parser.Tokens;
 
 /// <summary>Match Tokenizer</summary>
 /// <remarks>Each match is a token.</remarks>
-public sealed class TokenFactory : ITokenizer<IToken>
+public sealed class TokenFactory : ITokenizer<IExtToken>
 {
-  IEnumerable<IToken> ITokenizer<IToken>.Tokenize (string input) => Tokenize(input);
-  IEnumerable<IToken> ITokenizer<IToken>.Tokens => Tokens;
+  IEnumerable<IExtToken> ITokenizer<IExtToken>.Tokenize (string input) => Tokenize(input);
+  IEnumerable<IExtToken> ITokenizer<IExtToken>.Tokens => Tokens;
   #region Private Fields
   private readonly Collection<TokenRule> _rules = [];
   private readonly TokenCollection _result = [];
@@ -33,20 +33,15 @@ public sealed class TokenFactory : ITokenizer<IToken>
   [NotNull]
   public SectionCollection? CannotMatch { get; private set; }
   public bool PromptAfterEach { get; set; }
-  public Collection<IToken> Tokens => [.. _result];
+  public Collection<IExtToken> Tokens => [.. _result];
   #endregion
   #region Constructors
   public TokenFactory (Spec spec, IEnumerable<TokenRule>? rules = null)
   {
     Spec = spec;
-    _rules = spec.TokenRules;
-    _rules.AddRange(rules ?? spec.TokenRules);
+    _rules.AddRange(rules ?? []);
   }
-  public TokenFactory ()
-  {
-    Spec = DefaultSpec.Unknown;
-    _rules = Spec.TokenRules;
-  }
+  public TokenFactory () => Spec = DefaultSpec.Unknown;
   #endregion
   #region Private Helper Properties
   private RT DefaultRule => Spec.DefaultRuleSet;
@@ -71,7 +66,7 @@ public sealed class TokenFactory : ITokenizer<IToken>
     _ => () => Log(MC.Warning, "Warning: Bad type defined. Skipping rule.", this)
   };
 
-  dynamic? ITokenizer<IToken>.Rules { get => Spec; init => Spec = (value as Spec) ?? throw new InvalidTokenException("Attempt to assign a null Spec."); }
+  dynamic? ITokenizer<IExtToken>.Rules { get => Spec; init => Spec = (value as Spec) ?? throw new InvalidTokenException("Attempt to assign a null Spec."); }
 
   #endregion
   #region Private Logging Methods
@@ -281,7 +276,7 @@ public sealed class TokenFactory : ITokenizer<IToken>
   }
   #region Public Methods
   [MemberNotNull(nameof(CannotMatch))]
-  public IEnumerable<IToken> Tokenize (string input)
+  public IEnumerable<IExtToken> Tokenize (string input)
   {
     _result.Clear();
     CannotMatch = new(input);

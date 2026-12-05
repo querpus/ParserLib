@@ -457,12 +457,6 @@
         <member name="M:Common.Extensions.ObjectExtensions.AsCollection``1(System.Object)">
             <inheritdoc cref="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.AsCollection``1"/>
         </member>
-        <member name="M:Common.Extensions.ObjectExtensions.IsCollection(System.Object)">
-            <inheritdoc cref="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.IsCollection"/>
-        </member>
-        <member name="M:Common.Extensions.ObjectExtensions.ToString2(System.Object)">
-            <inheritdoc cref="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.ToString2"/>
-        </member>
         <member name="M:Common.Extensions.ObjectExtensions.ThrowIfFalse(System.Boolean,System.String,System.Object)">
             <inheritdoc cref="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.ThrowIfFalse(System.Boolean,System.String,System.Object)"/>
         </member>
@@ -487,14 +481,6 @@
             <summary>Returns the object as a collection.</summary>
             <typeparam name="T">The type of collection expected.</typeparam>
             <returns>A collection from the object given, or an empty collection if the object cannot be translated.</returns>
-        </member>
-        <member name="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.IsCollection">
-            <summary>Checks if the object is a type of collection or array.</summary>
-            <returns><see langword="true"/> if the object is an <see cref="T:System.Collections.IEnumerable"/>, <see langword="false"/> otherwise.</returns>
-        </member>
-        <member name="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.ToString2">
-            <summary>An alternatative string output method.</summary>
-            <returns>A string representation of the object.</returns>
         </member>
         <member name="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.ThrowIfFalse(System.Boolean,System.String,System.Object)">
             <summary>Throws an <see cref="T:System.InvalidOperationException"/> if <paramref name="condition"/> is <see langword="false"/>.</summary>
@@ -600,7 +586,7 @@
             <returns><see langword="true"/> if any of the values match, otherwise <see langword="false"/>.</returns>
             <remarks>If either <paramref name="other"/> is empty, or <paramref name="text"/> is <see langword="null"/>, this method will return <see langword="false"/>.</remarks>
         </member>
-        <member name="T:Common.Extensions.StringExtensions.&lt;G&gt;$F7FA263FC92DBCBA83A0107FB1627724.&lt;M&gt;$AEFD9F126DE2C6FCD08FD85135E85DEA">
+        <member name="T:Common.Extensions.StringExtensions.&lt;G&gt;$847E497AF7B3C92F46645CBF28E0BD00.&lt;M&gt;$97DDA347F274728AC26997D54BD9FE09">
             <summary>string extensions</summary>
             <param name="lines">The <see langword="string"/>[] to check.</param>
         </member>

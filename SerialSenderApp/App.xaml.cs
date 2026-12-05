@@ -12,13 +12,13 @@ namespace SerialSenderApp;
 /// </summary>
 public partial class App : Application
 {
-  [MTAThread]
-  internal Task<int> Run ([NotNull] string[] args)
+  [STAThread]
+  public new int Run ()
   {
     MainWindow mw = new();
     mw.InitializeComponent();
     _ = mw.Activate();
-    return new(_ => args.Length, this);
+    return base.Run();
   }
 }
 

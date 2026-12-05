@@ -62,7 +62,9 @@ public static class IEnumerableExtensions
     /// <returns>The object at position <paramref name="index"/>.</returns>
     public T At (int index) => list.ToArray()[index];
     public T At (Index index) => list.ToArray()[index];
+    public T[] From (Range range) => list.ToArray()[range];
     public T this[Index i] => list.At(i);
+    public T[] this[Range range] => list.From(range);
     public T this[int i] => list.At(i);
     public string TextJoin (string separator = EmptyString)
     {

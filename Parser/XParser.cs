@@ -358,7 +358,7 @@ public sealed class XParser
           if (item is IPrintable pr)
             pr.Print();
           else
-            Log(MsgClass.GreenInfo, item.ToString2(), this);
+            Log(MsgClass.GreenInfo, item.ToString(), this);
         }
       });
       checkAction("show next", $"Next Operation: {NextOpIndex} : {NextOp}", data => Log(MsgClass.Debug, data, this));

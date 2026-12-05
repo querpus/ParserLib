@@ -5,15 +5,18 @@ namespace Parser.Ops.Text;
 /// Internally uses a <see cref="TokenAssembler"/> to do the work.
 /// </summary>
 /// <remarks><code>
-/// InputKey: <see cref="TokenCollection"/>, <see cref="IEnumerable{T}">IEnumerable</see>&lt;<see cref="IToken"/>&gt;<br/>
+/// InputKey: <see cref="TokenCollection"/>, <see cref="IEnumerable{T}">IEnumerable</see>&lt;<see cref="IExtToken"/>&gt;<br/>
 /// OutputKey: <see cref="TokenCollection"/></code>
 /// <br/>
 /// </remarks>
+[OperationElementName("TokenAssemble")]
 public class TokenAssembleOperation : Operation
 {
   public IEnumerable<TokenRule> Rules { get; set; } = [];
-  public required string OutputKey { get; init; }
+  [OperationAttribute("input_var")]
   public required string InputKey { get; init; }
+  [OperationAttribute("output_var")]
+  public required string OutputKey { get; init; }
   public TokenAssembleOperation () { }
   [SetsRequiredMembers]
   public TokenAssembleOperation (IEnumerable<TokenRule> rules, string input_key = "tokens", string output_key = "tokens_assembled")
@@ -25,7 +28,7 @@ public class TokenAssembleOperation : Operation
   protected override void Execute ()
   {
     TokenAssembler assembler = Rules.IsEmpty ? new(Spec) : new([.. Rules], Spec);
-    if (Data[InputKey] is IEnumerable<IToken> tc)
+    if (Data[InputKey] is IEnumerable<IExtToken> tc)
     {
       Data[OutputKey] = assembler.Execute(tc);
       Status = OpStatus.Pass;

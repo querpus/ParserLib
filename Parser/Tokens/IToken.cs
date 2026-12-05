@@ -2,11 +2,10 @@
 
 namespace Parser.Tokens;
 
-public interface IToken : IEquatable<IToken>, Nodes.IToken
+public interface IExtToken : IEquatable<IExtToken>, Nodes.IToken
 {
-  Spec Spec { get; }
+  //Spec Spec { get; }
   /// <summary>Assigned at match, cleared if match fails, kept if passes.</summary>
-  TokenRef? AssignTo { get; set; }
-  string ContentNoNewLine => Content.Replace(["\n", "\r"], ["<LF>", "<CR>"]).ToString(true);
+  //TokenRef? AssignTo { get; set; }
   string ToString (int indent);
 }

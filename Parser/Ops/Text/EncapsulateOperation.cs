@@ -1,8 +1,11 @@
 namespace Parser.Ops.Text;
 
+[OperationElementName("Encapsulate")]
 public class EncapsulateOperation<TParent, TChild> : Operation where TParent : class, ICollection<TChild>, new()
 {
+  [OperationAttribute("input_var")]
   public required string InputKey { get; init; }
+  [OperationAttribute("output_var")]
   public required string OutputKey { get; init; }
   protected override void Execute ()
   {

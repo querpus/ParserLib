@@ -1,3 +1,5 @@
+using System.Xml.Linq;
+
 namespace Parser.Ops;
 
 public class SampleOperation : Operation
@@ -35,6 +37,30 @@ public abstract class Operation : IOperation
   {
     if (condition) throw new OperationException(msg);
   }
+  #endregion
+  #region Interpreter Helpers
+  /// <summary>Gets the attribute from this <see cref="XElement"/>.</summary>
+  /// <param name="name">The attribute name.</param>
+  /// <param name="parent">The element to get the attribute from.</param>
+  /// <returns>The <see langword="string"/> value of the attribute, or <see langword="null"/> if the attribute does not exist.</returns>
+  protected static string? GetA (string name, XElement? parent = null) => parent?.Attribute(name)?.Value;
+  /// <summary>Gets the <see langword="int"/> value of the attribute from this <see cref="XElement"/>.</summary>
+  /// <param name="name">The attribute name.</param>
+  /// <param name="parent">The element to get the attribute from.</param>
+  /// <returns>The <see langword="int"/> value of the attribute, or -1 if it does not exist.</returns>
+  protected static int GetI (string name, XElement? parent = null) => GetA(name, parent) is not string s ? -1 : int.Parse(s, CIIC);
+  /// <summary>Gets the <see langword="string"/> value of the attribute from this <see cref="XElement"/>.</summary>
+  /// <param name="name">The attribute name.</param>
+  /// <param name="parent">The element to get the attribute from.</param>
+  /// <returns>The <see langword="string"/> value of the attribute, or <see cref="string.Empty"/> if it does not exist.</returns>
+  protected static string GetS (string name, XElement? parent = null) => GetA(name, parent) ?? SE;
+  /// <summary>Gets the <see langword="bool"/> value of the attribute from this <see cref="XElement"/>.</summary>
+  /// <param name="name">The attribute name.</param>
+  /// <param name="parent">The element to get the attribute from.</param>
+  /// <param name="if_null">The value to return if the attribute does not exist.</param>
+  /// <returns>The <see langword="bool"/> value of the attribute, or the value of <paramref name="if_null"/> if it does not exist.</returns>
+  protected static bool GetB (string name, XElement? parent = null, bool if_null = false) => bool.TryParse(GetA(name, parent), out bool result) && result && !if_null;
+
   #endregion
   #region Stored Keys & Data
   /// <summary>The status of the operation.</summary>

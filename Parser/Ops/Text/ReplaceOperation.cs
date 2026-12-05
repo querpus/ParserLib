@@ -16,10 +16,13 @@ namespace Parser.Ops.Text;
 /// <see cref="OpStatus.FailBadInputType"/>: Operation was provided the wrong type as input.<br/>
 /// <see cref="OpStatus.FailNoSuchVarName"/>: The data at the key was missing.<br/>
 /// </remarks>
+[OperationElementName("Replace")]
 public class ReplaceOperation : Operation
 {
   public Collection<ReplaceNode> Nodes { get; init; } = [(RX.LnEnd, Chars.LFs)];
+  [OperationAttribute("input_var")]
   public required string InputKey { get; init; }
+  [OperationAttribute("output_var")]
   public required string OutputKey { get; init; }
 
   protected override void Execute ()

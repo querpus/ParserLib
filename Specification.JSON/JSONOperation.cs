@@ -9,12 +9,12 @@ public class JSONOperation : Operation
   public required string InputKey { get; init; }
   public required string OutputKey { get; init; }
   protected int Index { get; set; }
-  protected IToken? TCurrent => Index >= Tokens.Count ? null : Tokens[Index];
-  protected Collection<IToken> Tokens { get; } = [];
-  protected void Init (IEnumerable<IToken> tokens) => Tokens.AddRange([.. tokens]);
+  protected IExtToken? TCurrent => Index >= Tokens.Count ? null : Tokens[Index];
+  protected Collection<IExtToken> Tokens { get; } = [];
+  protected void Init (IEnumerable<IExtToken> tokens) => Tokens.AddRange([.. tokens]);
   protected override void Execute ()
   {
-    if (Data[InputKey] is not IEnumerable<IToken> tokens)
+    if (Data[InputKey] is not IEnumerable<IExtToken> tokens)
     {
       throw Err.ThrowBadInput(nameof(TokenCollection), Data[InputKey].TypeName);
     }

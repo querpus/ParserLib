@@ -8,23 +8,16 @@ public class DebugToStringOperation : Operation
   /// <remarks>This is a debugging operation and does not store data.</remarks>
   protected override void Execute ()
   {
-    switch (Data[InputKey])
-    {
-      case string s:
-        Log(MsgClass.Debug, s, this);
-        break;
-      case IEnumerable<string> strs:
-        foreach (string str in strs)
-          Log(MsgClass.Debug, str, this);
-        break;
-      case IEnumerable<IToken> itokens:
-        foreach (IToken it in itokens)
-          Log(MsgClass.Debug, it.ToString2() ?? "<null data>", this);
-        break;
-      default:
-        Log(MsgClass.Debug, Data[InputKey]?.ToString2() ?? "<null data>", this);
-        break;
-    }
+    var data = Data[InputKey];
+
+    if (data is string s)
+      Log(MsgClass.Debug, s.ToString(true, true), this);
+    else if (data is IEnumerable<object> iobjs)
+      iobjs.Foreach(iobj => Log(MsgClass.Debug, iobj.ToString(true, true), this));
+    else
+      Log(MsgClass.Debug, data?.ToString(true, true), this);
+
+    Status = OpStatus.Pass;
   }
 
   public override string ToString () => $"DebugToStringOperation Key = \"{InputKey}\"";

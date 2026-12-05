@@ -2,7 +2,7 @@
 
 namespace Parser.Tokens;
 
-public sealed class Token : IToken
+public sealed class Token : IExtToken
 {
   public string Delim { get; init; } = " ";
   public TokenRef? AssignTo { get; set; }
@@ -13,7 +13,7 @@ public sealed class Token : IToken
   public int Length => Content.Length;
   public int Index { get; init; }
   public string Type { get => field.IsEmpty ? field = "None" : field; set; }
-  public IToken? Parent { get; set; }
+  public IExtToken? Parent { get; set; }
   public bool HasType => Type is not null;
 
   string Nodes.IToken.Type => Type;
@@ -27,17 +27,17 @@ public sealed class Token : IToken
   {
     LogPart(MsgClass.BlueValue, $"{Type}");
     LogPart(MsgClass.Warning, " : ");
-    LogPart(MsgClass.GreenInfo, ((IToken) this).ContentNoNewLine.ToString(true));
+    LogPart(MsgClass.GreenInfo, ((IExtToken) this).ContentNoNewLine.ToString(true));
   }
-  public override bool Equals (object? obj) => obj is IToken rt && Equals(rt);
+  public override bool Equals (object? obj) => obj is IExtToken rt && Equals(rt);
   public override int GetHashCode () => HashCode.Combine(Content, Index, Type);
   public int CompareTo (IIndexSortable? other) => Index.CompareTo(other?.Index);
-  public bool Equals (IToken? other) => GetHashCode() == other?.GetHashCode();
+  public bool Equals (IExtToken? other) => GetHashCode() == other?.GetHashCode();
   public string Serialize () => Content;
-  public static bool operator == (Token left, IToken right) => left is null ? right is null : left.Equals(right);
-  public static bool operator != (Token left, IToken right) => !(left == right);
-  public static bool operator < (Token left, IToken right) => left is null ? right is not null : left.CompareTo(right) < 0;
-  public static bool operator <= (Token left, IToken right) => left is null || left.CompareTo(right) <= 0;
-  public static bool operator > (Token left, IToken right) => left?.CompareTo(right) > 0;
-  public static bool operator >= (Token left, IToken right) => left is null ? right is null : left.CompareTo(right) >= 0;
+  public static bool operator == (Token left, IExtToken right) => left is null ? right is null : left.Equals(right);
+  public static bool operator != (Token left, IExtToken right) => !(left == right);
+  public static bool operator < (Token left, IExtToken right) => left is null ? right is not null : left.CompareTo(right) < 0;
+  public static bool operator <= (Token left, IExtToken right) => left is null || left.CompareTo(right) <= 0;
+  public static bool operator > (Token left, IExtToken right) => left?.CompareTo(right) > 0;
+  public static bool operator >= (Token left, IExtToken right) => left is null ? right is null : left.CompareTo(right) >= 0;
 }

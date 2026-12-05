@@ -7,6 +7,6 @@ public interface IObjectFactory<out TOut>
 {
   XParser Parser { get; init; }
   Spec Spec { get; }
-  TOut Produce (IToken input);
+  TOut Produce (IExtToken input);
   IEnumerable<TOut> ProduceAll (TokenCollection tokens);
 }

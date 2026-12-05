@@ -1,12 +1,17 @@
 namespace Parser.Ops;
 
 /// <summary>This operation ends the operation sequence with a success.</summary>
-public sealed class EndOperation (bool fail = false) : Operation
+[OperationElementName("Terminate")]
+public sealed class EndOperation : Operation
 {
+  [OperationAttribute("success")]
+  public bool Success { get; init; }
+
   protected override void Execute ()
   {
     Parser.SetNextOperationIndex(-1);
-    Status = fail ? OpStatus.DefinedFail : OpStatus.EndCommand;
-    if (fail) throw new QuitException();
+    Status = !Success ? OpStatus.DefinedFail : OpStatus.EndCommand;
+    if (!Success)
+      throw new OperationException("Operation failed.");
   }
 }

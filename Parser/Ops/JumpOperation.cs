@@ -2,10 +2,13 @@ namespace Parser.Ops;
 
 /// <summary>A Jump operation. One of the target properties must be set.</summary>
 /// <remarks>You cannot end the strategy by jumping to target index -1.</remarks>
+[OperationElementName("Jump")]
 public class JumpOperation : Operation, IValidateOperation
 {
+  [OperationAttribute("target")]
   public int TargetIndex { get; init; } = DNE;
   public string? TargetIndexVar { get; init; }
+  [OperationAttribute("name")]
   public string? TargetLabel { get; init; }
 
   public void Validate ()

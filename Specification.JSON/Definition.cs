@@ -14,16 +14,22 @@ public static class Definition
     Name = "json",
     FileInferences = [IfN(ExtIs, "json")],
     Operations = [
-        //Operation.CreateCursor("json_cursor", 0),
-        //ByteReadOperation.ReadRemainingBin("json_utf8", "json_cursor"),
-        //TODO: Feed to JSON Reader
-        //Operation.CopyKey("json_object", "result"),
-        //TODO: Enhance Spec to analyse content.
-        //TODO: Validate?
-        new TokenizeOperation { InputKey = "text", OutputKey = "tokens", Tokenizer = "xparser" },
-        new DebugToStringOperation { InputKey = "tokens" },
-        new TokenAssembleOperation { InputKey = "tokens", OutputKey = "tokens_assembled" },
-        new DebugToStringOperation { InputKey = "tokens_assembled" },
+      //Operation.CreateCursor("json_cursor", 0),
+      //ByteReadOperation.ReadRemainingBin("json_utf8", "json_cursor"),
+      //TODO: Feed to JSON Reader
+      //Operation.CopyKey("json_object", "result"),
+      //TODO: Enhance Spec to analyse content.
+      //TODO: Validate?
+      new TokenizeOperation { InputKey = "text", OutputKey = "tokens", Tokenizer = "xparser" },
+      new TokenizeOperation { InputKey = "text", OutputKey = "tokens_capture", Tokenizer = "capture" },
+      new DebugToStringOperation { InputKey = "tokens" },
+      new DebugToStringOperation { InputKey = "tokens_capture" },
+      new TokenAssembleOperation { InputKey = "tokens", OutputKey = "tokens_assembled" },
+      new DebugToStringOperation { InputKey = "tokens_assembled" },
+      new JSONOperation { InputKey = "tokens_assembled" , OutputKey = "json", ContinueOnFail = true },
+      new DebugToStringOperation { InputKey = "json", ContinueOnFail = true },
+      new NodeOperation { InputKey = "tokens_capture", OutputKey = "nodes", ContinueOnFail = true },
+      new DebugToStringOperation { InputKey = "nodes", ContinueOnFail = true },
       ],
     RxOpt = ROML | ROIPW | ROEC | ROSL,
     IsTextFile = true,

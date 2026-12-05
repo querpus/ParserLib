@@ -28,7 +28,7 @@ public static class ObjectExtensions
     public string TypeName => obj?.GetType().Name ?? NullString;
     /// <summary>Returns the object as a collection.</summary>
     /// <returns>A collection from the object given, or an empty collection if the object cannot be translated.</returns>
-    public Collection<object> AsCollection () => obj?.AsCollection<object>() ?? [];
+    public Collection<object> AsCollection () => obj.AsCollection<object>();
     /// <summary>Returns the object as a collection.</summary>
     /// <typeparam name="T">The type of collection expected.</typeparam>
     /// <returns>A collection from the object given, or an empty collection if the object cannot be translated.</returns>
@@ -40,28 +40,8 @@ public static class ObjectExtensions
       IEnumerable<T> result = enumerable.OfType<T>();
       return [.. result];
     }
-    /// <summary>Checks if the object is a type of collection or array.</summary>
-    /// <returns><see langword="true"/> if the object is an <see cref="IEnumerable"/>, <see langword="false"/> otherwise.</returns>
-    public bool IsCollection () => obj is IEnumerable;
-    public bool IsCollection<T> () => obj is IEnumerable<T>;
-    /// <summary>An alternatative string output method.</summary>
-    /// <returns>A string representation of the object.</returns>
-    public string ToString2 () => obj switch
-    {
-      null => NullString,
-      string s => s,
-      char c => $"{c}",
-      ISerializable t => t.Serialize(),
-      IConvertible ic => ic.ToString(CIIC),
-      IEnumerable<object> col => col.TextJoin("\n"),
-      IReadOnlyProperty<string> prp => $"IProperty \"{prp.Key}\" : \"{prp.Value}\"",
-      IReadOnlyProperty<object?> prpobj => $"IProperty \"{prpobj.Key}\" : \"{prpobj.Value.ToString2()}\"",
-      IEnumerable ie => ie.Cast<object>().ToString2(),
-
-      _ => obj.ToString(),
-    } ?? SE;
-    public string ToString (bool strip_special_chars) =>
-      strip_special_chars ? obj?.ToString()?.FormatControlChars() ?? NullString : obj?.ToString() ?? NullString;
+    public string ToString (bool strip_special_chars, bool replace_line_endings = false) =>
+      strip_special_chars ? obj?.ToString()?.FormatControlChars(replace_line_endings) ?? NullString : obj?.ToString() ?? NullString;
 
     public string DecodeAsEnum (Type enumType)
     {

@@ -442,7 +442,7 @@ True by default.
   <xs:complexType name="InnerInstructionSet">
     <xs:sequence>
       <xs:choice maxOccurs="unbounded">
-        <xs:element name="CmdSequence">
+        <!--<xs:element name="CmdSequence">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="Parameter">
@@ -456,18 +456,17 @@ True by default.
             </xs:sequence>
             <xs:attribute name="ref" type="xs:token" use="required"/>
           </xs:complexType>
-        </xs:element>
-        <xs:element name="GotoOpIndex">
-          <xs:complexType>
-            <xs:attributeGroup ref="TargetAttrGroup"/>
-          </xs:complexType>
-        </xs:element>
-        <xs:element name="GotoLabel" type="RequiredNameType">
+        </xs:element>-->
+        <xs:element name="Jump">
           <xs:annotation>
             <xs:documentation>
-              Jumps to a label with the specified name.
+              Jumps to a position with the specified name, target position, or target variable. Position is the compiled position, not the position in XML data.
             </xs:documentation>
           </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="name" type="NonEmptyTokenType" use="optional"/>
+            <xs:attributeGroup ref="TargetAttrGroup"/>
+          </xs:complexType>
         </xs:element>
         <xs:element name="Label" type="RequiredNameType">
           <xs:annotation>

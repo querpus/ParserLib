@@ -21,10 +21,11 @@ public static class Debug
   public static string ThisClass => CallStack?.Peek()?.ClassName ?? "ThisClass<CallStack is null>";
   public static string ThisMethod => CallStack?.Peek()?.Method ?? "ThisMethod<CallStack is null>";
   private static int LogDepth => CallStack.Count - 1;
-  private static void DoLog (string msg, ConsoleColor? back = null, ConsoleColor? text = null, bool partial = false)
+  private static void DoLog (string? msg, ConsoleColor? back = null, ConsoleColor? text = null, bool partial = false)
   {
     try
     {
+      msg ??= "␀";
       if (back is not null) Console.BackgroundColor = back.Value;
       if (text is not null) Console.ForegroundColor = text.Value;
       if (partial)
@@ -117,7 +118,7 @@ public static class Debug
   /// <summary>Logs a portion of a line to the output stream, and does not append a line feed.</summary>
   /// <param name="cls">The message class of this part.</param>
   /// <param name="part">The text content.</param>
-  public static void LogPart (M cls, string part) =>
+  public static void LogPart (M cls, string? part) =>
     DoLog(part, GetBackColor(cls), GetTextColor(cls), true);
   public static void LogPart (M cls, int part) =>
     DoLog($"{part}", GetBackColor(cls), GetTextColor(cls), true);
@@ -130,7 +131,7 @@ public static class Debug
   /// <param name="message">The message text.</param>
   /// <param name="caller">The name of the caller of this method.</param>
   /// <param name="method">The name of this method.</param>
-  public static void Log (M msgClass, string message, string caller, [CallerMemberName] string method = "")
+  public static void Log (M msgClass, string? message, string caller, [CallerMemberName] string method = "")
   {
     if (method.IsEmpty)
       DoLogHead(M.Debug, caller);
@@ -145,7 +146,7 @@ public static class Debug
   /// <param name="message">The message text.</param>
   /// <param name="caller">The object calling this method.</param>
   /// <param name="method">The name of this method.</param>
-  public static void Log (M msgClass, string message, object caller, [CallerMemberName] string method = "") => Log(msgClass, message, caller.TypeName, method);
+  public static void Log (M msgClass, string? message, object caller, [CallerMemberName] string method = "") => Log(msgClass, message, caller.TypeName, method);
   /// <summary>Logs an exception that was handled internally.</summary>
   /// <param name="e">The exception to log.</param>
   public static void LogException (Exception e) =>

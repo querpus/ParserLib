@@ -44,7 +44,7 @@ public class FilterTokenOperation : Operation
   public FilterTokenOperation () { }
   protected override void Execute ()
   {
-    if (Data[InputKey] is IEnumerable<IToken> tc)
+    if (Data[InputKey] is IEnumerable<IExtToken> tc)
     {
       Data[OutputKey] = Type switch
       {
@@ -60,7 +60,7 @@ public class FilterTokenOperation : Operation
     }
     else
     {
-      throw Err.ThrowBadInput("IEnumerable<IToken>", Data[InputKey].TypeName);
+      throw Err.ThrowBadInput("IEnumerable<IExtToken>", Data[InputKey].TypeName);
     }
   }
 }

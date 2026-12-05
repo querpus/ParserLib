@@ -1,5 +1,6 @@
 namespace Parser.Ops;
 
+[OperationElementName("MakeCursor")]
 public class MakeCursorOperation : Operation
 {
   public required string CursorKey { get; init; }
