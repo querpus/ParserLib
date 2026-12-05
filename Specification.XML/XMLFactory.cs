@@ -9,7 +9,7 @@ public sealed class XMLFactory (TokenCollection parents)
   {
     List<IXMLObject> result = [];
 
-    foreach (IToken token in parents)
+    foreach (IExtToken token in parents)
     {
       IXMLObject? xml = token.Type switch
       {

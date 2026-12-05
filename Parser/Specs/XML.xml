@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Definition xmlns="Parser/Spec" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="Parser\Spec ..\Schemas\Spec.xsd">
   <Spec name="xml" type="text">
-    <TokenRules>
-      <Rule type="Competitive" assign="DString">
-        <Data> "[^">&lt;]*" </Data>
-      </Rule>
-      <Rule type="Competitive" assign="SString">
-        <Data> '[^'>&lt;]*' </Data>
-      </Rule>
-      <Rule type="TokenComment" assign="Comment">
-        <Data> &lt;!--((?!--).)*--> </Data>
-      </Rule>
-    </TokenRules>
     <GroupTokenRules>
       <Rule assign="Attribute">
         <Data> n:AttrKey x:Eq v:String </Data>
@@ -50,18 +39,31 @@
         <Data>d:ElementStart va:ValidContent x:ElementEnd</Data>
       </Rule>
     </GroupTokenRules>
-    <Instructions>
-      <Tokenize input_var="text" output_var="tokens" tokenizer="XParser"/>
+    <Strategy name="default">
+      <Tokenize input_var="text" output_var="tokens" tokenizer="XParser">
+        <Rules>
+          <Rule type="Competitive" assign="DString">
+            <Data> "[^">&lt;]*" </Data>
+          </Rule>
+          <Rule type="Competitive" assign="SString">
+            <Data> '[^'>&lt;]*' </Data>
+          </Rule>
+          <Rule type="TokenComment" assign="Comment">
+            <Data> &lt;!--((?!--).)*--> </Data>
+          </Rule>
+        </Rules>
+      </Tokenize>
       <Print check_var="tokens"/>
       <TokenAssemble input_var="tokens" output_var="token_groups"/>
       <Print check_var="token_groups"/>
       <Terminate success="true"/>
-    </Instructions>
+    </Strategy>
     <FileInferences initial="or">
       <Extension>xml</Extension>
       <Extension>xaml</Extension>
       <Extension>csproj</Extension>
       <Extension>props</Extension>
+      <Header>&lt;?xm</Header>
     </FileInferences>
   </Spec>
 </Definition>

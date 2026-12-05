@@ -4,7 +4,7 @@
             xmlns:xml="http://www.w3.org/XML/1998/namespace"
             xsi:schemaLocation="Parser\Spec ..\Schemas\Spec.xsd">
   <Spec name="pak" type="bytes">
-    <Instructions>
+    <Strategy name="default">
       <Label name="Start"/>
       <MakeCursor cursor_var="current_pos" content_var="bytes" position="0"/>
       <ReadData output_var="file_id" type="text" length="4" cursor_var="current_pos"/>
@@ -25,7 +25,7 @@
         </AddItem>
       </ForCount>
       <Terminate success="true"/>
-    </Instructions>
+    </Strategy>
     <FileInferences initial="and">
       <Extension>pak</Extension>
       <Header>PACK</Header>

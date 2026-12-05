@@ -3,14 +3,16 @@ using Parser.Nodes;
 namespace Parser.Ops.Text;
 
 /// <summary>Tokenizes a string or list of strings.</summary>
+[OperationElementName("Tokenize")]
 public class TokenizeOperation : Operation
 {
-  protected TokenRuleCollection Rules { get; }
+  public Collection<TokenRule> AdditionalRules { get; init; } = [];
+  [OperationAttribute("input_var")]
   public required string InputKey { get; init; }
+  [OperationAttribute("output_var")]
   public required string OutputKey { get; init; }
+  [OperationAttribute("tokenizer")]
   public string? Tokenizer { get; init; }
-  public TokenizeOperation (IEnumerable<TokenRule> rules) => Rules = [.. rules];
-  public TokenizeOperation () => Rules = [];
 
   protected override void Execute ()
   {
@@ -18,13 +20,18 @@ public class TokenizeOperation : Operation
     {
       if (Tokenizer.Like(["xparser", "tokenfactory"]) || Tokenizer is null)
       {
-        TokenFactory factory = new() { Spec = Spec };
+        TokenFactory factory = new(Spec, AdditionalRules);
         Data[OutputKey] = factory.Tokenize(input);
       }
-      else if (Tokenizer.Like(["capture", "cap"]))
+      else if (Tokenizer.Like(["capture", "cap", "capturetokenizer"]))
       {
         CaptureTokenizer ctokenizer = new() { Rules = Spec };
         Data[OutputKey] = ctokenizer.Tokenize(input);
+      }
+      else if (Tokenizer.Like(["match", "mat", "matchtokenizer"]))
+      {
+        MatchTokenizer mtokenizer = new() { Rules = Spec };
+        Data[OutputKey] = mtokenizer.Tokenize(input);
       }
       else
       {

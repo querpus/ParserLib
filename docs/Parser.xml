@@ -52,9 +52,7 @@
             <summary>Represents the start operation.</summary>
         </member>
         <member name="M:Parser.Condition.ParsedExpression.Evaluate(Parser.DataStore)">
-            <summary>
-            Evaluate the expression.
-            </summary>
+            <summary> Evaluate the expression. </summary>
             <param name="data">The <see cref="T:Parser.DataStore"/> reference.</param>
             <remarks>If the evaluation fails, it always returns <see langword="false"/>.</remarks>
         </member>
@@ -95,9 +93,6 @@
             </list>
             </summary>
             <remarks>Any string may be used as a key.</remarks>
-        </member>
-        <member name="P:Parser.DataStore.Parser">
-            <summary>A reference to the parser containting this data.</summary>
         </member>
         <member name="P:Parser.DataStore.HasData">
             <summary>Gets a value indicating whether the collection contains any elements.</summary>
@@ -191,7 +186,15 @@
             <summary>Thrown when there is a problem parsing the file inferences.</summary>
         </member>
         <member name="T:Parser.Exceptions.InvalidDefinitionException">
-            <summary>Represents an exception that is thrown when an invalid parse type is passed to a generate operation.</summary>
+            <summary>Represents an exception that is thrown when there is an error parsing a Spec.</summary>
+        </member>
+        <member name="M:Parser.Exceptions.InvalidDefinitionException.#ctor">
+            <summary>Creates a generic error message.</summary>
+        </member>
+        <member name="M:Parser.Exceptions.InvalidDefinitionException.#ctor(System.String,System.Exception)">
+            <summary>Creates a specific error message and references another <see cref="T:System.Exception"/>.</summary>
+            <param name="message">The message to display.</param>
+            <param name="innerException">The inner <see cref="T:System.Exception"/>.</param>
         </member>
         <member name="T:Parser.Exceptions.OperationBadInputTypeException">
             <summary>Thrown when the operation expects a different type of input than what it was given.</summary>
@@ -287,9 +290,9 @@
         <member name="F:Parser.OpStatus.LoopBreak">
             <summary>The loop was exited.</summary>
         </member>
-        <member name="F:Parser.OpStatus.LoopContinue">
-            <summary>The loop advanced to the next iteration.</summary>
-            <remarks>This is set by <see cref="T:Parser.Ops.ForCountOperation"/>, <see cref="T:Parser.Ops.ForEachOperation"/>, and <see cref="T:Parser.Ops.WhileOperation"/> loops.</remarks>
+        <member name="F:Parser.OpStatus.NoExecute">
+            <summary>The operation does not have an execute step.</summary>
+            <remarks>This is set by operations that specify the <see cref="P:Parser.Ops.IOperation.NoExecution"/> flag.</remarks>
         </member>
         <member name="F:Parser.OpStatus.Fail">
             <summary>A generic failure status that indicates an operation has failed.</summary>
@@ -354,6 +357,16 @@
         <member name="P:Parser.Ops.AddItemOperation.ParameterKeys">
             <summary>A dictionary of property names and data keys to pull their value from.</summary>
         </member>
+        <member name="P:Parser.Ops.BreakOperation.Null">
+            <summary>Created during parsing as a placeholder until unpacking.</summary>
+        </member>
+        <member name="P:Parser.Ops.BreakOperation.BreakTarget">
+            <summary>The position to break to.</summary>
+            <remarks>This will usually be the position after the original loop statement.</remarks>
+        </member>
+        <member name="P:Parser.Ops.BreakOperation.BreakCursor">
+            <summary>The key storing the cursor for the current loop.</summary>
+        </member>
         <member name="T:Parser.Ops.DebugPrintKeyOperation">
             <summary>Prints a key that implements <see cref="T:Common.IPrintable"/>.</summary>
             <remarks>If the key does not implement <see cref="T:Common.IPrintable"/>, nothing happens, and the operation returns <see cref="F:Parser.OpStatus.Skipped"/>.</remarks>
@@ -385,6 +398,9 @@
         <member name="T:Parser.Ops.DivideOperation">
             <summary>Divides 2 integers to find the quotient.</summary>
         </member>
+        <member name="T:Parser.Ops.EndOperation">
+            <summary>This operation ends the operation sequence with a success.</summary>
+        </member>
         <member name="T:Parser.Ops.ForEachOperation">
             <summary>Iterates over the specified key, storing the current item in another key to be accessed.</summary>
         </member>
@@ -410,20 +426,30 @@
             <param name="cont">Specifies that the operation should not stop the parser upon failure.</param>
             <param name="skip">Specifies that the operation should be skipped.</param>
         </member>
+        <member name="T:Parser.Ops.IValidateOperation">
+            <summary>The interface for having an operation validate itself when the strategy is loaded.</summary>
+        </member>
+        <member name="M:Parser.Ops.IValidateOperation.Validate">
+            <summary>This does not return if validation fails.</summary>
+        </member>
         <member name="T:Parser.Ops.IPlaceholderOperation">
             <summary>For operations that require some work by the parser before they can be iterated through.</summary>
         </member>
-        <member name="M:Parser.Ops.IPlaceholderOperation.Unpack(System.Collections.ObjectModel.Collection{Parser.Ops.IOperation},System.Int32,Parser.XParser)">
+        <member name="M:Parser.Ops.IPlaceholderOperation.Unpack(System.Collections.ObjectModel.Collection{Parser.Ops.IOperation},System.Int32,System.Action{Parser.XParser}@)">
             <summary>Unpacks the operation into a flat structure.</summary>
             <param name="operations">The operation list reference.</param>
             <param name="index">The index of this operation in the sequence.</param>
-            <param name="parser_ref">The parser or strategy reference.</param>
+            <param name="action">This delegate contains a void returning method that must be executed upon the parser, but only after the state is being loaded.</param>
             <returns>The operation count after unpacking.</returns>
         </member>
         <member name="M:Parser.Ops.IPlaceholderOperation.CheckUnpacked">
             <summary>Checks if the operation properly unpacked.</summary>
             <returns>Returns if the operation unpacked correctly, otherwise it will throw a <see  cref="T:Parser.Exceptions.OperationUnpackingException"/>.</returns>
             <exception cref="T:Parser.Exceptions.OperationUnpackingException">The operation did not unpack correctly.</exception>
+        </member>
+        <member name="T:Parser.Ops.JumpOperation">
+            <summary>A Jump operation. One of the target properties must be set.</summary>
+            <remarks>You cannot end the strategy by jumping to target index -1.</remarks>
         </member>
         <member name="P:Parser.Ops.LoopOperation.CursorKey">
             <summary>The key name to store this loop operation's <see cref="T:Parser.CursorData"/>.</summary>
@@ -453,6 +479,31 @@
             <param name="condition">The condition to check.</param>
             <param name="msg">The exception message.</param>
             <exception cref="T:Parser.Exceptions.OperationException"></exception>
+        </member>
+        <member name="M:Parser.Ops.Operation.GetA(System.String,System.Xml.Linq.XElement)">
+            <summary>Gets the attribute from this <see cref="T:System.Xml.Linq.XElement"/>.</summary>
+            <param name="name">The attribute name.</param>
+            <param name="parent">The element to get the attribute from.</param>
+            <returns>The <see langword="string"/> value of the attribute, or <see langword="null"/> if the attribute does not exist.</returns>
+        </member>
+        <member name="M:Parser.Ops.Operation.GetI(System.String,System.Xml.Linq.XElement)">
+            <summary>Gets the <see langword="int"/> value of the attribute from this <see cref="T:System.Xml.Linq.XElement"/>.</summary>
+            <param name="name">The attribute name.</param>
+            <param name="parent">The element to get the attribute from.</param>
+            <returns>The <see langword="int"/> value of the attribute, or -1 if it does not exist.</returns>
+        </member>
+        <member name="M:Parser.Ops.Operation.GetS(System.String,System.Xml.Linq.XElement)">
+            <summary>Gets the <see langword="string"/> value of the attribute from this <see cref="T:System.Xml.Linq.XElement"/>.</summary>
+            <param name="name">The attribute name.</param>
+            <param name="parent">The element to get the attribute from.</param>
+            <returns>The <see langword="string"/> value of the attribute, or <see cref="F:System.String.Empty"/> if it does not exist.</returns>
+        </member>
+        <member name="M:Parser.Ops.Operation.GetB(System.String,System.Xml.Linq.XElement,System.Boolean)">
+            <summary>Gets the <see langword="bool"/> value of the attribute from this <see cref="T:System.Xml.Linq.XElement"/>.</summary>
+            <param name="name">The attribute name.</param>
+            <param name="parent">The element to get the attribute from.</param>
+            <param name="if_null">The value to return if the attribute does not exist.</param>
+            <returns>The <see langword="bool"/> value of the attribute, or the value of <paramref name="if_null"/> if it does not exist.</returns>
         </member>
         <member name="P:Parser.Ops.Operation.Status">
             <summary>The status of the operation.</summary>
@@ -484,16 +535,6 @@
             <exception cref="T:Parser.Exceptions.OperationException"></exception>
             <exception cref="T:Parser.Exceptions.OperationBadDefinitionException">Method was not overridden, or NoExecute was not set.</exception>
         </member>
-        <member name="P:Parser.Ops.OperationBreak.Null">
-            <summary>Created during parsing as a placeholder until unpacking.</summary>
-        </member>
-        <member name="P:Parser.Ops.OperationBreak.BreakTarget">
-            <summary>The position to break to.</summary>
-            <remarks>This will usually be the position after the original loop statement.</remarks>
-        </member>
-        <member name="P:Parser.Ops.OperationBreak.BreakCursor">
-            <summary>The key storing the cursor for the current loop.</summary>
-        </member>
         <member name="T:Parser.Ops.OperationCheckLoopCondition">
             <summary>This is placed at the start of a while loop.</summary>
             <param name="condition">The condition to check.</param>
@@ -505,12 +546,6 @@
             <param name="condition">The condition to check.</param>
             <param name="cursor_key">The key for the cursor.</param>
             <param name="break_target">The target index to break to.</param>
-        </member>
-        <member name="T:Parser.Ops.OperationEnd">
-            <summary>This operation ends the operation sequence with a success.</summary>
-        </member>
-        <member name="M:Parser.Ops.OperationEnd.#ctor(System.Boolean)">
-            <summary>This operation ends the operation sequence with a success.</summary>
         </member>
         <member name="T:Parser.Ops.OperationLabel">
             <summary>A label that can be referenced from a jump statement.</summary>
@@ -632,6 +667,9 @@
         <member name="T:Parser.Ops.Text.LoadOperation">
             <summary>Loads a path as text.</summary>
         </member>
+        <member name="T:Parser.Ops.Text.NodeOperation">
+            <summary>Generates nodes from tokens.</summary>
+        </member>
         <member name="T:Parser.Ops.Text.ReplaceOperation">
             <summary>
             Takes an input as a <see langword="string"/> or a collection of strings,
@@ -669,7 +707,7 @@
             Internally uses a <see cref="T:Parser.Tokens.TokenAssembler"/> to do the work.
             </summary>
             <remarks><code>
-            InputKey: <see cref="T:Parser.Tokens.TokenCollection"/>, <see cref="T:System.Collections.Generic.IEnumerable`1">IEnumerable</see>&lt;<see cref="T:Parser.Tokens.IToken"/>&gt;<br/>
+            InputKey: <see cref="T:Parser.Tokens.TokenCollection"/>, <see cref="T:System.Collections.Generic.IEnumerable`1">IEnumerable</see>&lt;<see cref="T:Parser.Tokens.IExtToken"/>&gt;<br/>
             OutputKey: <see cref="T:Parser.Tokens.TokenCollection"/></code>
             <br/>
             </remarks>
@@ -806,6 +844,12 @@
         <member name="P:Parser.Spec.TokenRuleSet">
             <summary>A rule set for a capture tokenizer.</summary>
         </member>
+        <member name="M:Parser.SpecInstructionParser.LoadSpecXML(System.String)">
+            <summary>Loads a spec as an XML document.</summary>
+            <param name="path">The path to the file.</param>
+            <returns>A list of <see cref="T:Parser.Spec"/> objects that were parsed.</returns>
+            <exception cref="T:System.IO.InvalidDataException"></exception>
+        </member>
         <member name="T:Parser.Tokens.ChkToken">
             <summary>Builds a <see cref="T:Parser.Tokens.ChkToken"/> from a <see langword="string"/>.<br/>
             <list type="bullet">
@@ -854,7 +898,7 @@
             <param name="action">The action to call.</param>
             <remarks>This will not call both Value and ValueList. It chooses based on the quantity of the list.</remarks>
         </member>
-        <member name="P:Parser.Tokens.IToken.AssignTo">
+        <member name="M:Parser.Tokens.IExtToken.ToString(System.Int32)">
             <summary>Assigned at match, cleared if match fails, kept if passes.</summary>
         </member>
         <member name="T:Parser.Tokens.TokenAssemblyResult">
@@ -887,7 +931,7 @@
         <member name="F:Parser.Tokens.TokenCollection._tokens">
             <summary>The internal token list.</summary>
         </member>
-        <member name="M:Parser.Tokens.TokenCollection.#ctor(System.Collections.Generic.IEnumerable{Parser.Tokens.IToken})">
+        <member name="M:Parser.Tokens.TokenCollection.#ctor(System.Collections.Generic.IEnumerable{Parser.Tokens.IExtToken})">
             <summary>Creates the collection from a collection of tokens.</summary>
             <param name="tokens">The tokens to add to the list.</param>
         </member>
@@ -926,11 +970,6 @@
             </remarks>
         </member>
         <member name="M:Parser.Tokens.TokenRule.#ctor(System.String,System.String)">
-            <summary>Use this constructor to make a basic non-recursive group rule.</summary>
-            <param name="typeToAssign">The type to assign to the assembled token.</param>
-            <param name="ruleStringData">The assembly definition.</param>
-        </member>
-        <member name="M:Parser.Tokens.TokenRule.#ctor(System.Object,System.String)">
             <summary>Use this constructor to make a basic non-recursive group rule.</summary>
             <param name="typeToAssign">The type to assign to the assembled token.</param>
             <param name="ruleStringData">The assembly definition.</param>
@@ -1030,11 +1069,14 @@
         <member name="P:Parser.XParser.NextOp">
             <summary>The next operation.</summary>
         </member>
-        <member name="P:Parser.XParser.LastStatus">
-            <summary>The status of the last operation performed.</summary>
-        </member>
         <member name="P:Parser.XParser.LocalDefaultSpec">
             <summary>Gets the file data as a list of bytes.</summary>
+        </member>
+        <member name="P:Parser.XParser.ParsedOperations">
+            <summary>The flattened and parsed operation strategy.</summary>
+        </member>
+        <member name="P:Parser.XParser.CurrentStrategy">
+            <summary>A sequence of <see cref="T:Parser.Ops.IOperation"/> objects that process data.</summary>
         </member>
         <member name="M:Parser.XParser.OperationLoad(Parser.OperationStrategy)">
             <summary>Loads the operations into a flat pattern.</summary>

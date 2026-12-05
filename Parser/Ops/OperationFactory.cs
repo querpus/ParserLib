@@ -48,7 +48,7 @@ public static class OperationFactory
   private static Dictionary<string, string> GetValueList (XElement? parent = null) => [.. parent?.Elements().Select(i => new KeyValuePair<string, string>(i.Attribute("name")?.Value ?? SE, i.Attribute("content_var")?.Value ?? SE)) ?? []];
   //private static IEnumerable<XElement> GetElems (XElement? parent = null) => parent?.Elements() ?? [];
   private static IEnumerable<XElement> GetElems (string name, XElement? parent = null) => parent?.Elements(NS + name) ?? [];
-  private static readonly Dictionary<int, OperationIf?> IfDictionary = new() { [0] = null };
+  private static readonly Dictionary<int, IfOperation?> IfDictionary = new() { [0] = null };
   private static int IfDepth;
   public static IOperation? Produce (XElement? element)
   {
@@ -101,14 +101,14 @@ public static class OperationFactory
       if (lname is "If")
       {
         IfBlockConditional section = GetIfOption(element);
-        OperationIf block = new() { Options = [section] };
+        IfOperation block = new() { Options = [section] };
         IfDictionary[IfDepth] = block;
         return block;
       }
 
       if (lname is "ElseIf")
       {
-        OperationIf? @if = IfDictionary[IfDepth] ?? throw Err.ThrowBadDef("ElseIf block without preceding If block.");
+        IfOperation? @if = IfDictionary[IfDepth] ?? throw Err.ThrowBadDef("ElseIf block without preceding If block.");
         IfBlockConditional section = GetIfOption(element);
         @if.Options.Add(section);
         return null;
@@ -116,7 +116,7 @@ public static class OperationFactory
 
       if (lname is "Else")
       {
-        OperationIf? @if = IfDictionary[IfDepth] ?? throw Err.ThrowBadDef("ElseIf block without preceding If block.");
+        IfOperation? @if = IfDictionary[IfDepth] ?? throw Err.ThrowBadDef("ElseIf block without preceding If block.");
         IfBlockConditional section = GetIfOption(element);
         @if.Options.Add(section);
         _ = IfDictionary.Remove(IfDepth);
@@ -127,9 +127,15 @@ public static class OperationFactory
 
       return lname switch
       {
-        "GotoOpIndex" when target is not DNE and not 0 => new JumpOperation { TargetIndex = target },
-        "GotoOpIndex" when target_var.IsNotEmpty => new JumpOperation { TargetIndexVar = target_var },
-        "GotoLabel" => new JumpOperation
+        "Jump" when target > 0 => new JumpOperation
+        {
+          TargetIndex = target
+        },
+        "Jump" when target_var.IsNotEmpty => new JumpOperation
+        {
+          TargetIndexVar = target_var
+        },
+        "Jump" => new JumpOperation
         {
           TargetLabel = name
         },
@@ -184,12 +190,15 @@ public static class OperationFactory
           InputKey = input_var,
           OutputKey = output_var
         },
-        "Terminate" => new OperationEnd(success.Like("false")),
+        "Terminate" => new EndOperation
+        {
+          Success = success.Like("true", "yes")
+        },
         // These are setup during unpacking, so they can be used as placeholders for
         // break/continue targets in loops and switches. They will be replaced with the
         // correct target index during unpacking.
-        "Break" => OperationBreak.Null,
-        "Continue" => OperationContinue.Null,
+        "Break" => BreakOperation.Null,
+        "Continue" => ContinueOperation.Null,
         "Switch" => new OperationSwitch
         {
           ConditionString = condition,

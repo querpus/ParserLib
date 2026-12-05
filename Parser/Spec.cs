@@ -13,7 +13,7 @@ namespace Parser;
 public class Spec : IHasTokenRuleSet, IHasNodeRuleSet, ISerializable
 {
   /// <summary>The name of this Spec.</summary>
-  [XmlElement(DataType = "string", Order = 1)]
+  [XmlAttribute(DataType = "string", AttributeName = "name")]
   public required string Name { get; init; }
   /// <summary>An <see cref="OperationStrategy"/> of <see cref="IOperation"/> objects that are executed in order to produce the result.</summary>
   public OperationStrategy Operations { get; init; } = [];
@@ -39,7 +39,7 @@ public class Spec : IHasTokenRuleSet, IHasNodeRuleSet, ISerializable
   /// <remarks>Useful for adding ignore case to the entire defintion.</remarks>
   public RT DefaultRuleSet { get; init; } = RT.None;
   /// <summary>Token rules for the tokenize operation.</summary>
-  public TokenRuleCollection TokenRules { get; init; } = [];
+  public Collection<TokenRule> TokenRules { get; init; } = [];
   /// <summary>Group token rules for the token assembly operation.</summary>
   public Collection<TokenRule> GroupTokenRules { get; init; } = [];
   /// <summary>A rule set for a capture tokenizer.</summary>
@@ -61,8 +61,13 @@ public class Spec : IHasTokenRuleSet, IHasNodeRuleSet, ISerializable
     spec_root.Children.Add(inferences);
     spec_root.Children.Add(token_lookups);
 
-    XMLContentNode attr_value_textfile = new() { Content = IsTextFile.ToString() };
+    XMLContentNode attr_value_spectype = new() { Content = IsTextFile ? "text" : "bytes" };
     XMLContentNode attr_value_ignorecase = new() { Content = (SC == SCOIC).ToString() };
+    XMLContentNode attr_value_name = new() { Content = Name };
+
+    spec_root.Attributes.Add("type", attr_value_spectype);
+    spec_root.Attributes.Add("name", attr_value_name);
+    spec_root.Attributes.Add("ignore_case", attr_value_ignorecase);
 
     foreach (var rule in TokenRules)
     {

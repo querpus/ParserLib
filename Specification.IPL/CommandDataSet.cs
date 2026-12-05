@@ -170,7 +170,6 @@ public class CommandDataSet : IEquatable<CommandDataSet>, ISerializable, ICompar
   /// <returns>The data at the given index as an <see langword="int"/>.</returns>
   public int GetIntData (int index)
   {
-    DebugIn("CommandDataSet", "GetIntData");
     if (!Data.TryGetValue(index, out object? data_obj))
     {
       _ = Err.ThrowBadDef($"No data at index {index}.");

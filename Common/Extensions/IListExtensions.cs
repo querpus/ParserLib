@@ -85,10 +85,6 @@ public static class IListExtensions
       list.RemoveLast();
       return item;
     }
-  }
-
-  extension<T> (IList<T> list)
-  {
     public void RemoveCount (int count, int startat = 0)
     {
       if (list is null)
@@ -106,7 +102,6 @@ public static class IListExtensions
       list.InsertMany(atIndex, replaceWith);
     }
   }
-
   extension([NotNull] IList<string> list)
   {
     public void TrimEmpty ()

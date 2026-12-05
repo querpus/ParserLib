@@ -4,7 +4,6 @@ namespace Parser.Tokens;
 
 public sealed class TokenAssembler
 {
-  private const string Area = nameof(TokenAssembler);
   private readonly Collection<TokenRule> _rules;
 
   // Temp fields
@@ -15,7 +14,7 @@ public sealed class TokenAssembler
   private TokenCollection _pass_list = [];
   private readonly TokenCollection _parent_list = [];
 
-  public TokenAssembler (TokenRuleCollection rules, Spec spec)
+  public TokenAssembler (Collection<TokenRule> rules, Spec spec)
   {
     _rules = rules;
     _spec = spec;
@@ -36,7 +35,6 @@ public sealed class TokenAssembler
   }
   public void Parse ()
   {
-    DebugIn(Area, "Parse");
 
     Validate();
     if (_rule.GroupSequence.IsEmpty)
@@ -49,9 +47,8 @@ public sealed class TokenAssembler
         catch (ArgumentException ae) { Log(MsgClass.Error, $"{ae.Message}", this); }
       }
     }
-    DebugOut();
   }
-  private void Construct (int first_token_index, TokenCollection tokens_to_assemble)
+  private void Construct (int first_token_index, Collection<(TokenRef Piece, IExtToken Token)> tokens_to_assemble)
   {
     Validate();
 
@@ -62,16 +59,15 @@ public sealed class TokenAssembler
     ComplexToken complex_token = new()
     {
       Type = _rule.TypeToAssign,
-      Children = [.. tokens_to_assemble],
+      Children = [.. tokens_to_assemble.Select(i => i.Token)],
       Spec = _spec,
     };
 
-    foreach (IToken token in tokens_to_assemble)
+    foreach (var (piece, token) in tokens_to_assemble)
     {
-      if (token.AssignTo is not null)
+      if (piece is not TokenRef.Ignore)
       {
-        TokenRef tr = token.AssignTo.Value;
-        complex_token.AddPieceType(tr, token);
+        complex_token.AddPieceType(piece, token);
       }
     }
 
@@ -81,9 +77,8 @@ public sealed class TokenAssembler
   }
   private int ExecRule ()
   {
-    DebugIn(Area, "ExecRule");
     Validate();
-    TokenCollection assembly = [];
+    Collection<(TokenRef Piece, IExtToken Token)> assembly = [];
     int first_token_index = -1;
     _constructed_items = 0;
     int node_index = 0, token_index = 0;
@@ -92,15 +87,13 @@ public sealed class TokenAssembler
     while (true)
     {
       ChkToken? node = node_index >= _rule.GroupSequence.Count ? null : _rule.GroupSequence[node_index];
-      IToken? token = token_index >= _tokens.Count ? null : _tokens[token_index];
+      IExtToken? token = token_index >= _tokens.Count ? null : _tokens[token_index];
       bool isMult = node?.TokenRule.HasFlag(RT.Mult) ?? false;
       bool isOpt = node?.TokenRule.HasFlag(RT.Opt) ?? false;
       allow_fail = isOpt || allow_fail;
 
       void reset_match ()
       {
-        foreach (IToken t in assembly)
-          t.AssignTo = null;
         node_index = 0;
         assembly.Clear();
         first_token_index = -1;
@@ -140,8 +133,7 @@ public sealed class TokenAssembler
         if (first_token_index == -1)
           first_token_index = token_index;
 
-        assembly.Add(token);
-        token.AssignTo = node.AssignTo;
+        assembly.Add((node.AssignTo, token));
 
         if (isMult)
           allow_fail = true;
@@ -184,12 +176,10 @@ public sealed class TokenAssembler
         continue;
       }
     }
-    DebugOut();
     return _constructed_items;
   }
-  public TokenAssemblyResult Execute (IEnumerable<IToken> tokens)
+  public TokenAssemblyResult Execute (IEnumerable<IExtToken> tokens)
   {
-    DebugIn(Area, "Execute");
     _tokens = [.. tokens.Order()];
     _pass_list = [.. tokens];
 
@@ -247,7 +237,6 @@ public sealed class TokenAssembler
     }
 
     Log(MsgClass.GreenInfo, "Token Assembly Complete", this);
-    DebugOut();
     return new(_pass_list, _parent_list, _tokens);
   }
 

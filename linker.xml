@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<linker xmlns="linker">
+  <assembly fullname="Parser">
+    <type fullname="Spec" preserve="all"/>
+  </assembly>
+  <assembly fullname="Specification.ZDoom">
+    <type fullname="Spec" preserve="all"/>
+  </assembly>
+  <assembly fullname="Specification.WAD">
+    <type fullname="Spec" preserve="all"/>
+  </assembly>
+  <assembly fullname="Specification.JSON">
+    <type fullname="Spec" preserve="all"/>
+  </assembly>
+  <assembly fullname="Specification.XML">
+    <type fullname="Spec" preserve="all"/>
+  </assembly>
+  <assembly fullname="Specification.INI">
+    <type fullname="Spec" preserve="all"/>
+  </assembly>
+  <assembly fullname="Specification.REG">
+    <type fullname="Spec" preserve="all"/>
+  </assembly>
+</linker>

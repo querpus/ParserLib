@@ -1,5 +1,3 @@
-using System.Collections.Immutable;
-
 using Specification.ZDoom;
 
 namespace UnitTest;
@@ -32,7 +30,7 @@ public class ACSTests
     TokenFactory tokenFactory = new(Definition.ACS);
     TokenAssembler tokenAssembler = new(Definition.ACS);
 
-    ImmutableList<IToken> tokens = tokenFactory.Tokenize(to_parse);
+    IEnumerable<IExtToken> tokens = tokenFactory.Tokenize(to_parse);
     Assert.NotEmpty(tokens);
     TokenAssemblyResult tc = tokenAssembler.Execute([.. tokens]);
     _ = Assert.Single(tc.Hierarchy);
@@ -40,13 +38,32 @@ public class ACSTests
 
   [Theory]
   [InlineData("var + (564 * 45) / func_call(expr + other_expr) == 74")]
-  public void ACS_ExpressionParse (string to_parse)
+  public static void ACS_ExpressionParse (string to_parse)
   {
     TokenFactory tokenFactory = new(Definition.ACS);
     TokenAssembler tokenAssembler = new(Definition.ACS);
-    ImmutableList<IToken> tokens = tokenFactory.Tokenize(to_parse);
+    IEnumerable<IExtToken> tokens = tokenFactory.Tokenize(to_parse);
     Assert.NotEmpty(tokens);
     TokenAssemblyResult tc = tokenAssembler.Execute([.. tokens]);
     _ = Assert.Single(tc.Hierarchy);
+  }
+
+  [Fact]
+  public void IEnumerableMutablityTest ()
+  {
+    static IEnumerable<int> doTask (IEnumerable<int> input)
+    {
+      Collection<int> input_col = (Collection<int>) input;
+
+      input_col.RemoveAt(0);
+
+      return input_col;
+    }
+
+    Collection<int> original = [0, 1, 2, 3];
+
+    IEnumerable<int> afterTask = doTask(original);
+
+    Assert.Equal(original, afterTask);
   }
 }

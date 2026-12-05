@@ -1,3 +1,5 @@
+using System.Xml.Linq;
+
 namespace Parser.Ops;
 
 public class SampleOperation : Operation
@@ -26,7 +28,6 @@ public class SampleOperation : Operation
 /// </summary>
 public abstract class Operation : IOperation
 {
-  private const string Area = nameof(Operation);
   #region Throwing Functions
   /// <summary>Throws an <see cref="OperationException"/> if condition is <see langword="true"/>.</summary>
   /// <param name="condition">The condition to check.</param>
@@ -36,6 +37,30 @@ public abstract class Operation : IOperation
   {
     if (condition) throw new OperationException(msg);
   }
+  #endregion
+  #region Interpreter Helpers
+  /// <summary>Gets the attribute from this <see cref="XElement"/>.</summary>
+  /// <param name="name">The attribute name.</param>
+  /// <param name="parent">The element to get the attribute from.</param>
+  /// <returns>The <see langword="string"/> value of the attribute, or <see langword="null"/> if the attribute does not exist.</returns>
+  protected static string? GetA (string name, XElement? parent = null) => parent?.Attribute(name)?.Value;
+  /// <summary>Gets the <see langword="int"/> value of the attribute from this <see cref="XElement"/>.</summary>
+  /// <param name="name">The attribute name.</param>
+  /// <param name="parent">The element to get the attribute from.</param>
+  /// <returns>The <see langword="int"/> value of the attribute, or -1 if it does not exist.</returns>
+  protected static int GetI (string name, XElement? parent = null) => GetA(name, parent) is not string s ? -1 : int.Parse(s, CIIC);
+  /// <summary>Gets the <see langword="string"/> value of the attribute from this <see cref="XElement"/>.</summary>
+  /// <param name="name">The attribute name.</param>
+  /// <param name="parent">The element to get the attribute from.</param>
+  /// <returns>The <see langword="string"/> value of the attribute, or <see cref="string.Empty"/> if it does not exist.</returns>
+  protected static string GetS (string name, XElement? parent = null) => GetA(name, parent) ?? SE;
+  /// <summary>Gets the <see langword="bool"/> value of the attribute from this <see cref="XElement"/>.</summary>
+  /// <param name="name">The attribute name.</param>
+  /// <param name="parent">The element to get the attribute from.</param>
+  /// <param name="if_null">The value to return if the attribute does not exist.</param>
+  /// <returns>The <see langword="bool"/> value of the attribute, or the value of <paramref name="if_null"/> if it does not exist.</returns>
+  protected static bool GetB (string name, XElement? parent = null, bool if_null = false) => bool.TryParse(GetA(name, parent), out bool result) && result && !if_null;
+
   #endregion
   #region Stored Keys & Data
   /// <summary>The status of the operation.</summary>
@@ -73,7 +98,6 @@ public abstract class Operation : IOperation
   /// and then caught by the <see cref="XParser"/>.</returns>
   public OpStatus DoOperation ([NotNull] XParser parser_ref)
   {
-    DebugIn(Area, "DoOperation");
 
     if (SkipOperation)
       return OpStatus.Skipped;
@@ -85,15 +109,34 @@ public abstract class Operation : IOperation
 
     if (!NoExecution)
     {
-      DebugIn(this.TypeName, nameof(Execute));
-      Execute();
-      DebugOut();
+      try
+      {
+        Execute();
+      }
+      catch (Exception) when (ContinueOnFail)
+      {
+        Log(MsgClass.Warning, $"Failure overriden by {this.TypeName}. (ContinueOnFail = true)", this);
 
+        if (!Status.IsFail)
+        {
+          Status = OpStatus.FailOverride;
+        }
+      }
       if (Status is OpStatus.AtStart)
         Log(MsgClass.Warning, $"Status was not defined in operation {this.TypeName}.", this);
     }
+    else
+    {
+      Status = OpStatus.NoExecute;
+    }
 
-    DebugOut();
+    if (Status.IsFail)
+    {
+      Status = ContinueOnFail
+        ? OpStatus.FailOverride
+        : throw new OperationException($"Operation {this.TypeName} failed with status {Status}.");
+    }
+
     return Status;
   }
   /// <summary>

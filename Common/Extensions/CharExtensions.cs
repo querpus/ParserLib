@@ -23,6 +23,7 @@ public static class CharExtensions
     public bool IsLC => c.In('a'..'z');
     public bool IsUC => c.In('A'..'Z');
     public bool IsCtrl => c is < ' ' or DEL;
+    public bool IsLineEnding => c is '\n' or '\r';
     /// <summary>Checks if this character must be represented in 16 bits (256-65535).</summary>
     /// <returns><see langword="true"/> if it is within the specified range, otherwise <see langword="false"/>.</returns>
     public bool Is16bit => c.In(256, short.MaxValue);

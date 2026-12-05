@@ -1,6 +1,7 @@
 namespace Parser.Ops;
 
 /// <summary>A label that can be referenced from a jump statement.</summary>
+[OperationElementName("Label")]
 public sealed class OperationLabel : Operation, IPlaceholderOperation
 {
   /// <summary>The name of this label.</summary>

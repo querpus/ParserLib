@@ -403,9 +403,8 @@ FodyWeavers.xsd
 *.msm
 *.msp
 
+# Custom addtions
 *.sln.iml
 *.zip
-
-*.csproj.lscache
+*.[Ll][Ss][Cc][Aa][Cc][Hh][Ee]
 ~%*.xlsm
-/Parser.Nodes/NodeContext.Old.cs

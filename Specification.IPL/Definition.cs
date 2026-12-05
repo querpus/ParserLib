@@ -3,6 +3,7 @@
 using Common.Extensions;
 
 using Parser.Inference;
+using Parser.Nodes;
 using Parser.Ops.Text;
 using Parser.Tokens;
 
@@ -86,7 +87,7 @@ public static class Definition
   public static Regex OpRegex => new(Regex, Spec.RxOpt);
   #endregion
 
-  private const RegexOptions RxOpts = ROML | ROIPW | ROEC | ROSL;
+  private const RegexOptions RxOpts = ROML | ROIPW | ROEC | ROSL | ROCI;
 
   [DefinitionExport]
   public static Spec Spec => new()
@@ -142,6 +143,8 @@ public static class Definition
       new("Line", "n:Letter{[ABDHILMQ]} v:Value qa:Prop xo:Sc"),
       new("Prop", "n:Letter{[chlw]} q:Value xo:Sc"),
       new("Qty", "n:(Rs|Us) q:Value xo:Sc")
-    ]
+    ],
+    NodeRuleSet = StandardRuleSets.IPLRuleSet,
+    TokenRuleSet = StandardRuleSets.IPLTokenRuleSet,
   };
 }

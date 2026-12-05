@@ -222,7 +222,9 @@
         The type of rule. This is used for token rules.
       </xs:documentation>
     </xs:annotation>
-    <xs:restriction base="xs:token"><!--<xs:enumeration value="None"/>--><!-- Token Rule Types -->
+    <xs:restriction base="xs:token">
+      <!--<xs:enumeration value="None"/>-->
+      <!-- Token Rule Types -->
       <xs:enumeration value="Competitive"/>
       <xs:enumeration value="TokenMatch"/>
       <xs:enumeration value="TokenExact"/>
@@ -231,11 +233,20 @@
       <xs:enumeration value="SplitMatch"/>
       <xs:enumeration value="SplitExact"/>
       <xs:enumeration value="StoreExtra"/>
-      <xs:enumeration value="StoreOther"/><!-- Combos --><!-- IgnoredToken & TokenMatch -->
-      <xs:enumeration value="ThrowMatch"/><!-- IgnoredToken & Competitive -->
-      <xs:enumeration value="TokenComment"/><!-- Flags -->
+      <xs:enumeration value="StoreOther"/>
+      <!-- Combos -->
+      <!-- IgnoredToken & TokenMatch -->
+      <xs:enumeration value="ThrowMatch"/>
+      <!-- IgnoredToken & Competitive -->
+      <xs:enumeration value="TokenComment"/>
+      <!-- Flags -->
       <xs:enumeration value="IgnoreCase"/>
-      <xs:enumeration value="IgnoredToken"/><!--<xs:enumeration value="Opt"/>--><!--<xs:enumeration value="Mult"/>--><!--<xs:enumeration value="Recursive"/>--><!-- Opt & Mult --><!--<xs:enumeration value="Any"/>-->
+      <xs:enumeration value="IgnoredToken"/>
+      <!--<xs:enumeration value="Opt"/>-->
+      <!--<xs:enumeration value="Mult"/>-->
+      <!--<xs:enumeration value="Recursive"/>-->
+      <!-- Opt & Mult -->
+      <!--<xs:enumeration value="Any"/>-->
     </xs:restriction>
   </xs:simpleType>
   <xs:simpleType name="TokenRuleTypeList">
@@ -249,20 +260,104 @@
   </xs:simpleType>
   <xs:simpleType name="RegexOptionType">
     <xs:restriction base="xs:token">
-      <xs:enumeration value="CaseInsensitive"/>
+      <xs:enumeration value="None">
+        <xs:annotation>
+          <xs:documentation>
+            No special options.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="CaseInsensitive">
+        <xs:annotation>
+          <xs:documentation>
+            Ignores case when matching.
+          </xs:documentation>
+        </xs:annotation>
+        </xs:enumeration>
       <xs:enumeration value="MultiLine"/>
       <xs:enumeration value="DotMatchesNewline"/>
       <xs:enumeration value="RightToLeft"/>
       <xs:enumeration value=""/>
     </xs:restriction>
-  </xs:simpleType><!-- Groups TODO: Finish Documentation -->
+  </xs:simpleType>
+  <xs:simpleType name="DataReadType">
+    <xs:restriction base="NonEmptyTokenType">
+      <xs:enumeration value="binary">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of bytes, stored internally as a Memory&lt;byte&gt; object.
+            If the length attribute is not defined, it reads until the cursor reaches the end.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="string">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of charcters, stored internally as a string.
+            If the length attribute is not defined, it reads until the cursor reaches the end.
+            If the encoding attribute is not defined, it uses ASCII by default.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="text">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of charcters, stored internally as a string.
+            If the length attribute is not defined, it reads until the cursor reaches the end.
+            If the encoding attribute is not defined, it uses ASCII by default.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="int">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of 4 bytes, stored internally as an int.
+            If the endian attribute is not defined, this uses little-endian order.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="long">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of 8 bytes, stored internally as a long integer (64 bit).
+            If the endian attribute is not defined, this uses little-endian order.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="int64">
+        <xs:annotation>
+          <xs:documentation>
+            Reads a sequence of 8 bytes, stored internally as a long integer (64 bit).
+            If the endian attribute is not defined, this uses little-endian order.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="short">
+        <xs:annotation>
+          <xs:documentation>
+            Reads 2 bytes, stored internally as a short integer.
+            If the endian attribute is not defined, this uses little-endian order.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="byte">
+        <xs:annotation>
+          <xs:documentation>
+            Reads 1 byte, stored internally as an unsigned byte.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <!-- Groups TODO: Finish Documentation -->
   <xs:group name="IfGroup">
     <xs:sequence>
       <xs:element name="If" type="ConditionType" minOccurs="1" maxOccurs="1"/>
       <xs:element name="ElseIf" type="ConditionType" minOccurs="0" maxOccurs="unbounded"/>
       <xs:element name="Else" type="InnerInstructionSet" minOccurs="0" maxOccurs="1"/>
     </xs:sequence>
-  </xs:group><!-- Complex Types TODO: Finish Documentation -->
+  </xs:group>
+  <!-- Complex Types TODO: Finish Documentation -->
   <xs:complexType name="AddItemType">
     <xs:sequence>
       <xs:element minOccurs="1" maxOccurs="unbounded" name="Property">
@@ -292,53 +387,6 @@
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
-  <xs:complexType name="MatchType">
-    <xs:attribute name="group" type="NonEmptyTokenType" use="optional"/>
-    <xs:attribute name="exact" type="NonEmptyTokenType" use="optional"/>
-    <xs:attribute name="ignorecase" type="xs:boolean" use="optional"/>
-  </xs:complexType><!--<xs:complexType name="EntityDefType">
-    <xs:sequence>
-      <xs:choice minOccurs="1" maxOccurs="unbounded">
-        <xs:element name="MatchRule" type="MatchType" minOccurs="1" maxOccurs="unbounded"/>
-        <xs:element name="Structure" type="StructureType" minOccurs="1" maxOccurs="1"/>
-        <xs:element name="TokenLookup" type="NamedTokenLookupType" minOccurs="1" maxOccurs="unbounded"/>
-        <xs:element name="GroupTokenRule" type="NamedRuleDef" minOccurs="1" maxOccurs="unbounded"/>
-        <xs:element name="CmdSequence" type="InnerInstructionSet" minOccurs="1" maxOccurs="unbounded"/>
-      </xs:choice>
-    </xs:sequence>
-  </xs:complexType>-->
-  <!--<xs:complexType name="StructureContentType">
-    <xs:attribute name="class" type="NonEmptyTokenType" use="required"/>
-  </xs:complexType>
-  <xs:complexType name="StructurePropertyType">
-    <xs:attribute name="name" type="NonEmptyTokenType" use="required" />
-    <xs:attribute name="class" type="NonEmptyTokenType" use="required" />
-    <xs:attribute name="value" type="xs:string" use="optional" />
-    <xs:attribute name="group" type="xs:string" use="optional" />
-  </xs:complexType>
-  <xs:complexType name="StructureListItemType">
-    <xs:choice maxOccurs="1" minOccurs="1">
-      <xs:element name="Property" type="StructurePropertyType" minOccurs="1" maxOccurs="unbounded" />
-      <xs:element name="Content" type="StructureContentType" minOccurs="1" maxOccurs="unbounded" />
-    </xs:choice>
-    <xs:attribute name="class" type="NonEmptyTokenType" use="required" />
-  </xs:complexType>
-  <xs:complexType name="StructurePropertyListType">
-    <xs:sequence>
-      <xs:element name="Item" type="StructureListItemType" minOccurs="1" maxOccurs="unbounded" />
-    </xs:sequence>
-    <xs:attribute name="name" type="NonEmptyTokenType" use="required" />
-    <xs:attribute name="value" type="xs:string" use="optional" />
-  </xs:complexType>
-  <xs:complexType name="StructureType">
-    <xs:sequence>
-      <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="Property" type="StructurePropertyType" />
-        <xs:element name="PropertyList" type="StructurePropertyListType" />
-        <xs:element name="Content" type="StructureContentType" />
-      </xs:choice>
-    </xs:sequence>
-  </xs:complexType>-->
   <xs:complexType name="FileInferencesType">
     <xs:sequence>
       <xs:choice maxOccurs="unbounded">
@@ -362,8 +410,7 @@
     <xs:attribute name="name" use="required" type="NonEmptyTokenType"/>
   </xs:complexType>
   <xs:complexType name="TokenizeType">
-    <xs:attribute name="output_var" use="required" type="DataKeyType"/>
-    <xs:attribute name="input_var" use="required" type="DataKeyType"/>
+    <xs:attributeGroup ref="InputOutputGroup"/>
     <xs:attribute name="tokenizer" use="required" type="TokenizerType"/>
   </xs:complexType>
   <xs:complexType name="SuccessType">
@@ -395,7 +442,7 @@ True by default.
   <xs:complexType name="InnerInstructionSet">
     <xs:sequence>
       <xs:choice maxOccurs="unbounded">
-        <xs:element name="CmdSequence">
+        <!--<xs:element name="CmdSequence">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="Parameter">
@@ -409,18 +456,17 @@ True by default.
             </xs:sequence>
             <xs:attribute name="ref" type="xs:token" use="required"/>
           </xs:complexType>
-        </xs:element>
-        <xs:element name="GotoOpIndex">
-          <xs:complexType>
-            <xs:attributeGroup ref="TargetAttrGroup"/>
-          </xs:complexType>
-        </xs:element>
-        <xs:element name="GotoLabel" type="RequiredNameType">
+        </xs:element>-->
+        <xs:element name="Jump">
           <xs:annotation>
             <xs:documentation>
-              Jumps to a label with the specified name.
+              Jumps to a position with the specified name, target position, or target variable. Position is the compiled position, not the position in XML data.
             </xs:documentation>
           </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="name" type="NonEmptyTokenType" use="optional"/>
+            <xs:attributeGroup ref="TargetAttrGroup"/>
+          </xs:complexType>
         </xs:element>
         <xs:element name="Label" type="RequiredNameType">
           <xs:annotation>
@@ -462,7 +508,7 @@ True by default.
         <xs:element name="ExtOperation">
           <xs:complexType>
             <xs:complexContent>
-              <xs:extension base="InputOutputType">
+              <xs:extension base="RequiredNameType">
                 <xs:sequence>
                   <xs:element name="Parameter" maxOccurs="unbounded">
                     <xs:complexType>
@@ -474,7 +520,7 @@ True by default.
                     </xs:complexType>
                   </xs:element>
                 </xs:sequence>
-                <xs:attribute name="name" use="required" type="NonEmptyTokenType"/>
+                <xs:attributeGroup ref="InputOutputGroup"/>
               </xs:extension>
             </xs:complexContent>
           </xs:complexType>
@@ -493,8 +539,7 @@ True by default.
             </xs:documentation>
           </xs:annotation>
           <xs:complexType>
-            <xs:attribute name="input_var" use="required" type="DataKeyType"/>
-            <xs:attribute name="output_var" use="required" type="DataKeyType"/>
+            <xs:attributeGroup ref="InputOutputGroup"/>
           </xs:complexType>
         </xs:element>
         <xs:element name="Initialize">
@@ -530,19 +575,29 @@ True by default.
             <xs:attributeGroup ref="PositionAttrGroup"/>
           </xs:complexType>
         </xs:element>
-        <xs:element name="Tokenize" type="TokenizeType">
+        <xs:element name="Tokenize">
           <xs:annotation>
             <xs:documentation>
               Tokenizes the string(s) in input_var and stores the resulting tokens in output_var as a TokenCollection.
             </xs:documentation>
           </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Rules" type="TokenRuleList"/>
+            </xs:sequence>
+            <xs:attributeGroup ref="InputOutputGroup"/>
+            <xs:attribute name="tokenizer" use="required" type="TokenizerType"/>
+          </xs:complexType>
         </xs:element>
-        <xs:element name="TokenAssemble" type="InputOutputType">
+        <xs:element name="TokenAssemble">
           <xs:annotation>
             <xs:documentation>
               Assembles tokens into ComplexTokens from basic tokens based on the GroupTokenRules.
             </xs:documentation>
           </xs:annotation>
+          <xs:complexType>
+            <xs:attributeGroup ref="InputOutputGroup"/>
+          </xs:complexType>
         </xs:element>
         <xs:element name="ReadData">
           <xs:complexType>
@@ -629,14 +684,7 @@ True by default.
         <xs:attribute name="name" type="xs:ID" id="groupruledef" use="required"/>
       </xs:extension>
     </xs:complexContent>
-  </xs:complexType><!--<xs:complexType name="RuleDef">
-    <xs:all>
-      <xs:element name="TypeToAssign" minOccurs="0" maxOccurs="1" type="xs:token"/>
-      <xs:element name="Type" type="RuleTypeList" minOccurs="1" maxOccurs="1"/>
-      <xs:element name="Data" minOccurs="0" maxOccurs="1" type="xs:string"/>
-    </xs:all>
-    <xs:attribute name="ref" type="xs:IDREF" id="ruledefref" use="optional"/>
-  </xs:complexType>-->
+  </xs:complexType>
   <xs:complexType name="GroupRuleDef">
     <xs:sequence>
       <xs:element name="Data" minOccurs="1" maxOccurs="1" type="xs:string"/>
@@ -659,18 +707,12 @@ True by default.
         <xs:attribute name="name" type="xs:token" use="required"/>
       </xs:extension>
     </xs:complexContent>
-  </xs:complexType><!--<xs:complexType name="RuleList">
-    <xs:sequence>
-      <xs:element name="Rule" type="RuleDef" maxOccurs="unbounded" minOccurs="0"/>
-    </xs:sequence>
-  </xs:complexType>-->
+  </xs:complexType>
   <xs:complexType name="TokenRuleList">
     <xs:sequence>
       <xs:element name="Rule" type="TokenRuleDef" maxOccurs="unbounded" minOccurs="0"/>
     </xs:sequence>
-    <xs:attribute name="RegexDotMatchesNewline" type="xs:boolean" use="optional"/>
-    <xs:attribute name="RegexMultiLine" type="xs:boolean" use="optional"/>
-    <xs:attribute name="RegexRightToLeft" type="xs:boolean" use="optional"/>
+    <xs:attribute name="default_rule" type="TokenRuleTypeList" use="optional"/>
   </xs:complexType>
   <xs:complexType name="GroupRuleList">
     <xs:sequence>
@@ -688,53 +730,8 @@ True by default.
     <xs:sequence>
       <xs:element name="TokenLookup" type="TokenLookupType" minOccurs="0" maxOccurs="unbounded"/>
     </xs:sequence>
-  </xs:complexType><!--<xs:complexType name="NamedComplexTokenType">
-    <xs:complexContent>
-      <xs:extension base="ComplexTokenType">
-        <xs:attribute name="name" type="xs:token" use="required"/>
-      </xs:extension>
-    </xs:complexContent>
-  </xs:complexType>--><!--<xs:complexType name="ComplexTokenType">
-    <xs:sequence>
-      <xs:element name="Name" maxOccurs="1" minOccurs="0" type="ComplexTokenType"/>
-      <xs:element name="Type" maxOccurs="1" minOccurs="0" type="ComplexTokenType"/>
-      <xs:choice minOccurs="0">
-        <xs:element name="Left" maxOccurs="1" minOccurs="0" type="ComplexTokenType"/>
-        <xs:element name="Center" maxOccurs="1" minOccurs="0" type="ComplexTokenType"/>
-        <xs:element name="Right" maxOccurs="1" minOccurs="0" type="ComplexTokenType"/>
-      </xs:choice>
-      <xs:choice minOccurs="0">
-        <xs:element name="PropertyList" maxOccurs="1" type="ComplexTokenType"/>
-        <xs:element name="Property" maxOccurs="unbounded" type="ComplexTokenType"/>
-      </xs:choice>
-      <xs:choice minOccurs="0">
-        <xs:element name="AddFlagList" maxOccurs="1" type="ComplexTokenType"/>
-        <xs:element name="AddFlag" maxOccurs="unbounded" type="ComplexTokenType"/>
-      </xs:choice>
-      <xs:choice minOccurs="0">
-        <xs:element name="SubFlagList" maxOccurs="1" type="ComplexTokenType"/>
-        <xs:element name="SubFlag" maxOccurs="unbounded" type="ComplexTokenType"/>
-      </xs:choice>
-      <xs:choice minOccurs="0">
-        <xs:element name="ParameterList" maxOccurs="1" type="ComplexTokenType"/>
-        <xs:element name="Parameter" maxOccurs="unbounded" type="ComplexTokenType"/>
-      </xs:choice>
-      <xs:choice minOccurs="0">
-        <xs:element name="StatementList" maxOccurs="1" type="ComplexTokenType"/>
-        <xs:element name="Statement" maxOccurs="unbounded" type="ComplexTokenType"/>
-      </xs:choice>
-      <xs:choice minOccurs="0">
-        <xs:element name="ValueList" maxOccurs="1" type="ComplexTokenType"/>
-        <xs:element name="Value" maxOccurs="unbounded" type="ComplexTokenType"/>
-      </xs:choice>
-    </xs:sequence>
-    <xs:attributeGroup ref="ComplexTokenAttrGroup"/>
-  </xs:complexType>--><!-- Attribute Groups TODO: Finish Documentation -->
-  <xs:attributeGroup name="ComplexTokenAttrGroup">
-    <xs:attribute name="tokentype" type="xs:token"/>
-    <xs:attribute name="class" type="xs:token"/>
-    <xs:attribute name="class_type_params" type="xs:normalizedString"/>
-  </xs:attributeGroup>-->
+  </xs:complexType>
+  <!-- Attribute Groups TODO: Finish Documentation -->
   <xs:attributeGroup name="DataReadLengthAttrGroup">
     <xs:attribute name="length" type="DataReadLength">
       <xs:annotation>
@@ -804,81 +801,12 @@ Referenced data should be an integer equal to or greater than 0.
     </xs:attribute>
   </xs:attributeGroup>
   <xs:attributeGroup name="DataTypeAttrGroup">
-    <xs:attribute name="type" use="required">
+    <xs:attribute name="type" use="required" type="DataReadType">
       <xs:annotation>
         <xs:documentation>
           The type of data.
         </xs:documentation>
       </xs:annotation>
-      <xs:simpleType>
-        <xs:restriction base="NonEmptyTokenType">
-          <xs:enumeration value="binary">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of bytes, stored internally as a Memory&lt;byte&gt; object.
-                If the length attribute is not defined, it reads until the cursor reaches the end.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="string">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of charcters, stored internally as a string.
-                If the length attribute is not defined, it reads until the cursor reaches the end.
-                If the encoding attribute is not defined, it uses ASCII by default.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="text">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of charcters, stored internally as a string.
-                If the length attribute is not defined, it reads until the cursor reaches the end.
-                If the encoding attribute is not defined, it uses ASCII by default.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="int">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of 4 bytes, stored internally as an int.
-                If the endian attribute is not defined, this uses little-endian order.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="long">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of 8 bytes, stored internally as a long integer (64 bit).
-                If the endian attribute is not defined, this uses little-endian order.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="int64">
-            <xs:annotation>
-              <xs:documentation>
-                Reads a sequence of 8 bytes, stored internally as a long integer (64 bit).
-                If the endian attribute is not defined, this uses little-endian order.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="short">
-            <xs:annotation>
-              <xs:documentation>
-                Reads 2 bytes, stored internally as a short integer.
-                If the endian attribute is not defined, this uses little-endian order.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-          <xs:enumeration value="byte">
-            <xs:annotation>
-              <xs:documentation>
-                Reads 1 byte, stored internally as an unsigned byte.
-              </xs:documentation>
-            </xs:annotation>
-          </xs:enumeration>
-        </xs:restriction>
-      </xs:simpleType>
     </xs:attribute>
   </xs:attributeGroup>
   <xs:attributeGroup name="ConditionAttrGroupReq">

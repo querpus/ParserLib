@@ -1,7 +1,7 @@
 {
   "name": "XML",
   "description": "Basic XML highlighting",
-  "sampleText": "<!-- XML Syntax -->\n  <element ns:attr=\"dd\"> content </element",
+  "sampleText": "<!-- XML Syntax -->\n<root xmlns='namespace'>\n  <element ns:attr=\"dd\">\n    content\n  </element>\n</root>",
   "author": "Querpus",
   "scopeName": "text.xml",
   "rangeExtensionType": {
@@ -32,7 +32,7 @@
     {
       "match": "(<\\!--\\s*([\\s\\S]*?)\\s*-->)",
       "exclusive": true,
-      "comment": "Block comment",
+      "comment": "XML comment",
       "captures": {
         "1": { "scope": "code.comment" },
         "2": { "scope": "code.comment.text" }
@@ -41,7 +41,7 @@
     {
       "match": "(<\\s*\/?\\s*)(\\S+)(?:\\s+(\\S+)\\s*(=)\\s*(\"(?:\\.|[^\"\\])*\"))*\\s*(\/?\\s*>)",
       "exclusive": false,
-      "comment": "Inline comment",
+      "comment": "XML Tag",
       "captures": {
         "1": { "scope": "code.punctuation" },
         "2": { "scope": "code.keyword" },
@@ -62,9 +62,9 @@
       }
     },
     {
-      "match": "--?|\\+\\+?|!=?=?|<=?|>=?|==?=?|&&?|\\|\\|?|\\?|\\*|\\/|~|\\^|%",
+      "match": "[,;{}[\\]=:]",
       "exclusive": true,
-      "comment": "Operator",
+      "comment": "XML Operator",
       "captures": {
         "0": {
           "scope": "code.operator"
@@ -72,9 +72,9 @@
       }
     },
     {
-      "match": "(?<!\\w|\\$|\\%|\\@|>)(and|or|xor|for|do|while|foreach|as|return|die|exit|if|then|else|elseif|new|delete|try|throw|catch|finally|class|function|string|array|object|resource|var|bool|boolean|int|integer|float|double|real|string|array|global|const|let|static|public|private|protected|published|extends|switch|true|false|null|void|this|self|struct|char|signed|unsigned|short|long)(?!\\w|=\")",
+      "match": "(xmlns|DOCTYPE|xml)",
       "exclusive": true,
-      "comment": "Javascript keyword",
+      "comment": "XML keyword",
       "captures": {
         "1": { "scope": "code.keyword" }
       }

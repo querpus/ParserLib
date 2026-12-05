@@ -15,7 +15,7 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
   /// <param name="name">The name of the INISection.</param>
   [SetsRequiredMembers]
   public INISection (string name) => Name = name;
-  public INISection (IToken token)
+  public INISection (IExtToken token)
   {
     if (token is not ComplexToken ct)
     {
@@ -23,7 +23,7 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
     }
 
     string? name = ct.Name?.Content;
-    ImmutableList<IToken>? props = ct.Properties;
+    ImmutableList<IExtToken>? props = ct.Properties;
 
     if (name is null)
     {
@@ -38,7 +38,7 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
       return;
     }
 
-    foreach (IToken prop in props)
+    foreach (IExtToken prop in props)
     {
       if (prop.Type.Like("Property"))
       {
@@ -70,8 +70,8 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
   public static PropertyBase<string> GenerateProp (ComplexToken input)
   {
     input.ThrowIfNull();
-    IToken name = input[TokenRef.Name];
-    IToken value = input[TokenRef.Value];
+    IExtToken name = input[TokenRef.Name];
+    IExtToken value = input[TokenRef.Value];
     return new() { Key = name.Content, Value = value.Content };
   }
   /// <summary>Sets the given property to the given value.</summary>

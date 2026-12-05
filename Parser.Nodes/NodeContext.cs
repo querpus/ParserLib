@@ -556,7 +556,7 @@ public class NodeContext : IPrintable, INotifyPropertyChanged
     }
     if (GetTargetNode(target) is null)
     {
-      Log(MsgClass.Warning, $"{target} was already null.", this);
+      //Log(MsgClass.Warning, $"{target} was already null.", this);
       attempt = true;
     }
     if (target.HasFlag(NT.Context))
@@ -594,8 +594,8 @@ public class NodeContext : IPrintable, INotifyPropertyChanged
 
     if (!attempt)
       Log(MsgClass.Warning, $"Did not clear {target}.", this);
-    else
-      Log(MsgClass.GreenInfo, $"Node stored in {target} was cleared.", this);
+    //else
+      //Log(MsgClass.GreenInfo, $"Node stored in {target} was cleared.", this);
   }
 
   protected virtual void DoXMLCommand (string action, string? assignTo, string? valueFrom, string? className)

@@ -20,3 +20,10 @@ public interface IOperation
   /// <param name="skip">Specifies that the operation should be skipped.</param>
   void ApplyProperties (bool cont, bool skip);
 }
+
+/// <summary>The interface for having an operation validate itself when the strategy is loaded.</summary>
+public interface IValidateOperation
+{
+  /// <summary>This does not return if validation fails.</summary>
+  void Validate ();
+}

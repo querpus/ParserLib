@@ -5,6 +5,7 @@ namespace Parser;
 /// <summary>An enhanced <see cref="IList{T}"/> that contains <see cref="IOperation"/> objects.</summary>
 public sealed class OperationStrategy : IOperation, IList<IOperation>
 {
+  public string XMLElementName => "Strategy";
   /// <summary>Gets the collection of operations.</summary>
   public Collection<IOperation> Operations { get; init; } = [];
   /// <summary>A reference to the parser.</summary>

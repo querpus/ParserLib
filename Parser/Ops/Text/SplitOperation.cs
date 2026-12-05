@@ -14,11 +14,13 @@ namespace Parser.Ops.Text;
 /// <h4>Produced Output Types</h4>
 /// <see cref="Collection{T}"/>(<see langword="string"/>)<br/>
 /// </remarks>
+[OperationElementName("Split")]
 public class SplitOperation : Operation
 {
   #region Private Members
   private RegexOptions RXOptions { get; set; } = RON;
   #endregion
+
   public required string InputKey { get; init; }
   public required string OutputKey { get; init; }
   public string? Procedure { get; init; }

@@ -11,10 +11,10 @@ public class EnumerateFactoryOperation<TOut> (SimpleFactory<TOut> factory) : Ope
   public required string OutputKey { get; init; }
   protected override void Execute ()
   {
-    if (Data[InputKey] is IEnumerable<IToken> tc)
+    if (Data[InputKey] is IEnumerable<IExtToken> tc)
     {
       Collection<TOut> output = [];
-      foreach (IToken tok in tc)
+      foreach (IExtToken tok in tc)
       {
         TOut item = Factory.Produce(tok);
         output.Add(item);
@@ -24,7 +24,7 @@ public class EnumerateFactoryOperation<TOut> (SimpleFactory<TOut> factory) : Ope
     }
     else
     {
-      throw Err.ThrowBadInput("IEnumerable<IToken>", Data[InputKey].TypeName);
+      throw Err.ThrowBadInput("IEnumerable<IExtToken>", Data[InputKey].TypeName);
     }
   }
 }

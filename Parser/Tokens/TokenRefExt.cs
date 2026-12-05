@@ -32,9 +32,9 @@ public static class TokenRefExt
       _ => throw new OperationException("Passed an unknown value to IsTokenCollection."),
     };
 
-    public bool IsUsed (Dictionary<TokenRef, IToken> token_pieces) =>
+    public bool IsUsed (Dictionary<TokenRef, IExtToken> token_pieces) =>
       token_pieces is not null &&
-      token_pieces.TryGetValue(type, out IToken? value) &&
+      token_pieces.TryGetValue(type, out IExtToken? value) &&
       (!type.IsTokenCollection || (type.IsTokenCollection && value is TokenCollection tc && tc.Count > 0));
   }
 }

@@ -27,7 +27,7 @@ public static partial class StandardRuleSets
       TokenName = "element_close",
       Execute = static (context) =>
       {
-        context.WarnIfNotNull(NT.Current);
+        context.ClearNode(NT.Current);
         var node = context.PopTo<XMLElementNode>(NT.Current);
         DebugMessage($"Beginning Close Validation, Popping Current. Stack count:{context.NodeStack.Count}");
       }
@@ -104,7 +104,6 @@ public static partial class StandardRuleSets
         ErrorIfNull(context.Current);
 
         context.Data["PropKey"] = context.Token.Content;
-
       }
     };
     public static readonly NodeRule AttributeValue = new()

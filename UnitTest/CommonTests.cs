@@ -9,11 +9,11 @@ namespace UnitTest;
 public class CommonTests
 {
   [Theory]
-  [InlineData("\u0000\u0010\u0020")]
+  [InlineData("\u0000\u0010\u000B")]
   public void CharDisplayTest (string data)
   {
     string result = data.ToString(true);
-    Assert.Equal("␀␐␠", result);
+    Assert.Equal("␀␐␋", result);
   }
 
   [Theory]

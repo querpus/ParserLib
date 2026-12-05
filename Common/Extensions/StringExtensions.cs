@@ -71,6 +71,17 @@ public static class StringExtensions
   private static readonly FrozenSet<ReplaceNode> XMLReplaces = [("&", "&amp;"), ("\"", "&quot;"), ("'", "&apos;"), ("<", "&lt;"), (">", "&gt;")];
   extension(string s)
   {
+    public string FormatControlChars (bool replace_line_endings = false)
+    {
+      foreach (var (control, display) in Chars.ReplaceList)
+      {
+        if (!replace_line_endings && control.IsLineEnding)
+          continue;
+
+        s = s.Replace(control, display);
+      }
+      return s;
+    }
     public bool IsAlphanumeric => s.All(item => item.IsAlphanumeric());
     public bool IsControl => s.All(item => item.IsCtrl);
     /// <summary>Checks to see if the string contains only whitespace.</summary>
@@ -312,14 +323,14 @@ public static class StringExtensions
   }
   /// <summary>string extensions</summary>
   /// <param name="lines">The <see langword="string"/>[] to check.</param>
-  extension(string[] lines)
+  extension(IEnumerable<string> lines)
   {
-    public int Get1DPosition (int line, int col)
+    public int Get1DPosition (int line, int col, string newline_characters = "\n")
     {
-      if (lines is null || lines.Length == 0 || line < 0 || col < 0)
+      if (lines?.Any() != true || line < 0 || col < 0)
         return DNE;
       string[] beforelns = lines[0..line];
-      string flat = beforelns.TextJoin("\n");
+      string flat = beforelns.TextJoin(newline_characters);
       return flat.Length + col;
     }
   }

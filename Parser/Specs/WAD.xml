@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Definition xmlns="Parser/Spec" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="Parser\Spec ..\Schemas\Spec.xsd">
   <Spec type="bytes" name="wad">
-    <Instructions>
-      <Label name="Start"/>
+    <Strategy name="default">
       <MakeCursor cursor_var="current_pos" content_var="bytes" position="0"/>
       <ReadData output_var="file_id" type="text" length="4" cursor_var="current_pos"/>
       <ReadData output_var="numlumps" type="int" cursor_var="current_pos"/>
@@ -10,8 +9,8 @@
       <SetCursorPos cursor_var="current_pos" position_var="diroffset"/>
       <Initialize initial_var="directory" type="Collection" value_type="PositionalDataBlock" />
       <ForCount length_var="numlumps" cursor_var="index">
-        <ReadData output_var="lump_pos" content_var="bytes" type="int" cursor_var="current_pos"/>
-        <ReadData output_var="lump_size" content_var="bytes" type="int" cursor_var="current_pos"/>
+        <ReadData output_var="lump_pos" content_var="bytes" type="int" encoding="ASCII" cursor_var="current_pos"/>
+        <ReadData output_var="lump_size" content_var="bytes" type="int" encoding="ASCII" cursor_var="current_pos"/>
         <ReadData output_var="lump_name" content_var="bytes" type="text" length="8" cursor_var="current_pos"/>
         <ReadData output_var="lump_data" content_var="bytes" type="binary" length_var="lump_size" position_var="lump_pos"/>
         <AddItem list_var="directory" type="PositionalDataBlock">
@@ -21,7 +20,7 @@
         </AddItem>
       </ForCount>
       <Terminate success="true"/>
-    </Instructions>
+    </Strategy>
     <FileInferences initial="and">
       <Extension>wad</Extension>
       <Or>

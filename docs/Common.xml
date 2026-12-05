@@ -302,10 +302,19 @@
         <member name="M:Common.Extensions.IEnumerableExtensions.At``1(System.Collections.Generic.IEnumerable{``0},System.Int32)">
             <inheritdoc cref="M:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.At(System.Int32)"/>
         </member>
+        <member name="M:Common.Extensions.IEnumerableExtensions.get_LastIndex``1(System.Collections.Generic.IEnumerable{``0})">
+            <inheritdoc cref="P:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.LastIndex"/>
+        </member>
         <member name="M:Common.Extensions.IEnumerableExtensions.Foreach``1(System.Collections.Generic.IEnumerable{``0},System.Action{``0})">
             <inheritdoc cref="M:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.Foreach(System.Action{`0})"/>
         </member>
-        <member name="T:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.&lt;M&gt;$DC4DC80DDDDEF7462B0A0C39742B9657">
+        <member name="M:Common.Extensions.IEnumerableExtensions.get_LastIndex``1(System.Collections.Generic.IReadOnlyCollection{``0})">
+            <inheritdoc cref="P:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$DC550F3D42D3085FE7D720396E05FB19`1.LastIndex"/>
+        </member>
+        <member name="M:Common.Extensions.IEnumerableExtensions.get_ICount(System.Collections.IEnumerable)">
+            <inheritdoc cref="P:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$8155DB530523D3520582ED295906B9FC.ICount"/>
+        </member>
+        <member name="T:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$1BD4FEAF00BE0B98A77E2F634853CD38`1.&lt;M&gt;$B93CFE41131E3A94F0D88AC2F146E130">
             <summary>Generic IEnumerable Extensions</summary>
             <typeparam name="TBaseType">The base object type</typeparam>
         </member>
@@ -319,9 +328,20 @@
             <param name="index">The index to retrieve.</param>
             <returns>The object at position <paramref name="index"/>.</returns>
         </member>
+        <member name="P:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.LastIndex">
+            <summary>The position of the last item.</summary>
+            <remarks>If the list is empty, this returns -1.</remarks>
+        </member>
         <member name="M:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.Foreach(System.Action{`0})">
             <summary>Executes an <see cref="T:System.Action`1"/> <see langword="delegate"/> for every item in the <see cref="T:System.Collections.Generic.IEnumerable`1"/>.</summary>
             <param name="action"></param>
+        </member>
+        <member name="P:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$DC550F3D42D3085FE7D720396E05FB19`1.LastIndex">
+            <summary>The position of the last item.</summary>
+            <remarks>If the list is empty, this returns -1.</remarks>
+        </member>
+        <member name="P:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$8155DB530523D3520582ED295906B9FC.ICount">
+            <summary>Iterates the IEnumerable, and counts the items.</summary>
         </member>
         <member name="T:Common.Extensions.IListExtensions">
             <summary><see cref="T:System.Collections.Generic.IList`1"/> extensions.</summary>
@@ -437,12 +457,6 @@
         <member name="M:Common.Extensions.ObjectExtensions.AsCollection``1(System.Object)">
             <inheritdoc cref="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.AsCollection``1"/>
         </member>
-        <member name="M:Common.Extensions.ObjectExtensions.IsCollection(System.Object)">
-            <inheritdoc cref="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.IsCollection"/>
-        </member>
-        <member name="M:Common.Extensions.ObjectExtensions.ToString2(System.Object)">
-            <inheritdoc cref="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.ToString2"/>
-        </member>
         <member name="M:Common.Extensions.ObjectExtensions.ThrowIfFalse(System.Boolean,System.String,System.Object)">
             <inheritdoc cref="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.ThrowIfFalse(System.Boolean,System.String,System.Object)"/>
         </member>
@@ -467,14 +481,6 @@
             <summary>Returns the object as a collection.</summary>
             <typeparam name="T">The type of collection expected.</typeparam>
             <returns>A collection from the object given, or an empty collection if the object cannot be translated.</returns>
-        </member>
-        <member name="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.IsCollection">
-            <summary>Checks if the object is a type of collection or array.</summary>
-            <returns><see langword="true"/> if the object is an <see cref="T:System.Collections.IEnumerable"/>, <see langword="false"/> otherwise.</returns>
-        </member>
-        <member name="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.ToString2">
-            <summary>An alternatative string output method.</summary>
-            <returns>A string representation of the object.</returns>
         </member>
         <member name="M:Common.Extensions.ObjectExtensions.&lt;G&gt;$C43E2675C7BBF9284AF22FB8A9BF0280.ThrowIfFalse(System.Boolean,System.String,System.Object)">
             <summary>Throws an <see cref="T:System.InvalidOperationException"/> if <paramref name="condition"/> is <see langword="false"/>.</summary>
@@ -580,7 +586,7 @@
             <returns><see langword="true"/> if any of the values match, otherwise <see langword="false"/>.</returns>
             <remarks>If either <paramref name="other"/> is empty, or <paramref name="text"/> is <see langword="null"/>, this method will return <see langword="false"/>.</remarks>
         </member>
-        <member name="T:Common.Extensions.StringExtensions.&lt;G&gt;$F7FA263FC92DBCBA83A0107FB1627724.&lt;M&gt;$AEFD9F126DE2C6FCD08FD85135E85DEA">
+        <member name="T:Common.Extensions.StringExtensions.&lt;G&gt;$847E497AF7B3C92F46645CBF28E0BD00.&lt;M&gt;$97DDA347F274728AC26997D54BD9FE09">
             <summary>string extensions</summary>
             <param name="lines">The <see langword="string"/>[] to check.</param>
         </member>
@@ -883,6 +889,14 @@
             <summary>Reference to an empty <see langword="string"/>.</summary>
             <remarks>This one is a compile-time constant.</remarks>
         </member>
+        <member name="T:Common.OneOrMany`1">
+            <summary>This can represent a single object, no objects, or multiple objects.</summary>
+            <typeparam name="T">The type of object.</typeparam>
+        </member>
+        <member name="M:Common.OneOrMany`1.#ctor">
+            <summary>This can represent a single object, no objects, or multiple objects.</summary>
+            <typeparam name="T">The type of object.</typeparam>
+        </member>
         <member name="T:Common.Pos">
             <summary>A lightweight variant of section that holds a start position and a length for operating on a <see cref="T:System.Span`1"/>, <see cref="T:System.Memory`1"/> or <see langword="string"/>.</summary>
         </member>
@@ -1130,6 +1144,9 @@
         <member name="M:Common.RegExp.RegexExtensions.GroupCaptureCount(System.Text.RegularExpressions.Match,System.String)">
             <inheritdoc cref="M:Common.RegExp.RegexExtensions.&lt;G&gt;$D6B04C75D74BF86D0F6D307C4FF829EA.GroupCaptureCount(System.String)"/>
         </member>
+        <member name="M:Common.RegExp.RegexExtensions.ToSortedDictionary(System.Text.RegularExpressions.Match)">
+            <inheritdoc cref="M:Common.RegExp.RegexExtensions.&lt;G&gt;$D6B04C75D74BF86D0F6D307C4FF829EA.ToSortedDictionary"/>
+        </member>
         <member name="M:Common.RegExp.RegexExtensions.GetEnumerator(System.Text.RegularExpressions.MatchCollection)">
             <summary>Exposes the <see cref="T:System.Collections.Generic.IEnumerator`1"/> for <paramref name="mc"/>.</summary>
             <param name="mc">The <see cref="T:System.Text.RegularExpressions.MatchCollection"/> to enumerate.</param>
@@ -1146,6 +1163,10 @@
             <param name="group">The name of the group.</param>
             <returns>0 if the group does not exist, otherwise the number of captures in the group, with a minimum value of 1 if the group exists.</returns>
             <remarks>This implementation is case-insensitive.</remarks>
+        </member>
+        <member name="M:Common.RegExp.RegexExtensions.&lt;G&gt;$D6B04C75D74BF86D0F6D307C4FF829EA.ToSortedDictionary">
+            <summary>Creates a sorted dictionary from the match.</summary>
+            <returns>A <see cref="T:System.Collections.Generic.SortedDictionary`2"/>.</returns>
         </member>
         <member name="T:Common.RegExp.RegexStaticFunctions">
             <summary>Static functions to shorthand frequent definitions.</summary>

@@ -21,7 +21,7 @@ These are the naming conventions for data keys.
 ### Data Names
 
     matches   - Results of DictionaryOperation, as a Collection<MatchData>.
-    tokens    - Results of TokenizeOperation, as a Collection<IToken>.
+    tokens    - Results of TokenizeOperation, as a Collection<IExtToken>.
     bytes     - Loaded bytes from binary file.
 
 

@@ -35,7 +35,7 @@ public class PropertyObj : PropertyBase<string>, ISerializable
     Value = iprop.Value ?? SE;
   }
   [SetsRequiredMembers]
-  public PropertyObj (IToken token)
+  public PropertyObj (IExtToken token)
   {
     if (token is ComplexToken ct)
     {

@@ -33,13 +33,13 @@ public sealed class INIDocument : ISerializable, ICloneable, IEnumerable<INISect
       }
     }
   }
-  public INIDocument (IEnumerable<IToken> tokens)
+  public INIDocument (IEnumerable<IExtToken> tokens)
   {
-    foreach (IToken t in tokens)
+    foreach (IExtToken t in tokens)
     {
       if (t.Type.Like("Section"))
       {
-        Sections.Add(new INISection(t));
+        Sections.Add(new INISection(t.Content));
         continue;
       }
 

@@ -1,20 +1,20 @@
 namespace Parser.Ops;
 
-public sealed class OperationContinue : Operation, IEquatable<OperationContinue>
+public sealed class ContinueOperation : Operation, IEquatable<ContinueOperation>
 {
-  public static OperationContinue Null { get; } = new(-1, 0, null!);
+  public static ContinueOperation Null { get; } = new(-1, 0, null!);
   public required int Target { get; set; }
   public required string CursorKey { get; set; }
   public required int Increment { get; set; }
 
   [SetsRequiredMembers]
-  public OperationContinue (int continue_target, int increment, string cursor_key)
+  public ContinueOperation (int continue_target, int increment, string cursor_key)
   {
     Target = continue_target;
     CursorKey = cursor_key;
     Increment = increment;
   }
-  public OperationContinue () { }
+  public ContinueOperation () { }
 
   protected override void Execute ()
   {
@@ -31,7 +31,7 @@ public sealed class OperationContinue : Operation, IEquatable<OperationContinue>
     }
   }
 
-  public bool Equals (OperationContinue? other) => Target.Equals(other?.Target) && CursorKey.Equals(other?.CursorKey, SCOIC) && Increment.Equals(other?.Increment);
-  public override bool Equals (object? obj) => Equals(obj as OperationContinue);
+  public bool Equals (ContinueOperation? other) => Target.Equals(other?.Target) && CursorKey.Equals(other?.CursorKey, SCOIC) && Increment.Equals(other?.Increment);
+  public override bool Equals (object? obj) => Equals(obj as ContinueOperation);
   public override int GetHashCode () => HashCode.Combine(Target, CursorKey, Increment);
 }
