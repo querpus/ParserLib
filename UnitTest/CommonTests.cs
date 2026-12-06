@@ -2,8 +2,6 @@
 
 using Common.Extensions;
 
-using Parser.Nodes;
-
 namespace UnitTest;
 
 public class CommonTests

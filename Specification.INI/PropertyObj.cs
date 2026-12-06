@@ -1,3 +1,4 @@
+using Parser.Nodes;
 using Parser.Tokens;
 
 namespace Specification.INI;
@@ -35,7 +36,7 @@ public class PropertyObj : PropertyBase<string>, ISerializable
     Value = iprop.Value ?? SE;
   }
   [SetsRequiredMembers]
-  public PropertyObj (IExtToken token)
+  public PropertyObj (IToken token)
   {
     if (token is ComplexToken ct)
     {

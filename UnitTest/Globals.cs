@@ -5,6 +5,7 @@ global using System.Reflection;
 global using System.Resources;
 
 global using Parser;
+global using Parser.Nodes;
 global using Parser.Tokens;
 
 [assembly: AssemblyCompany("UnitTests")]

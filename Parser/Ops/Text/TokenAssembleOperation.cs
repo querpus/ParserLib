@@ -5,7 +5,7 @@ namespace Parser.Ops.Text;
 /// Internally uses a <see cref="TokenAssembler"/> to do the work.
 /// </summary>
 /// <remarks><code>
-/// InputKey: <see cref="TokenCollection"/>, <see cref="IEnumerable{T}">IEnumerable</see>&lt;<see cref="IExtToken"/>&gt;<br/>
+/// InputKey: <see cref="TokenCollection"/>, <see cref="IEnumerable{T}">IEnumerable</see>&lt;<see cref="IToken"/>&gt;<br/>
 /// OutputKey: <see cref="TokenCollection"/></code>
 /// <br/>
 /// </remarks>
@@ -28,7 +28,7 @@ public class TokenAssembleOperation : Operation
   protected override void Execute ()
   {
     TokenAssembler assembler = Rules.IsEmpty ? new(Spec) : new([.. Rules], Spec);
-    if (Data[InputKey] is IEnumerable<IExtToken> tc)
+    if (Data[InputKey] is IEnumerable<IToken> tc)
     {
       Data[OutputKey] = assembler.Execute(tc);
       Status = OpStatus.Pass;

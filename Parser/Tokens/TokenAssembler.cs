@@ -41,14 +41,14 @@ public sealed class TokenAssembler
     {
       string? data = _rule.RuleStringData
         ?? throw new InvalidOperationException("No valid data in rule.");
-      foreach (string item in data.Split([' ', '\t'], 255, SSORT))
+      foreach (string item in data.Split([' ', '\t'], SSORT))
       {
         try { _rule.GroupSequence.Add(ChkToken.Parse(item, _spec)); }
         catch (ArgumentException ae) { Log(MsgClass.Error, $"{ae.Message}", this); }
       }
     }
   }
-  private void Construct (int first_token_index, Collection<(TokenRef Piece, IExtToken Token)> tokens_to_assemble)
+  private void Construct (int first_token_index, Collection<(TokenRef Piece, IToken Token)> tokens_to_assemble)
   {
     Validate();
 
@@ -65,6 +65,16 @@ public sealed class TokenAssembler
 
     foreach (var (piece, token) in tokens_to_assemble)
     {
+      if (token is Token tok)
+      {
+        tok.Parent = complex_token;
+      }
+
+      if (token is ComplexToken ct)
+      {
+        ct.Parent = complex_token;
+      }
+
       if (piece is not TokenRef.Ignore)
       {
         complex_token.AddPieceType(piece, token);
@@ -78,7 +88,7 @@ public sealed class TokenAssembler
   private int ExecRule ()
   {
     Validate();
-    Collection<(TokenRef Piece, IExtToken Token)> assembly = [];
+    Collection<(TokenRef Piece, IToken Token)> assembly = [];
     int first_token_index = -1;
     _constructed_items = 0;
     int node_index = 0, token_index = 0;
@@ -87,7 +97,7 @@ public sealed class TokenAssembler
     while (true)
     {
       ChkToken? node = node_index >= _rule.GroupSequence.Count ? null : _rule.GroupSequence[node_index];
-      IExtToken? token = token_index >= _tokens.Count ? null : _tokens[token_index];
+      IToken? token = token_index >= _tokens.Count ? null : _tokens[token_index];
       bool isMult = node?.TokenRule.HasFlag(RT.Mult) ?? false;
       bool isOpt = node?.TokenRule.HasFlag(RT.Opt) ?? false;
       allow_fail = isOpt || allow_fail;
@@ -178,7 +188,7 @@ public sealed class TokenAssembler
     }
     return _constructed_items;
   }
-  public TokenAssemblyResult Execute (IEnumerable<IExtToken> tokens)
+  public TokenAssemblyResult Execute (IEnumerable<IToken> tokens)
   {
     _tokens = [.. tokens.Order()];
     _pass_list = [.. tokens];
@@ -197,23 +207,27 @@ public sealed class TokenAssembler
       Parse();
       int times = 0;
 
+      // We just entered a recursive block
       if (isInBlock() && !wasInBlock())
       {
         times += ExecRule();
         recurseCounter += times;
         jumpRule = r;
       }
+      // We have been in a recursive block
       else if (isInBlock() && wasInBlock())
       {
         times += ExecRule();
         recurseCounter += times;
       }
+      // We just exited a recursive block and we have matched at least once (restart)
       else if (!isInBlock() && wasInBlock() && hasMatched())
       {
         r = jumpRule - 1;
         recurseCounter = 0;
         continue;
       }
+      // We just exited a recursive block and we have not matched (continue)
       else if (!isInBlock() && wasInBlock() && !hasMatched())
       {
         times += ExecRule();

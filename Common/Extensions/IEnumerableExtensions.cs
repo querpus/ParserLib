@@ -1,5 +1,7 @@
 //#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 
+using System.Text;
+
 using Common.RegExp;
 
 namespace Common.Extensions;
@@ -200,5 +202,9 @@ public static class IEnumerableExtensions
   extension(IEnumerable<ISerializable> items)
   {
     public string Serialize (string delimiter = "") => items.TextJoin(delimiter);
+  }
+  extension(IEnumerable<char> chars)
+  {
+    public string ToString () => chars.Aggregate(new StringBuilder(), (sb, c) => sb.Append(c), sb => sb.ToString());
   }
 }

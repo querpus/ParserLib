@@ -1,7 +1,3 @@
-using Parser.Nodes;
-
-using IExtToken = Parser.Nodes.IToken;
-
 namespace Parser.Ops.Text;
 
 /// <summary>Generates nodes from tokens.</summary>
@@ -12,7 +8,7 @@ public class NodeOperation : Operation
 
   protected override void Execute ()
   {
-    if (Data[InputKey] is IEnumerable<IExtToken> input)
+    if (Data[InputKey] is IEnumerable<IToken> input)
     {
       if (input[0] is CaptureToken && Spec.NodeRuleSet is not null)
       {

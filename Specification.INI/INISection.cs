@@ -2,6 +2,7 @@
 
 using System.Collections.Immutable;
 
+using Parser.Nodes;
 using Parser.Tokens;
 
 namespace Specification.INI;
@@ -15,7 +16,7 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
   /// <param name="name">The name of the INISection.</param>
   [SetsRequiredMembers]
   public INISection (string name) => Name = name;
-  public INISection (IExtToken token)
+  public INISection (IToken token)
   {
     if (token is not ComplexToken ct)
     {
@@ -23,7 +24,7 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
     }
 
     string? name = ct.Name?.Content;
-    ImmutableList<IExtToken>? props = ct.Properties;
+    ImmutableList<IToken>? props = ct.Properties;
 
     if (name is null)
     {
@@ -38,7 +39,7 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
       return;
     }
 
-    foreach (IExtToken prop in props)
+    foreach (IToken prop in props)
     {
       if (prop.Type.Like("Property"))
       {
@@ -70,8 +71,8 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
   public static PropertyBase<string> GenerateProp (ComplexToken input)
   {
     input.ThrowIfNull();
-    IExtToken name = input[TokenRef.Name];
-    IExtToken value = input[TokenRef.Value];
+    IToken name = input[TokenRef.Name];
+    IToken value = input[TokenRef.Value];
     return new() { Key = name.Content, Value = value.Content };
   }
   /// <summary>Sets the given property to the given value.</summary>

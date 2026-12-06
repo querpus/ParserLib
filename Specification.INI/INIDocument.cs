@@ -1,4 +1,4 @@
-using Parser.Tokens;
+using Parser.Nodes;
 
 namespace Specification.INI;
 
@@ -33,9 +33,9 @@ public sealed class INIDocument : ISerializable, ICloneable, IEnumerable<INISect
       }
     }
   }
-  public INIDocument (IEnumerable<IExtToken> tokens)
+  public INIDocument (IEnumerable<IToken> tokens)
   {
-    foreach (IExtToken t in tokens)
+    foreach (IToken t in tokens)
     {
       if (t.Type.Like("Section"))
       {

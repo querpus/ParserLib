@@ -1,17 +1,15 @@
 #pragma warning disable CA1710 // Identifiers should have correct suffix
 
-using Parser.Nodes;
-
 using MC = Common.MsgClass;
 
 namespace Parser.Tokens;
 
 /// <summary>Match Tokenizer</summary>
 /// <remarks>Each match is a token.</remarks>
-public sealed class TokenFactory : ITokenizer<IExtToken>
+public sealed class TokenFactory : ITokenizer<IToken>
 {
-  IEnumerable<IExtToken> ITokenizer<IExtToken>.Tokenize (string input) => Tokenize(input);
-  IEnumerable<IExtToken> ITokenizer<IExtToken>.Tokens => Tokens;
+  IEnumerable<IToken> ITokenizer<IToken>.Tokenize (string input) => Tokenize(input);
+  IEnumerable<IToken> ITokenizer<IToken>.Tokens => Tokens;
   #region Private Fields
   private readonly Collection<TokenRule> _rules = [];
   private readonly TokenCollection _result = [];
@@ -33,7 +31,7 @@ public sealed class TokenFactory : ITokenizer<IExtToken>
   [NotNull]
   public SectionCollection? CannotMatch { get; private set; }
   public bool PromptAfterEach { get; set; }
-  public Collection<IExtToken> Tokens => [.. _result];
+  public Collection<IToken> Tokens => [.. _result];
   #endregion
   #region Constructors
   public TokenFactory (Spec spec, IEnumerable<TokenRule>? rules = null)
@@ -66,7 +64,7 @@ public sealed class TokenFactory : ITokenizer<IExtToken>
     _ => () => Log(MC.Warning, "Warning: Bad type defined. Skipping rule.", this)
   };
 
-  dynamic? ITokenizer<IExtToken>.Rules { get => Spec; init => Spec = (value as Spec) ?? throw new InvalidTokenException("Attempt to assign a null Spec."); }
+  dynamic? ITokenizer<IToken>.Rules { get => Spec; init => Spec = (value as Spec) ?? throw new InvalidTokenException("Attempt to assign a null Spec."); }
 
   #endregion
   #region Private Logging Methods
@@ -276,7 +274,7 @@ public sealed class TokenFactory : ITokenizer<IExtToken>
   }
   #region Public Methods
   [MemberNotNull(nameof(CannotMatch))]
-  public IEnumerable<IExtToken> Tokenize (string input)
+  public IEnumerable<IToken> Tokenize (string input)
   {
     _result.Clear();
     CannotMatch = new(input);

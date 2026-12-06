@@ -1,7 +1,5 @@
 using System.Xml.Linq;
 
-using Parser.Nodes;
-
 namespace Parser.Inference;
 
 public static class InferenceNodeFactory

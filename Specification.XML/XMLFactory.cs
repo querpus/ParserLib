@@ -1,5 +1,6 @@
 using Parser;
 using Parser.Tokens;
+using Parser.Nodes;
 
 namespace Specification.XML;
 
@@ -9,7 +10,7 @@ public sealed class XMLFactory (TokenCollection parents)
   {
     List<IXMLObject> result = [];
 
-    foreach (IExtToken token in parents)
+    foreach (IToken token in parents)
     {
       IXMLObject? xml = token.Type switch
       {

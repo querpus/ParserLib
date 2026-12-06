@@ -1,6 +1,6 @@
 using Parser;
 using Parser.Ops;
-using Parser.Tokens;
+using Parser.Nodes;
 
 namespace Specification.XML;
 
@@ -11,10 +11,10 @@ public class EnumerateFactoryOperation<TOut> (SimpleFactory<TOut> factory) : Ope
   public required string OutputKey { get; init; }
   protected override void Execute ()
   {
-    if (Data[InputKey] is IEnumerable<IExtToken> tc)
+    if (Data[InputKey] is IEnumerable<IToken> tc)
     {
       Collection<TOut> output = [];
-      foreach (IExtToken tok in tc)
+      foreach (IToken tok in tc)
       {
         TOut item = Factory.Produce(tok);
         output.Add(item);
