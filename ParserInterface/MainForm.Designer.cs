@@ -1,4 +1,4 @@
-﻿namespace ParserInterface;
+namespace ParserInterface;
 
 partial class MainForm
 {
