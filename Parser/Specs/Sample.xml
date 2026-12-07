@@ -4,7 +4,7 @@
     <Strategy name="default">
       <Label name="Start"/>
       <If condition="exists[d] == {true}">
-        <GotoLabel name="Start"/>
+        <Jump name="Start"/>
       </If>
       <Terminate success="true"/>
     </Strategy>
@@ -14,8 +14,8 @@
       <Tokenize input_var="text" output_var="tokens" tokenizer="XParser"/>
       <Label name="Start"/>
       <MakeCursor cursor_var="current_pos" position="0"/>
-      <GotoOpIndex target="2"/>
-      <GotoLabel name="Start"/>
+      <Jump target="2"/>
+      <Jump name="Start"/>
       <ReadData output_var="file_id" encoding="ASCII" endian="Little" type="text" length="4" cursor_var="current_pos"/>
       <ReadData output_var="numlumps" type="int" cursor_var="current_pos"/>
       <ReadData output_var="diroffset" type="int" cursor_var="current_pos"/>

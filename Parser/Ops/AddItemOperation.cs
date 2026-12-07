@@ -19,10 +19,11 @@ public class AddItemOperation : Operation, IPlaceholderOperation
     action = null;
 
     ObjType = System.Type.GetType(Type);
+    ObjType ??= System.Type.GetType("Parser." + Type);
 
     if (ObjType is null)
     {
-      _ = Err.ThrowBadDef("Object " + Type + "not found.");
+      _ = Err.ThrowBadDef("Object " + Type + " not found.");
     }
 
     return operations.Count;

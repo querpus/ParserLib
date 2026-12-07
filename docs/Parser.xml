@@ -707,7 +707,7 @@
             Internally uses a <see cref="T:Parser.Tokens.TokenAssembler"/> to do the work.
             </summary>
             <remarks><code>
-            InputKey: <see cref="T:Parser.Tokens.TokenCollection"/>, <see cref="T:System.Collections.Generic.IEnumerable`1">IEnumerable</see>&lt;<see cref="T:Parser.Tokens.IExtToken"/>&gt;<br/>
+            InputKey: <see cref="T:Parser.Tokens.TokenCollection"/>, <see cref="T:System.Collections.Generic.IEnumerable`1">IEnumerable</see>&lt;<see cref="T:Parser.Nodes.IToken"/>&gt;<br/>
             OutputKey: <see cref="T:Parser.Tokens.TokenCollection"/></code>
             <br/>
             </remarks>
@@ -898,9 +898,6 @@
             <param name="action">The action to call.</param>
             <remarks>This will not call both Value and ValueList. It chooses based on the quantity of the list.</remarks>
         </member>
-        <member name="M:Parser.Tokens.IExtToken.ToString(System.Int32)">
-            <summary>Assigned at match, cleared if match fails, kept if passes.</summary>
-        </member>
         <member name="T:Parser.Tokens.TokenAssemblyResult">
             <summary>A class that holds the results of a token grouping operation.</summary>
             <param name="Tokens">The token list, of physical tokens. These are actual segments of text.</param>
@@ -931,7 +928,7 @@
         <member name="F:Parser.Tokens.TokenCollection._tokens">
             <summary>The internal token list.</summary>
         </member>
-        <member name="M:Parser.Tokens.TokenCollection.#ctor(System.Collections.Generic.IEnumerable{Parser.Tokens.IExtToken})">
+        <member name="M:Parser.Tokens.TokenCollection.#ctor(System.Collections.Generic.IEnumerable{Parser.Nodes.IToken})">
             <summary>Creates the collection from a collection of tokens.</summary>
             <param name="tokens">The tokens to add to the list.</param>
         </member>

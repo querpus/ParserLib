@@ -31,7 +31,7 @@
   </Spec>
   
   <Spec name="wad2" type="bytes">
-    <Instructions>
+    <Strategy name="default">
       <Label name="Start"/>
       <MakeCursor cursor_var="current_pos" content_var="bytes" position="0"/>
       <ReadData output_var="file_id" type="text" length="4" cursor_var="current_pos"/>
@@ -55,7 +55,7 @@
         </AddItem>
       </ForCount>
       <Terminate success="true"/>
-    </Instructions>
+    </Strategy>
     <FileInferences initial="and">
       <Extension>wad</Extension>
       <Header>WAD2</Header>
