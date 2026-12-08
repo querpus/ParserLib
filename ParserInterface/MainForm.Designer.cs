@@ -5,7 +5,7 @@ partial class MainForm
   /// <summary>
   ///  Required designer variable.
   /// </summary>
-  private System.ComponentModel.IContainer components = null;
+  private IContainer components = null;
 
   /// <summary>
   ///  Clean up any resources being used.
@@ -28,7 +28,7 @@ partial class MainForm
   /// </summary>
   private void InitializeComponent ()
   {
-    components = new System.ComponentModel.Container();
+    components = new Container();
     AutoScaleMode = AutoScaleMode.Font;
     ClientSize = new Size(800, 450);
     Text = "MainForm";

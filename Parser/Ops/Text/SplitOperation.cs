@@ -20,7 +20,7 @@ public class SplitOperation : Operation
   #region Private Members
   private RegexOptions RXOptions { get; set; } = RON;
   #endregion
-
+  [OperationAttribute("input_var")]
   public required string InputKey { get; init; }
   public required string OutputKey { get; init; }
   public string? Procedure { get; init; }
