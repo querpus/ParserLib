@@ -409,10 +409,6 @@
   <xs:complexType name="RequiredNameType">
     <xs:attribute name="name" use="required" type="NonEmptyTokenType"/>
   </xs:complexType>
-  <xs:complexType name="TokenizeType">
-    <xs:attributeGroup ref="InputOutputGroup"/>
-    <xs:attribute name="tokenizer" use="required" type="TokenizerType"/>
-  </xs:complexType>
   <xs:complexType name="SuccessType">
     <xs:attribute name="success" use="optional" default="true" type="xs:boolean">
       <xs:annotation>
@@ -604,6 +600,9 @@ True by default.
             </xs:documentation>
           </xs:annotation>
           <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Rules" type="GroupRuleList"/>
+            </xs:sequence>
             <xs:attributeGroup ref="InputOutputGroup"/>
             <xs:attributeGroup ref="CommonOperationGroup"/>
           </xs:complexType>

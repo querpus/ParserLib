@@ -30,7 +30,7 @@
           </Rule>
         </Rules>
       </TokenAssemble>
-      <Print check_var="tokengroups"/>
+      <Print check_var="token_groups"/>
       <Terminate success="true"/>
     </Strategy>
     <FileInferences initial="or">

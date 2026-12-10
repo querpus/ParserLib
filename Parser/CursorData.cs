@@ -3,14 +3,14 @@ namespace Parser;
 /// <summary>The data for a loop or cursor object.</summary>
 public sealed class CursorData
 {
-  private XParser? Parser { get; }
+  private DataStore Data { get; init; }
   public int Length
   {
-    get => field = ListKey is null ? field : Parser?.Data.GetCountOfKey(ListKey) ?? 0;
+    get => field = ListKey is null ? field : Data.GetCountOfKey(ListKey);
     set;
   }
   public object? Current => ListKey is null ? null :
-    (Parser?.Data.TryLoadArray(ListKey, out IEnumerable<object>? list) ?? false) ? new List<object>(list)[Index] : null;
+    Data.TryLoadArray(ListKey, out IEnumerable<object>? list) ? list.ToArray()[Index] : null;
   /// <summary>The index of the cursor.</summary>
   public int Index { get; set; }
   /// <summary>The key the cursor is operating on.</summary>
@@ -27,7 +27,7 @@ public sealed class CursorData
   {
     Index = index;
     ListKey = list_key;
-    Parser = parser;
+    Data = parser.Data;
   }
   /// <summary>Creates a new cursor.</summary>
   /// <param name="parser">The parser reference.</param>
@@ -38,14 +38,14 @@ public sealed class CursorData
   {
     Index = index;
     Length = length;
-    Parser = parser;
+    Data = parser.Data;
   }
   /// <summary>Creates a new cursor without a constraint.</summary>
   /// <param name="parser">The parser reference.</param>
   [SetsRequiredMembers]
   public CursorData (XParser parser)
   {
-    Parser = parser;
+    Data = parser.Data;
     Index = DNE;
     Length = DNE;
   }
