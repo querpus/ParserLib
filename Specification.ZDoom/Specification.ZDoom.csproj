@@ -2,11 +2,10 @@
   
   <PropertyGroup>
     <AnalysisLevel>preview-all</AnalysisLevel>
-    <CheckForOverflowUnderflow>True</CheckForOverflowUnderflow>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TargetFramework>net11.0</TargetFramework>
-    <FileAlignment>512</FileAlignment>
+
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,6 +26,13 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Lang\MapInfo\" />
+    <Folder Include="Lang\ModelDef\" />
+    <Folder Include="Lang\SndSeq\" />
+    <Folder Include="Lang\UDMF\" />
   </ItemGroup>
 
 </Project>

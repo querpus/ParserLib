@@ -1,34 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Definition xmlns="Parser/Spec" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="Parser\Spec ..\Schemas\Spec.xsd">
   <Spec name="ini" type="text" ignore_case="true">
-    <TokenRules default_rule="IgnoreCase">
-      <Rule type="TokenComment">
-        <Data> ;.* </Data>
-      </Rule>
-      <Rule assign="Value" type="Competitive">
-        <Data> (?&lt;=(=))([^\\=\n;]|\\.)*(?=$|;) </Data>
-      </Rule>
-      <Rule assign="Key" type="Competitive">
-        <Data> (?&lt;=^\s*)([^\s\\=\n;]|\\.)*(?=\s*(=)) </Data>
-      </Rule>
-      <Rule assign="Eq" type="TokenExact">
-        <Data> = </Data>
-      </Rule>
-      <Rule assign="Section" type="TokenExtract">
-        <Data> \[(?&apos;keep&apos;.*?)\] </Data>
-      </Rule>
-    </TokenRules>
-    <GroupTokenRules>
-      <Rule assign="Property">
-        <Data> n:Key x:Eq v:value </Data>
-      </Rule>
-    </GroupTokenRules>
     <Strategy name="default">
       <Label name="Start"/>
-      <Tokenize input_var="text" output_var="tokens" tokenizer="xparser"/>
+      <Tokenize input_var="text" output_var="tokens" tokenizer="xparser">
+        <Rules default_rule="IgnoreCase">
+          <Rule type="TokenComment">
+            <Data> ;.* </Data>
+          </Rule>
+          <Rule assign="Value" type="Competitive">
+            <Data> (?&lt;=(=))([^\\=\n;]|\\.)*(?=$|;) </Data>
+          </Rule>
+          <Rule assign="Key" type="Competitive">
+            <Data> (?&lt;=^\s*)([^\s\\=\n;]|\\.)*(?=\s*(=)) </Data>
+          </Rule>
+          <Rule assign="Eq" type="TokenExact">
+            <Data> = </Data>
+          </Rule>
+          <Rule assign="Section" type="TokenExtract">
+            <Data> \[(?&apos;keep&apos;.*?)\] </Data>
+          </Rule>
+        </Rules>
+      </Tokenize>
       <Print check_var="tokens"/>
-      <TokenAssemble input_var="tokens" output_var="token_groups"/>
-      <Print check_var="tokengroups"/>
+      <TokenAssemble input_var="tokens" output_var="token_groups">
+        <Rules>
+          <Rule assign="Property">
+            <Data> n:Key x:Eq v:value </Data>
+          </Rule>
+        </Rules>
+      </TokenAssemble>
+      <Print check_var="token_groups"/>
       <Terminate success="true"/>
     </Strategy>
     <FileInferences initial="or">

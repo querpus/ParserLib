@@ -409,10 +409,6 @@
   <xs:complexType name="RequiredNameType">
     <xs:attribute name="name" use="required" type="NonEmptyTokenType"/>
   </xs:complexType>
-  <xs:complexType name="TokenizeType">
-    <xs:attributeGroup ref="InputOutputGroup"/>
-    <xs:attribute name="tokenizer" use="required" type="TokenizerType"/>
-  </xs:complexType>
   <xs:complexType name="SuccessType">
     <xs:attribute name="success" use="optional" default="true" type="xs:boolean">
       <xs:annotation>
@@ -440,7 +436,7 @@ True by default.
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="InnerInstructionSet">
-    <xs:sequence>
+    <!--<xs:sequence>-->
       <xs:choice maxOccurs="unbounded">
         <!--<xs:element name="CmdSequence">
           <xs:complexType>
@@ -466,6 +462,7 @@ True by default.
           <xs:complexType>
             <xs:attribute name="name" type="NonEmptyTokenType" use="optional"/>
             <xs:attributeGroup ref="TargetAttrGroup"/>
+            <xs:attributeGroup ref="CommonOperationGroup"/>
           </xs:complexType>
         </xs:element>
         <xs:element name="Label" type="RequiredNameType">
@@ -482,6 +479,7 @@ True by default.
             <xs:attribute name="divisor_var" use="optional" type="DataKeyType"/>
             <xs:attribute name="dividend" use="optional" type="xs:int"/>
             <xs:attribute name="divisor" use="optional" type="xs:int"/>
+            <xs:attributeGroup ref="CommonOperationGroup"/>
           </xs:complexType>
         </xs:element>
         <xs:element name="MakeCursor">
@@ -493,6 +491,7 @@ True by default.
               </xs:annotation>
             </xs:attribute>
             <xs:attributeGroup ref="PositionAttrGroup"/>
+            <xs:attributeGroup ref="CommonOperationGroup"/>
           </xs:complexType>
         </xs:element>
         <xs:element name="SetCursorPos">
@@ -503,6 +502,7 @@ True by default.
               </xs:annotation>
             </xs:attribute>
             <xs:attributeGroup ref="PositionAttrGroup"/>
+            <xs:attributeGroup ref="CommonOperationGroup"/>
           </xs:complexType>
         </xs:element>
         <xs:element name="ExtOperation">
@@ -521,6 +521,7 @@ True by default.
                   </xs:element>
                 </xs:sequence>
                 <xs:attributeGroup ref="InputOutputGroup"/>
+                <xs:attributeGroup ref="CommonOperationGroup"/>
               </xs:extension>
             </xs:complexContent>
           </xs:complexType>
@@ -540,6 +541,7 @@ True by default.
           </xs:annotation>
           <xs:complexType>
             <xs:attributeGroup ref="InputOutputGroup"/>
+            <xs:attributeGroup ref="CommonOperationGroup"/>
           </xs:complexType>
         </xs:element>
         <xs:element name="Initialize">
@@ -573,6 +575,7 @@ True by default.
               </xs:annotation>
             </xs:attribute>
             <xs:attributeGroup ref="PositionAttrGroup"/>
+            <xs:attributeGroup ref="CommonOperationGroup"/>
           </xs:complexType>
         </xs:element>
         <xs:element name="Tokenize">
@@ -586,6 +589,7 @@ True by default.
               <xs:element name="Rules" type="TokenRuleList"/>
             </xs:sequence>
             <xs:attributeGroup ref="InputOutputGroup"/>
+            <xs:attributeGroup ref="CommonOperationGroup"/>
             <xs:attribute name="tokenizer" use="required" type="TokenizerType"/>
           </xs:complexType>
         </xs:element>
@@ -596,7 +600,11 @@ True by default.
             </xs:documentation>
           </xs:annotation>
           <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Rules" type="GroupRuleList"/>
+            </xs:sequence>
             <xs:attributeGroup ref="InputOutputGroup"/>
+            <xs:attributeGroup ref="CommonOperationGroup"/>
           </xs:complexType>
         </xs:element>
         <xs:element name="ReadData">
@@ -609,6 +617,7 @@ True by default.
             <xs:attributeGroup ref="DataTypeAttrGroup"/>
             <xs:attributeGroup ref="DataReadLengthAttrGroup"/>
             <xs:attributeGroup ref="PositionAttrGroup"/>
+            <xs:attributeGroup ref="CommonOperationGroup"/>
           </xs:complexType>
         </xs:element>
         <xs:element name="ForCount">
@@ -655,7 +664,7 @@ True by default.
           </xs:complexType>
         </xs:element>
       </xs:choice>
-    </xs:sequence>
+    <!--</xs:sequence>-->
   </xs:complexType>
   <xs:complexType name="NamedInnerInstructionSet">
     <xs:complexContent>
@@ -828,5 +837,9 @@ An expression that must resolve to true or false. Formatted like
   <xs:attributeGroup name="InputOutputGroup">
     <xs:attribute name="output_var" use="required" type="DataKeyType"/>
     <xs:attribute name="input_var" use="required" type="DataKeyType"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="CommonOperationGroup">
+    <xs:attribute name="skip" use="optional" type="xs:boolean"/>
+    <xs:attribute name="ignore_fail" use="optional" type="xs:boolean"/>
   </xs:attributeGroup>
 </xs:schema>

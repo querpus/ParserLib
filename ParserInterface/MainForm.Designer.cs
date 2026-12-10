@@ -7,7 +7,7 @@ partial class MainForm
   /// <summary>
   ///  Required designer variable.
   /// </summary>
-  private System.ComponentModel.IContainer components = null;
+  private IContainer components = null;
 
   /// <summary>
   ///  Clean up any resources being used.
@@ -191,6 +191,20 @@ partial class MainForm
     SpecDataBox.PerformLayout();
     ResumeLayout(false);
     PerformLayout();
+    components = new Container();
+    bindingSource1 = new BindingSource(components);
+    ((ISupportInitialize) bindingSource1).BeginInit();
+    SuspendLayout();
+    // 
+    // MainForm
+    // 
+    AutoScaleDimensions = new SizeF(8F, 20F);
+    AutoScaleMode = AutoScaleMode.Font;
+    ClientSize = new Size(800, 450);
+    Name = "MainForm";
+    Text = "MainForm";
+    ((ISupportInitialize) bindingSource1).EndInit();
+    ResumeLayout(false);
   }
 
   #endregion
