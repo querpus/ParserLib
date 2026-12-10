@@ -2,10 +2,10 @@
   
   <PropertyGroup>
     <AnalysisLevel>preview-all</AnalysisLevel>
-    <CheckForOverflowUnderflow>True</CheckForOverflowUnderflow>
+
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TargetFramework>net11.0</TargetFramework>
-    <WarningLevel>9999</WarningLevel>
+
   </PropertyGroup>
 
   <ItemGroup>

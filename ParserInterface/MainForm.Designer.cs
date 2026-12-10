@@ -29,10 +29,22 @@ partial class MainForm
   private void InitializeComponent ()
   {
     components = new Container();
+    bindingSource1 = new BindingSource(components);
+    ((ISupportInitialize) bindingSource1).BeginInit();
+    SuspendLayout();
+    // 
+    // MainForm
+    // 
+    AutoScaleDimensions = new SizeF(8F, 20F);
     AutoScaleMode = AutoScaleMode.Font;
     ClientSize = new Size(800, 450);
+    Name = "MainForm";
     Text = "MainForm";
+    ((ISupportInitialize) bindingSource1).EndInit();
+    ResumeLayout(false);
   }
 
   #endregion
+
+  private BindingSource bindingSource1;
 }

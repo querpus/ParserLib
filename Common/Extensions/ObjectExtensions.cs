@@ -60,7 +60,7 @@ public static class ObjectExtensions
     /// <param name="iftrue">The value to return if true.</param>
     /// <returns>Returns <paramref name="iftrue"/> if <paramref name="condition"/> is <see langword="true"/>, otherwise does not return.</returns>
     /// <exception cref="InvalidOperationException">Thrown if <paramref name="condition"/> is <see langword="false"/>.</exception>
-    public static dynamic? ThrowIfFalse (bool condition, string? msg = null, dynamic? iftrue = default)
+    public static dynamic? ThrowIfFalse ([DoesNotReturnIf(false)] bool condition, string? msg = null, dynamic? iftrue = default)
     {
       if (condition)
         return iftrue;
