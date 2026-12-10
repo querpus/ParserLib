@@ -28,4 +28,11 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Lang\MapInfo\" />
+    <Folder Include="Lang\ModelDef\" />
+    <Folder Include="Lang\SndSeq\" />
+    <Folder Include="Lang\UDMF\" />
+  </ItemGroup>
+
 </Project>

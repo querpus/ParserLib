@@ -114,10 +114,10 @@ public static class Definition
       ],
     SC = SCOIC,
     IsTextFile = true,
-    TokenCompatLookup = new Dictionary<string, Collection<string>>()
+    TokenCompatLookup =
     {
       ["Keyword"] = ["Vertex", "Thing", "Sector", "LineDef", "SideDef"],
-      ["Op"] = ["Eq", "Sc", "Bo", "Bc"],
+
       ["Value"] = ["Bool", "Dec", "String"],
     },
   };
