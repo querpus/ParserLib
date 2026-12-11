@@ -135,24 +135,6 @@
         <member name="P:Specification.ZDoom.Lang.SndInfo.SndInfoCommand.Command">
             <summary>The command type.</summary>
         </member>
-        <member name="F:Specification.ZDoom.Lang.SndInfo.SndInfoTokenType.PlayerSound">
-            <summary>PlayerSound keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.SndInfo.SndInfoTokenType.Alias">
-            <summary>Alias keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.SndInfo.SndInfoTokenType.Limit">
-            <summary>Limit keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.SndInfo.SndInfoTokenType.ArchivePath">
-            <summary>ArchivePath keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.SndInfo.SndInfoTokenType.PlayerSoundDup">
-            <summary>PlayerSoundDup keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.SndInfo.SndInfoTokenType.RollOff">
-            <summary>RollOff keyword.</summary>
-        </member>
         <member name="T:Specification.ZDoom.Lang.SndInfo.ValueCommand">
             <summary>Stores a command and its parameters.</summary>
             <param name="cmd">The command.</param>
@@ -165,69 +147,6 @@
         </member>
         <member name="P:Specification.ZDoom.Lang.SndInfo.ValueCommand.Values">
             <summary>The stored parameter values.</summary>
-        </member>
-        <member name="T:Specification.ZDoom.Lang.UDMF.UDMFTokenType">
-            <summary>Token types for UDMF Spec.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.None">
-            <summary>Undefined or unmatched token.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Vertex">
-            <summary>Vertex keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Thing">
-            <summary>Thing keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Namespace">
-            <summary>Namespace keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.SideDef">
-            <summary>SideDef keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.LineDef">
-            <summary>LineDef keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Sector">
-            <summary>Sector keyword.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.String">
-            <summary>Quoted text.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Name">
-            <summary>Unquoted text.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.PInt">
-            <summary>Positive Integer.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Int">
-            <summary>Any Integer.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Dec">
-            <summary>Decimal, Float, or Fixed Point.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Value">
-            <summary>Any data type.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Bool">
-            <summary>True or False.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Eq">
-            <summary>Equals sign.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Sc">
-            <summary>Semicolon.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Bo">
-            <summary>Bracket open '{'.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Bc">
-            <summary>Bracket close '}'.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Property">
-            <summary>An assembled property definition.</summary>
-        </member>
-        <member name="F:Specification.ZDoom.Lang.UDMF.UDMFTokenType.Structure">
-            <summary>An assembled map structure.</summary>
         </member>
         <member name="T:Specification.ZDoom.Properties.Resources">
             <summary>

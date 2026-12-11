@@ -33,11 +33,29 @@ public class AddItemOperation : Operation, IPlaceholderOperation
   {
     Dictionary<string, object> values = [.. ParameterKeys.Select(kvp => new KeyValuePair<string, object>(kvp.Key, Data[kvp.Value]))];
 
-    object? created = ObjType.GetConstructor([typeof(Dictionary<string, object>)])?.Invoke([.. values.Values]);
+    object? created = ObjType.GetConstructor([])?.Invoke([]);
 
-    if (Data[ListKey] is IList<object> il && created is not null)
+    if (created is null)
+    {
+      Err.ThrowBadDef($"Type {Type} does not have a parameterless constructor.");
+    }
+
+    foreach (KeyValuePair<string, object> prop in values)
+    {
+      var property = ObjType.GetProperty(prop.Key);
+      if (property is null)
+        Err.ThrowBadDef($"Property {prop.Key} not found on {Type}.");
+      property.SetValue(created, prop.Value);
+    }
+
+    if (Data[ListKey] is IList<object> il)
+    {
       il.Add(created);
+      Status = OpStatus.Pass;
+    }
     else
+    {
       throw Err.ThrowBadResult("ListKey was not an IList");
+    }
   }
 }

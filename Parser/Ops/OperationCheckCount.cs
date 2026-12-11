@@ -2,8 +2,8 @@ namespace Parser.Ops;
 
 public sealed class OperationCheckCount : Operation
 {
-  public int BreakTarget { get; init; }
-  public string CursorKey { get; init; }
+  public int BreakTarget { get; set; }
+  public string CursorKey { get; set; }
 
   public OperationCheckCount (string cursor_key, int break_target)
   {
@@ -12,7 +12,7 @@ public sealed class OperationCheckCount : Operation
   }
   public OperationCheckCount ()
   {
-    BreakTarget = -1;
+    BreakTarget = DNE;
     CursorKey = SE;
   }
 

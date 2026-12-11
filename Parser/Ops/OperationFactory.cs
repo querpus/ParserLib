@@ -125,6 +125,29 @@ public static class OperationFactory
 
       IfDictionary[IfDepth] = null;
 
+      Type? optype = Library.Instance.LookupOperation(lname);
+
+      if (optype is not null)
+      {
+        if (Activator.CreateInstance(optype) is not IOperation op)
+          throw Err.ThrowBadDef($"Operation {lname} could not be created.");
+
+        foreach (var prop in optype.GetProperties())
+        {
+          if (prop.CanWrite && prop.GetCustomAttributes(typeof(OperationAttributeNameAttribute), true).FirstOrDefault() is OperationAttributeNameAttribute attr)
+          {
+            string attr_name = attr.AttributeName;
+            string? attr_value = GetA(attr_name, element);
+            if (attr_value is not null)
+            {
+              prop.SetValue(op, attr_value);
+            }
+          }
+        }
+
+        return op;
+      }
+
       return lname switch
       {
         "Jump" when target > 0 => new JumpOperation
@@ -198,7 +221,7 @@ public static class OperationFactory
         // break/continue targets in loops and switches. They will be replaced with the
         // correct target index during unpacking.
         "Break" => BreakOperation.Null,
-        "Continue" => ContinueOperation.Null,
+        "Continue" => new ContinueOperation(),
         "Switch" => new OperationSwitch
         {
           ConditionString = condition,

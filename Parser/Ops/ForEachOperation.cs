@@ -1,6 +1,7 @@
 namespace Parser.Ops;
 
 /// <summary>Iterates over the specified key, storing the current item in another key to be accessed.</summary>
+[OperationElementName("ForEach")]
 public sealed class ForEachOperation : LoopOperation
 {
   public required string ListKey { get; init; }

@@ -21,7 +21,7 @@ public class InitializeOperation : Operation
     };
 
     object? container = container_type.InvokeMember(SE, BindingFlags.CreateInstance, null, null, null, CIIC);
-
+    Status = OpStatus.Pass;
     Data[InitialKey] = container ?? throw Err.ThrowBadDef($"Something went wrong when trying to create a {container_type}.");
   }
 }

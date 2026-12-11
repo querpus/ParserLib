@@ -30,7 +30,7 @@ partial class ChooseSpec
   {
     SpecBox = new ListBox();
     LoadButton = new Button();
-    CancelButton = new Button();
+    ActualCancelButton = new Button();
     SuspendLayout();
     // 
     // SpecBox
@@ -55,13 +55,13 @@ partial class ChooseSpec
     // 
     // CancelButton
     // 
-    CancelButton.Location = new System.Drawing.Point(12, 354);
-    CancelButton.Name = "CancelButton";
-    CancelButton.Size = new System.Drawing.Size(75, 23);
-    CancelButton.TabIndex = 2;
-    CancelButton.Text = "Cancel";
-    CancelButton.UseVisualStyleBackColor = true;
-    CancelButton.Click += CancelButton_Click;
+    ActualCancelButton.Location = new System.Drawing.Point(12, 354);
+    ActualCancelButton.Name = "CancelButton";
+    ActualCancelButton.Size = new System.Drawing.Size(75, 23);
+    ActualCancelButton.TabIndex = 2;
+    ActualCancelButton.Text = "Cancel";
+    ActualCancelButton.UseVisualStyleBackColor = true;
+    ActualCancelButton.Click += CancelButton_Click;
     // 
     // ChooseSpec
     // 
@@ -69,7 +69,7 @@ partial class ChooseSpec
     AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
     AutoScaleMode = AutoScaleMode.Font;
     ClientSize = new System.Drawing.Size(274, 389);
-    Controls.Add(CancelButton);
+    Controls.Add(ActualCancelButton);
     Controls.Add(LoadButton);
     Controls.Add(SpecBox);
     FormBorderStyle = FormBorderStyle.SizableToolWindow;
@@ -85,5 +85,5 @@ partial class ChooseSpec
 
   private ListBox SpecBox;
   private Button LoadButton;
-  private Button CancelButton;
+  private Button ActualCancelButton;
 }

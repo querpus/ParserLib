@@ -1,10 +1,17 @@
 namespace Parser.Ops.Text;
 
 /// <summary>Generates nodes from tokens.</summary>
+[OperationElementName("MakeNodes")]
 public class NodeOperation : Operation
 {
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
+  /// <summary>The input key.</summary>
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  /// <summary>The output key,</summary>
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
 
   protected override void Execute ()
   {

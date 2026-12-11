@@ -34,7 +34,14 @@ partial class MainForm
     ReloadButton = new Button();
     label1 = new Label();
     OpDataBox = new GroupBox();
-    textBox1 = new TextBox();
+    groupBox1 = new GroupBox();
+    OpParamLabel1 = new Label();
+    OpParamBox3 = new TextBox();
+    OpParamBox1 = new TextBox();
+    OpParamBox2 = new TextBox();
+    OpParamLabel2 = new Label();
+    OpParamLabel3 = new Label();
+    OpTypeBox = new TextBox();
     label3 = new Label();
     SpecDataBox = new GroupBox();
     SpecNameBox = new TextBox();
@@ -44,6 +51,7 @@ partial class MainForm
     label2 = new Label();
     ParseOperationsCheck = new CheckBox();
     OpDataBox.SuspendLayout();
+    groupBox1.SuspendLayout();
     SpecDataBox.SuspendLayout();
     SuspendLayout();
     // 
@@ -76,7 +84,8 @@ partial class MainForm
     // 
     // OpDataBox
     // 
-    OpDataBox.Controls.Add(textBox1);
+    OpDataBox.Controls.Add(groupBox1);
+    OpDataBox.Controls.Add(OpTypeBox);
     OpDataBox.Controls.Add(label3);
     OpDataBox.Location = new Point(202, 98);
     OpDataBox.Name = "OpDataBox";
@@ -85,13 +94,89 @@ partial class MainForm
     OpDataBox.TabStop = false;
     OpDataBox.Text = "Operation Data";
     // 
-    // textBox1
+    // groupBox1
     // 
-    textBox1.BorderStyle = BorderStyle.FixedSingle;
-    textBox1.Location = new Point(6, 75);
-    textBox1.Name = "textBox1";
-    textBox1.Size = new Size(151, 23);
-    textBox1.TabIndex = 1;
+    groupBox1.Controls.Add(OpParamLabel1);
+    groupBox1.Controls.Add(OpParamBox3);
+    groupBox1.Controls.Add(OpParamBox1);
+    groupBox1.Controls.Add(OpParamBox2);
+    groupBox1.Controls.Add(OpParamLabel2);
+    groupBox1.Controls.Add(OpParamLabel3);
+    groupBox1.Location = new Point(332, 22);
+    groupBox1.Name = "groupBox1";
+    groupBox1.Size = new Size(248, 312);
+    groupBox1.TabIndex = 4;
+    groupBox1.TabStop = false;
+    groupBox1.Text = "Parameters";
+    // 
+    // OpParamLabel1
+    // 
+    OpParamLabel1.AutoSize = true;
+    OpParamLabel1.Location = new Point(44, 28);
+    OpParamLabel1.Name = "OpParamLabel1";
+    OpParamLabel1.Size = new Size(57, 15);
+    OpParamLabel1.TabIndex = 2;
+    OpParamLabel1.Text = "Input Key";
+    OpParamLabel1.Visible = false;
+    // 
+    // OpParamBox3
+    // 
+    OpParamBox3.BorderStyle = BorderStyle.FixedSingle;
+    OpParamBox3.Location = new Point(44, 134);
+    OpParamBox3.Name = "OpParamBox3";
+    OpParamBox3.ReadOnly = true;
+    OpParamBox3.Size = new Size(151, 23);
+    OpParamBox3.TabIndex = 3;
+    OpParamBox3.Visible = false;
+    // 
+    // OpParamBox1
+    // 
+    OpParamBox1.BorderStyle = BorderStyle.FixedSingle;
+    OpParamBox1.Location = new Point(44, 46);
+    OpParamBox1.Name = "OpParamBox1";
+    OpParamBox1.ReadOnly = true;
+    OpParamBox1.Size = new Size(151, 23);
+    OpParamBox1.TabIndex = 3;
+    OpParamBox1.Visible = false;
+    // 
+    // OpParamBox2
+    // 
+    OpParamBox2.BorderStyle = BorderStyle.FixedSingle;
+    OpParamBox2.Location = new Point(44, 90);
+    OpParamBox2.Name = "OpParamBox2";
+    OpParamBox2.ReadOnly = true;
+    OpParamBox2.Size = new Size(151, 23);
+    OpParamBox2.TabIndex = 3;
+    OpParamBox2.Visible = false;
+    // 
+    // OpParamLabel2
+    // 
+    OpParamLabel2.AutoSize = true;
+    OpParamLabel2.Location = new Point(44, 72);
+    OpParamLabel2.Name = "OpParamLabel2";
+    OpParamLabel2.Size = new Size(57, 15);
+    OpParamLabel2.TabIndex = 2;
+    OpParamLabel2.Text = "Input Key";
+    OpParamLabel2.Visible = false;
+    // 
+    // OpParamLabel3
+    // 
+    OpParamLabel3.AutoSize = true;
+    OpParamLabel3.Location = new Point(44, 116);
+    OpParamLabel3.Name = "OpParamLabel3";
+    OpParamLabel3.Size = new Size(57, 15);
+    OpParamLabel3.TabIndex = 2;
+    OpParamLabel3.Text = "Input Key";
+    OpParamLabel3.Visible = false;
+    // 
+    // OpTypeBox
+    // 
+    OpTypeBox.BorderStyle = BorderStyle.FixedSingle;
+    OpTypeBox.Location = new Point(6, 75);
+    OpTypeBox.Name = "OpTypeBox";
+    OpTypeBox.ReadOnly = true;
+    OpTypeBox.Size = new Size(151, 23);
+    OpTypeBox.TabIndex = 1;
     // 
     // label3
     // 
@@ -119,6 +204,7 @@ partial class MainForm
     SpecNameBox.BorderStyle = BorderStyle.FixedSingle;
     SpecNameBox.Location = new Point(6, 45);
     SpecNameBox.Name = "SpecNameBox";
+    SpecNameBox.ReadOnly = true;
     SpecNameBox.Size = new Size(151, 23);
     SpecNameBox.TabIndex = 3;
     // 
@@ -170,8 +256,8 @@ partial class MainForm
     // 
     // MainForm
     // 
-    AutoScaleDimensions = new SizeF(96F, 96F);
-    AutoScaleMode = AutoScaleMode.Dpi;
+    AutoScaleDimensions = new SizeF(7F, 15F);
+    AutoScaleMode = AutoScaleMode.Font;
     ClientSize = new Size(800, 450);
     Controls.Add(ParseOperationsCheck);
     Controls.Add(label2);
@@ -187,24 +273,12 @@ partial class MainForm
     Text = "MainForm";
     OpDataBox.ResumeLayout(false);
     OpDataBox.PerformLayout();
+    groupBox1.ResumeLayout(false);
+    groupBox1.PerformLayout();
     SpecDataBox.ResumeLayout(false);
     SpecDataBox.PerformLayout();
     ResumeLayout(false);
     PerformLayout();
-    components = new Container();
-    bindingSource1 = new BindingSource(components);
-    ((ISupportInitialize) bindingSource1).BeginInit();
-    SuspendLayout();
-    // 
-    // MainForm
-    // 
-    AutoScaleDimensions = new SizeF(8F, 20F);
-    AutoScaleMode = AutoScaleMode.Font;
-    ClientSize = new Size(800, 450);
-    Name = "MainForm";
-    Text = "MainForm";
-    ((ISupportInitialize) bindingSource1).EndInit();
-    ResumeLayout(false);
   }
 
   #endregion
@@ -215,11 +289,19 @@ partial class MainForm
   private GroupBox OpDataBox;
   private GroupBox SpecDataBox;
   private ComboBox StrategyNameBox;
-  private TextBox textBox1;
+  private TextBox OpTypeBox;
   private Label label3;
   private Label label2;
   private TextBox SpecNameBox;
   private Label label4;
   private Button ChooseSpecButton;
   private CheckBox ParseOperationsCheck;
+  private BindingSource bindingSource1;
+  private TextBox OpParamBox3;
+  private TextBox OpParamBox2;
+  private Label OpParamLabel3;
+  private Label OpParamLabel2;
+  private TextBox OpParamBox1;
+  private Label OpParamLabel1;
+  private GroupBox groupBox1;
 }

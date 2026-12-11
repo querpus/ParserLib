@@ -3,12 +3,17 @@
 namespace Parser.Ops.Text;
 
 /// <summary>Loads a path as text.</summary>
+[OperationElementName("Load")]
 public class LoadOperation : Operation
 {
-  public bool IgnoreMissing { get; init; }
-  public bool LoadBinary { get; init; }
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
+  public bool IgnoreMissing { get; set; }
+  public bool LoadBinary { get; set; }
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
   private dynamic DoLoad (string file)
   {
     if (File.Exists(file))

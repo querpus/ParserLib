@@ -20,12 +20,18 @@ public class SplitOperation : Operation
   #region Private Members
   private RegexOptions RXOptions { get; set; } = RON;
   #endregion
-  [OperationAttribute("input_var")]
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
+  /// <summary>The input key.</summary>
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  /// <summary>The output key,</summary>
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
+  [OperationAttributeName("type")]
   public string? Procedure { get; init; }
-  public IEnumerable<string> Delims { get; init; } = [];
-  public IEnumerable<string> RegexOptions { get; init; } = [];
+  public IEnumerable<string> Delims { get; set; } = [];
+  public IEnumerable<string> RegexOptions { get; set; } = [];
 
   #region Constructors
   public SplitOperation ()

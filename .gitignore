@@ -407,4 +407,4 @@ FodyWeavers.xsd
 *.sln.iml
 *.zip
 *.[Ll][Ss][Cc][Aa][Cc][Hh][Ee]
-~%*.xlsm
+~%*.*

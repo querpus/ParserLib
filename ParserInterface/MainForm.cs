@@ -3,6 +3,7 @@ using Common.Extensions;
 using Parser;
 using Parser.Condition;
 using Parser.Ops;
+using Parser.Ops.Text;
 
 namespace ParserInterface;
 
@@ -25,11 +26,79 @@ public partial class MainForm : Form
       StrategyNameBox.Refresh();
       ReloadButton.Enabled = true;
     }
+    else if (LoadedSpec is null)
+    {
+      ReloadButton.Enabled = false;
+      StrategyNameBox.Items.Clear();
+    }
   }
 
   private void OperationTreeView_AfterSelect (object sender, TreeViewEventArgs e)
   {
-    //TODO: Finish this.
+    if (e.Node is null)
+      return;
+
+    void hideAllParams ()
+    {
+      OpParamLabel1.Visible = false;
+      OpParamBox1.Visible = false;
+      OpParamLabel2.Visible = false;
+      OpParamBox2.Visible = false;
+      OpParamLabel3.Visible = false;
+      OpParamBox3.Visible = false;
+    }
+    TextBox getParamBox (int index) => index switch
+    {
+      1 => OpParamBox1,
+      2 => OpParamBox2,
+      3 => OpParamBox3,
+      _ => throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 1 and 3.")
+    };
+    Label getParamLabel (int index) => index switch
+    {
+      1 => OpParamLabel1,
+      2 => OpParamLabel2,
+      3 => OpParamLabel3,
+      _ => throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 1 and 3.")
+    };
+    void writeParam (int index, string label, string? value)
+    {
+      var box = getParamBox(index);
+      var lbl = getParamLabel(index);
+
+      lbl.Text = label;
+      box.Text = value ?? "<null>";
+      lbl.Visible = true;
+      box.Visible = true;
+    }
+
+    switch (e.Node.Tag)
+    {
+      case TokenizeOperation tokop:
+        OpTypeBox.Text = "Tokenize";
+        writeParam(1, "Input Key", tokop.InputKey);
+        writeParam(2, "Output Key", tokop.OutputKey);
+        writeParam(3, "Tokenizer Type", tokop.Tokenizer);
+        break;
+      case ReadDataOperation rddtop:
+        OpTypeBox.Text = "Read Data";
+        writeParam(1, "Content Key", rddtop.ContentKey);
+        writeParam(2, "Output Key", rddtop.OutputKey);
+        writeParam(3, "Read Mode", rddtop.Mode);
+        break;
+      case IfBlockConditional option:
+        hideAllParams();
+        OpTypeBox.Text = option.Condition ?? "else";
+        break;
+      case IOperation operation:
+        hideAllParams();
+        OpTypeBox.Text = operation.TypeName;
+        break;
+      default:
+        hideAllParams();
+        OpTypeBox.Text = "";
+        break;
+    }
   }
 
   private TreeNode GetTreeNode (IOperation operation)

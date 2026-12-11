@@ -1,12 +1,19 @@
 namespace Parser.Ops.Text;
 
+[OperationElementName("RemoveComments")]
 public class RemoveCommentsOperation ([SS("Regex")] string comment, [SS("Regex")] string quote, string replaceWith = "") : Operation
 {
   [SS("Regex")]
   protected string Assembled => $"(?<_comment>{comment})|(?<_quote>{quote})";
   protected Regex OpRegex => new(Assembled);
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
+  /// <summary>The input key.</summary>
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  /// <summary>The output key,</summary>
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
 
   private string Task (string s) => s.ReplaceAllIfContainsGroup(OpRegex.Matches(s), "_comment", replaceWith);
 

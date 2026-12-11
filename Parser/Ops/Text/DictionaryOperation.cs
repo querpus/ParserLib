@@ -4,8 +4,14 @@ public class DictionaryOperation (RegexOptions options, bool fullMatchText, RxS?
 {
   protected Regex OpRegex => new(RegexList.Combined, options);
   protected Regex OpRegexFail => full_match_fail is null ? OpRegex : new(full_match_fail, options);
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
+  /// <summary>The input key.</summary>
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  /// <summary>The output key,</summary>
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
   public required RxSCollection RegexList { get; init; } = [];
   protected override void Execute ()
   {

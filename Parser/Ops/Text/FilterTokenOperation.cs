@@ -5,8 +5,14 @@ public class FilterTokenOperation : Operation
 {
   public required string StrType { get; init; }
   public string? OpData { get; init; }
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
+  /// <summary>The input key.</summary>
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  /// <summary>The output key,</summary>
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
 
   private FilterTokenType Type => Enum.Parse<FilterTokenType>(StrType, true);
   private enum FilterTokenType

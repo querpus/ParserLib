@@ -18,12 +18,19 @@ namespace Parser.Ops.Text;
 /// <exception cref="OperationBadResultException"/>
 /// <exception cref="OperationNoSuchVarException"/>
 /// <exception cref="OperationBadInputTypeException"/>
+[OperationElementName("External")]
 public class ExternalOperation<TIn, TOut> (Func<TIn, TOut> operation, Func<TOut, bool> validation) : Operation where TIn : class where TOut : class
 {
   private readonly Func<TIn, TOut> _operation = operation;
   private readonly Func<TOut, bool> _validation = validation;
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
+  /// <summary>The input key.</summary>
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  /// <summary>The output key,</summary>
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
 
   protected override void Execute ()
   {

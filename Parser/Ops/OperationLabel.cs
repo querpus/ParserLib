@@ -5,7 +5,9 @@ namespace Parser.Ops;
 public sealed class OperationLabel : Operation, IPlaceholderOperation
 {
   /// <summary>The name of this label.</summary>
-  public required string Name { get; init; }
+  [OperationAttributeName("name")]
+  [AllowNull]
+  public string Name { get; set; }
   public override bool NoExecution => true;
 
   public void CheckUnpacked ()

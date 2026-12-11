@@ -3,14 +3,19 @@
 namespace Parser.Ops.Text;
 
 /// <summary><include file='..\operation.xml' path='doc/members/member[@name="M:Parser.Ops.Operation"]/*'/></summary>
+[OperationElementName("Combine")]
 public class CombineOperation : Operation
 {
   /// <summary>The <see langword="char"/> or <see langword="string"/> to bridge the combined values of the data at <see cref="InputKey"/>.</summary>
   public object? Delimeter { get; init; }
   /// <summary>The input key.</summary>
-  public required string InputKey { get; init; }
-  /// <summary>The output key.</summary>
-  public required string OutputKey { get; init; }
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  /// <summary>The output key,</summary>
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
   protected override void Execute ()
   {
     if (Data[InputKey] is IEnumerable<string> list)

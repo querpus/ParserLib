@@ -1,9 +1,14 @@
 namespace Parser.Ops.Text;
 
+[OperationElementName("Trim")]
 public class TrimOperation : Operation
 {
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
+  [AllowNull]
+  [OperationAttributeName("input_var")]
+  public string InputKey { get; set; }
+  [AllowNull]
+  [OperationAttributeName("output_var")]
+  public string OutputKey { get; set; }
   protected override void Execute ()
   {
     Status = OpStatus.Pass;

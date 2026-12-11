@@ -7,6 +7,7 @@ namespace Parser;
 public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IReadOnlyCollection<Spec>
 {
   private readonly Dictionary<string, Spec> _specs = [];
+  private readonly Dictionary<string, Type> _operations = [];
   /// <summary>The singleton instance of this object.</summary>
   private Dictionary<string, ReadOnlyCollection<InferenceNode>> SpecInferences =>
     [.. _specs.Select(
@@ -20,6 +21,7 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
   }
   public Spec this[string key] { get => _specs[key.ToLower(CIIC)]; set => _specs[key.ToLower(CIIC)] = value; }
   public Spec? Lookup (string? name) => name is not null && ContainsKey(name) ? _specs[name] : null;
+  public Type? LookupOperation (string? name) => name is not null && _operations.TryGetValue(name, out Type? optype) ? optype : null;
   public Spec LookupOrDefault (string? name)
   {
     if (name is null)
@@ -50,27 +52,41 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
     Instance = new();
     domain.ThrowIfNull();
 
-    List<Assembly> assemblies = [.. domain.GetAssemblies()];
+    foreach (string file in Directory.GetFiles(domain.BaseDirectory, "*.dll"))
+    {
+      _ = Assembly.LoadFrom(file);
+    }
 
+    List<Assembly> assemblies = [.. domain.GetAssemblies()];
+    Dictionary<string, Type> operation_lookup = [];
     foreach (Assembly assembly in assemblies.OrderBy(static i => i.GetName().Name))
     {
       if (assembly.GetName().Name?.StartsWithAny(SCO, "System", "Microsoft", "Common") ?? false)
         continue;
 
-      foreach (Type type in assembly.GetTypes())
+      foreach (Type type in assembly.GetTypes().Where(t => t.IsClass))
       {
-        if (type.GetCustomAttribute<DefinitionExportAttribute>() is null)
+        if (!type.CustomAttributes.Any(a => a.AttributeType.Name.Like("OperationAttributeNameAttribute", "OperationElementNameAttribute", "OperationListComponentAttribute", "DefinitionExportAttribute")))
+        {
           continue;
+        }
 
-        foreach (PropertyInfo? prop in type.GetProperties())
+        foreach (PropertyInfo prop in type.GetProperties())
         {
           bool isSpec = prop.PropertyType.Name.Is(nameof(Spec));
+          bool isOp = prop.PropertyType.IsAssignableTo(typeof(IOperation));
           bool isMarked = prop.GetCustomAttribute<DefinitionExportAttribute>() is not null;
+          OperationElementNameAttribute? attr = prop.GetCustomAttribute<OperationElementNameAttribute>();
           if (isSpec && isMarked)
           {
             Spec? check = prop.GetValue(null) as Spec;
             check.ThrowIfNull();
             Instance._specs[check.Name.ToLower(CIIC)] = check;
+          }
+          if (isOp && attr is not null)
+          {
+            string elem_name = attr.ElementName;
+            Instance._operations.Add(elem_name, type);
           }
         }
       }

@@ -587,7 +587,19 @@
             <summary>The input key.</summary>
         </member>
         <member name="P:Parser.Ops.Text.CombineOperation.OutputKey">
-            <summary>The output key.</summary>
+            <summary>The output key,</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.DictionaryOperation.InputKey">
+            <summary>The input key.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.DictionaryOperation.OutputKey">
+            <summary>The output key,</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.EncapsulateOperation`2.InputKey">
+            <summary>The input key.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.EncapsulateOperation`2.OutputKey">
+            <summary>The output key,</summary>
         </member>
         <member name="T:Parser.Ops.Text.ExternalOperation`2">
             <summary>
@@ -627,8 +639,26 @@
             <exception cref="T:Parser.Exceptions.OperationNoSuchVarException"/>
             <exception cref="T:Parser.Exceptions.OperationBadInputTypeException"/>
         </member>
+        <member name="P:Parser.Ops.Text.ExternalOperation`2.InputKey">
+            <summary>The input key.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.ExternalOperation`2.OutputKey">
+            <summary>The output key,</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.ExtractOperation.InputKey">
+            <summary>The input key.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.ExtractOperation.OutputKey">
+            <summary>The output key,</summary>
+        </member>
         <member name="T:Parser.Ops.Text.FilterTokenOperation">
             <summary>Represents an operation to filter tokens based on specified criteria.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.FilterTokenOperation.InputKey">
+            <summary>The input key.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.FilterTokenOperation.OutputKey">
+            <summary>The output key,</summary>
         </member>
         <member name="T:Parser.Ops.Text.GenerateOperation`2">
             <summary>
@@ -653,6 +683,12 @@
             </code>
             </remarks>
         </member>
+        <member name="P:Parser.Ops.Text.GenerateOperation`2.InputKey">
+            <summary>The input key.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.GenerateOperation`2.OutputKey">
+            <summary>The output key,</summary>
+        </member>
         <member name="M:Parser.Ops.Text.GenerateOperation`2.#ctor(System.Func{`0,`1},System.Predicate{`0})">
             <summary>
             Generates a <typeparamref name="TOut"/> from a <typeparamref name="TIn"/>.
@@ -670,6 +706,18 @@
         <member name="T:Parser.Ops.Text.NodeOperation">
             <summary>Generates nodes from tokens.</summary>
         </member>
+        <member name="P:Parser.Ops.Text.NodeOperation.InputKey">
+            <summary>The input key.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.NodeOperation.OutputKey">
+            <summary>The output key,</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.RemoveCommentsOperation.InputKey">
+            <summary>The input key.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.RemoveCommentsOperation.OutputKey">
+            <summary>The output key,</summary>
+        </member>
         <member name="T:Parser.Ops.Text.ReplaceOperation">
             <summary>
             Takes an input as a <see langword="string"/> or a collection of strings,
@@ -686,6 +734,12 @@
             <see cref="F:Parser.OpStatus.FailNoSuchVarName"/>: The data at the key was missing.<br/>
             </remarks>
         </member>
+        <member name="P:Parser.Ops.Text.ReplaceOperation.InputKey">
+            <summary>The input key.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.ReplaceOperation.OutputKey">
+            <summary>The output key,</summary>
+        </member>
         <member name="T:Parser.Ops.Text.SplitOperation">
             <summary>
             Takes an input as a <see langword="string"/> or a collection of strings,
@@ -699,6 +753,12 @@
             <h4>Produced Output Types</h4>
             <see cref="T:System.Collections.ObjectModel.Collection`1"/>(<see langword="string"/>)<br/>
             </remarks>
+        </member>
+        <member name="P:Parser.Ops.Text.SplitOperation.InputKey">
+            <summary>The input key.</summary>
+        </member>
+        <member name="P:Parser.Ops.Text.SplitOperation.OutputKey">
+            <summary>The output key,</summary>
         </member>
         <member name="T:Parser.Ops.Text.TokenAssembleOperation">
             <summary>

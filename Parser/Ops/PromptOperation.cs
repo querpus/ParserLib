@@ -2,11 +2,14 @@ namespace Parser.Ops;
 
 /// <summary>Prompts for input, and stores the input.
 /// Optionally validates the input as well.</summary>
+[OperationElementName("Prompt")]
 public sealed class PromptOperation : Operation
 {
-  public required string Message { get; init; }
-  public string? UserKey { get; init; }
-  public Predicate<string>? Validation { get; init; }
+  [OperationAttributeName("message")]
+  public required string Message { get; set; }
+  [OperationAttributeName("user_var")]
+  public string? UserKey { get; set; }
+  public Predicate<string>? Validation { get; set; }
 
   /// <summary>Executes the prompt operation, consisting of displaying the prompt message and reading user input.
   /// This can also optionally validate this input. If no validator is provided, the input will be accepted as valid.</summary>

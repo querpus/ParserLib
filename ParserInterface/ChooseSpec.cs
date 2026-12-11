@@ -1,7 +1,3 @@
-using System.ComponentModel;
-using System.IO;
-using System.Reflection;
-
 using Parser;
 
 namespace ParserInterface;
@@ -15,11 +11,6 @@ public partial class ChooseSpec : Form
   public ChooseSpec ()
   {
     InitializeComponent();
-
-    foreach (string file in Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory, "*.dll"))
-    {
-      _ = Assembly.LoadFrom(file);
-    }
 
     LibRef = Library.InitializeLibrary(AppDomain.CurrentDomain);
   }

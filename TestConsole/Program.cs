@@ -216,8 +216,8 @@ internal static class Program
             generic_spec<CaptureTokenizer>(file_ipl_label, SpecIPL.Spec);
             break;
           case "XPARSER":
-            InitialTest(SpecIPL.Spec, ResIPL.ipl_simple);
-            InitialTest(SpecIPL.Spec, ResIPL.ipl_label);
+            InitialTest(LibRef["ipl"], ResIPL.ipl_simple);
+            InitialTest(LibRef["ipl"], ResIPL.ipl_label);
             break;
           default:
             Log(MsgClass.Error, "Invalid choice.", This);
@@ -280,7 +280,7 @@ internal static class Program
     foreach (var os in parser.StepThrough())
     {
       result = os;
-      Log(MsgClass.Warning, "The operation " + parser.CurrentOp + "resulted in " + os, This);
+      Log(MsgClass.Warning, "The operation " + parser.CurrentOp + " resulted in " + os, This);
       parser.QueryOperation();
     }
     return (result, parser.Data);

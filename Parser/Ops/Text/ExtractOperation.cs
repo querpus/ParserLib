@@ -2,12 +2,23 @@
 
 namespace Parser.Ops.Text;
 
+[OperationElementName("Extract")]
 public class ExtractOperation : Operation
 {
-  public required string Pattern { get; init; }
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
-  public required string ExtractedKey { get; init; }
+  [AllowNull]
+  [OperationAttributeName("pattern")]
+  public string Pattern { get; set; }
+  /// <summary>The input key.</summary>
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  /// <summary>The output key,</summary>
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
+  [OperationAttributeName("extracted_var")]
+  [AllowNull]
+  public string ExtractedKey { get; set; }
 
   protected override void Execute ()
   {

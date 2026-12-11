@@ -20,7 +20,7 @@ public sealed class BreakOperation : Operation
 
   protected override void Execute ()
   {
-    Status = OpStatus.Pass;
+    Status = OpStatus.LoopBreak;
     Parser.SetNextOperationIndex(BreakTarget);
     _ = BreakCursor is not null && Data.Remove(BreakCursor);
   }

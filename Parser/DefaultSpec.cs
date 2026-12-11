@@ -21,11 +21,11 @@ public static class DefaultSpec
   };
 
   /// <summary>Splits a <see langword="string"/> on newlines into a <see cref="Collection{T}"/> of <see langword="string"/> objects.</summary>
-  [DefinitionExport]
+  //[DefinitionExport]
   public static Spec Unknown { get; } = new()
   {
     FileInferences = [],
-    Name = "Unknown",
+    Name = "unknown",
     Operations = [
       new SplitOperation("text", "result")
     ]

@@ -20,10 +20,14 @@ namespace Parser.Ops.Text;
 public class ReplaceOperation : Operation
 {
   public Collection<ReplaceNode> Nodes { get; init; } = [(RX.LnEnd, Chars.LFs)];
-  [OperationAttribute("input_var")]
-  public required string InputKey { get; init; }
-  [OperationAttribute("output_var")]
-  public required string OutputKey { get; init; }
+  /// <summary>The input key.</summary>
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  /// <summary>The output key,</summary>
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
 
   protected override void Execute ()
   {

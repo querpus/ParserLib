@@ -30,8 +30,14 @@ public class GenerateOperation<TIn, TOut> : Operation where TOut : notnull
   protected Dictionary<int, TOut> Results { get; } = [];
   protected Predicate<TIn> Predicate { get; }
   protected Func<TIn, TOut> Function { get; }
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
+  /// <summary>The input key.</summary>
+  [OperationAttributeName("input_var")]
+  [AllowNull]
+  public string InputKey { get; set; }
+  /// <summary>The output key,</summary>
+  [OperationAttributeName("output_var")]
+  [AllowNull]
+  public string OutputKey { get; set; }
   /// <summary>
   /// Generates a <typeparamref name="TOut"/> from a <typeparamref name="TIn"/>.
   /// Validates the <typeparamref name="TOut"/> against the <paramref name="predicate"/> and stores the result.

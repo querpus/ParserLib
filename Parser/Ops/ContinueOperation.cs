@@ -2,7 +2,6 @@ namespace Parser.Ops;
 
 public sealed class ContinueOperation : Operation, IEquatable<ContinueOperation>
 {
-  public static ContinueOperation Null { get; } = new(-1, 0, null!);
   public required int Target { get; set; }
   public required string CursorKey { get; set; }
   public required int Increment { get; set; }
@@ -14,7 +13,13 @@ public sealed class ContinueOperation : Operation, IEquatable<ContinueOperation>
     CursorKey = cursor_key;
     Increment = increment;
   }
-  public ContinueOperation () { }
+  [SetsRequiredMembers]
+  public ContinueOperation ()
+  {
+    Target = DNE;
+    CursorKey = SE;
+    Increment = 0;
+  }
 
   protected override void Execute ()
   {
@@ -29,6 +34,8 @@ public sealed class ContinueOperation : Operation, IEquatable<ContinueOperation>
     {
       Data.IncCursorIndex(CursorKey, Increment);
     }
+
+    Status = OpStatus.Pass;
   }
 
   public bool Equals (ContinueOperation? other) => Target.Equals(other?.Target) && CursorKey.Equals(other?.CursorKey, SCOIC) && Increment.Equals(other?.Increment);

@@ -344,6 +344,7 @@ public sealed class XParser
     do
     {
       Log(MsgClass.Prompt, "Enter a command to analyze parser state.", this);
+      Log(MsgClass.Prompt, "data | print | print all | data in | show next | next | quit | skip", this);
       promptUser();
 
       checkAction("data", Data.ToString(), data => Log(MsgClass.Debug, data, this));

@@ -4,22 +4,32 @@ using static Parser.OpStatus;
 
 namespace Parser.Ops;
 
+[OperationElementName("ReadData")]
 public sealed class ReadDataOperation : Operation
 {
   private bool IsBinary => Mode.Like("binary", "bin");
   private bool IsText => Mode.Like("text", "string", "str");
   private bool IsValue => Mode.Like("int", "integer", "int32", "value", "short", "byte", "long", "int16", "int64");
 
+  [OperationAttributeName("cursor_var")]
   public string? CursorKey { get; init; }
+  [OperationAttributeName("output_var")]
   public string? OutputKey { get; init; }
+  [OperationAttributeName("length_var")]
   public string? LengthKey { get; init; }
-
+  [OperationAttributeName("length")]
   public int Length { get; set; } = -1;
+  [OperationAttributeName("mode")]
   public required string Mode { get; init; }
+  [OperationAttributeName("position")]
   public int Position { get; set; } = -1;
+  [OperationAttributeName("position_var")]
   public string? PositionKey { get; init; }
+  [OperationAttributeName("content_var")]
   public string? ContentKey { get; init; }
+  [OperationAttributeName("endianness")]
   public string? Endianness { get; init; }
+  [OperationAttributeName("encoding")]
   public string? Encoding { get; init; }
 
   private Memory<byte> ReadBytes (int count)

@@ -12,5 +12,6 @@ public class DebugWaitForInputOperation (ConsoleKey key = ConsoleKey.Enter) : Op
     Log(MsgClass.Prompt, $"Press the {key} key to continue.", this);
     do keyInfo = Console.ReadKey(true);
     while (keyInfo.Key != key);
+    Status = OpStatus.Pass;
   }
 }
