@@ -8,7 +8,7 @@ public class InitializeOperation : Operation
   public string InitialKey { get; set; }
   public string? KeyType { get; set; }
   public string? ValueType { get; set; }
-  public string Type { get; set; }
+  public string? Type { get; set; }
   protected override void Execute ()
   {
     Type key = Type switch { "string" => typeof(string), _ => typeof(int) };

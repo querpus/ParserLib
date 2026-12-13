@@ -10,9 +10,9 @@ public static class OperationFactory
   private static readonly XNamespace NS = "Parser/Spec";
 
   private static string? GetA (string name, XElement? parent = null) => parent?.Attribute(name)?.Value;
-  private static int GetI (string name, XElement? parent = null) => GetA(name, parent) is not string s ? -1 : int.Parse(s, CIIC);
+  private static int GetI (string name, XElement? parent = null) => GetA(name, parent)?.ToInt(-1) ?? -1;
   private static string GetS (string name, XElement? parent = null) => GetA(name, parent) ?? SE;
-  private static bool GetB (string name, XElement? parent = null) => bool.TryParse(GetA(name, parent), out bool result) && result;
+  private static bool GetB (string name, XElement? parent = null, bool valueIfNull = false) => GetA(name, parent)?.ToBool(valueIfNull) ?? valueIfNull;
   private static Collection<IOperation> GetOps (XElement? parent = null)
   {
     IfDepth++;
@@ -85,7 +85,6 @@ public static class OperationFactory
       string type = GetS("type", element);
       string key_type = GetS("key_type", element);
       string value_type = GetS("value_type", element);
-      string success = GetS("success", element);
       string endian = GetS("endian", element);
       string encoding = GetS("encoding", element);
       string pattern = GetS("pattern", element);
@@ -135,11 +134,14 @@ public static class OperationFactory
         foreach (var prop in optype.GetProperties())
         {
           OperationAttributeNameAttribute? attr_name_attr = prop.GetCustomAttribute<OperationAttributeNameAttribute>(true);
+          OperationListComponentAttribute? attr_list_comp = prop.GetCustomAttribute<OperationListComponentAttribute>(true);
+          string parent = prop.DeclaringType?.Name ?? "<null>";
 
           if (prop.CanWrite && attr_name_attr is not null)
           {
             string attr_name = attr_name_attr.AttributeName;
             string? attr_value = GetA(attr_name, element);
+
             if (attr_value is not null)
             {
               if (prop.PropertyType == typeof(int))
@@ -160,8 +162,24 @@ public static class OperationFactory
           }
           else if (attr_name_attr is not null && !prop.CanWrite)
           {
-            string parent = prop.DeclaringType?.Name ?? "<null>";
             Log(MsgClass.Warning, $"Property in {parent}: '{prop.Name}' is not able to be written to, but is marked to be assigned.", "OperationFactory");
+          }
+          else if (attr_list_comp is not null)
+          {
+            var list = prop.GetValue(op);
+            string format_type = attr_list_comp.FormatType;
+            if (format_type.Like("Property"))
+            {
+              //TODO: Property Model
+            }
+            else if (format_type.Like("Rule"))
+            {
+              //TODO: Rule Model
+            }
+            else
+            {
+              Log(MsgClass.Warning, $"Property in {parent}: '{prop.Name}' had an invalid format type on the list component attribute '{format_type}'", "OperationFactory");
+            }
           }
         }
 
@@ -171,7 +189,8 @@ public static class OperationFactory
           ReadDataOperation or
           IfOperation or
           WhileOperation or
-          ReadDataOperation
+          ReadDataOperation or
+          AddItemOperation
         )
         {
           goto OldMethod;
@@ -184,22 +203,22 @@ public static class OperationFactory
 
       return lname switch
       {
-        "Jump" when target > 0 => new JumpOperation
-        {
-          TargetIndex = target
-        },
-        "Jump" when target_var.IsNotEmpty => new JumpOperation
-        {
-          TargetIndexVar = target_var
-        },
-        "Jump" => new JumpOperation
-        {
-          TargetLabel = name
-        },
-        "Label" => new OperationLabel
-        {
-          Name = name
-        },
+        //"Jump" when target > 0 => new JumpOperation
+        //{
+        //  TargetIndex = target
+        //},
+        //"Jump" when target_var.IsNotEmpty => new JumpOperation
+        //{
+        //  TargetIndexVar = target_var
+        //},
+        //"Jump" => new JumpOperation
+        //{
+        //  TargetLabel = name
+        //},
+        //"Label" => new OperationLabel
+        //{
+        //  Name = name
+        //},
         "ReadData" when length_var.IsEmpty => new ReadDataOperation
         {
           Mode = type,
@@ -242,15 +261,15 @@ public static class OperationFactory
           OutputKey = output_var,
           Tokenizer = tokenizer
         },
-        "TokenAssemble" => new TokenAssembleOperation
-        {
-          InputKey = input_var,
-          OutputKey = output_var
-        },
-        "Terminate" => new EndOperation
-        {
-          Success = success.Like("true", "yes")
-        },
+        //"TokenAssemble" => new TokenAssembleOperation
+        //{
+        //  InputKey = input_var,
+        //  OutputKey = output_var
+        //},
+        //"Terminate" => new EndOperation
+        //{
+        //  Success = GetB("success", element, true)
+        //},
         // These are setup during unpacking, so they can be used as placeholders for
         // break/continue targets in loops and switches. They will be replaced with the
         // correct target index during unpacking.
@@ -338,7 +357,8 @@ public static class OperationFactory
     }
     catch (OperationException oe)
     {
-      throw Err.ThrowBadDef($"Error during Spec Parsing: {oe.Message}");
+      Log(MsgClass.Error, oe.Message, "OperationFactory");
+      throw;
     }
   }
 }

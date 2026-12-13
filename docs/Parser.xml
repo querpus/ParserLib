@@ -552,6 +552,27 @@
         <member name="P:Parser.Ops.OperationLabel.Name">
             <summary>The name of this label.</summary>
         </member>
+        <member name="T:Parser.Ops.OperationListComponentAttribute">
+            <summary>Use this to mark an operation property to be loaded from XML, that has child elements.</summary>
+            <param name="childElement">The type of elements within this element.</param>
+            <param name="generateType">The <see cref="T:System.Type"/> they should generate.</param>
+            <param name="formatType">The type of property parsing to perform (Rule or Property).</param>
+        </member>
+        <member name="M:Parser.Ops.OperationListComponentAttribute.#ctor(System.String,System.String,System.String)">
+            <summary>Use this to mark an operation property to be loaded from XML, that has child elements.</summary>
+            <param name="childElement">The type of elements within this element.</param>
+            <param name="generateType">The <see cref="T:System.Type"/> they should generate.</param>
+            <param name="formatType">The type of property parsing to perform (Rule or Property).</param>
+        </member>
+        <member name="P:Parser.Ops.OperationListComponentAttribute.ChildElement">
+            <summary>The type of elements within this element.</summary>
+        </member>
+        <member name="P:Parser.Ops.OperationListComponentAttribute.GenerateType">
+            <summary>The <see cref="T:System.Type"/> they should generate.</summary>
+        </member>
+        <member name="P:Parser.Ops.OperationListComponentAttribute.FormatType">
+            <summary>The type of property parsing to perform (Rule or Property).</summary>
+        </member>
         <member name="T:Parser.Ops.PromptOperation">
             <summary>Prompts for input, and stores the input.
             Optionally validates the input as well.</summary>
