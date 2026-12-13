@@ -53,11 +53,11 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
 
     Instance = new();
 
-    foreach (string file in Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory, "*.dll"))
+    foreach (string file in Directory.GetFiles(Environment.CurrentDirectory, "*.dll"))
     {
       try
       {
-        _ = Assembly.LoadFrom(file);
+        _ = Assembly.Load(file);
       }
       catch (FileLoadException)
       {
@@ -68,10 +68,11 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
     List<Assembly> assemblies = [.. AppDomain.CurrentDomain.GetAssemblies()];
     foreach (Assembly assembly in assemblies.OrderBy(static i => i.GetName().Name))
     {
+
       if (assembly.GetName().Name?.StartsWithAny(SCO, "System", "Microsoft", "Common") ?? false)
         continue;
 
-      foreach (Type type in assembly.GetTypes().Where(t => t.IsClass))
+      foreach (Type type in assembly.GetTypes().Where(t => t.IsPublic))
       {
         if (type.GetCustomAttribute<OperationElementNameAttribute>() is { } attr)
         {

@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using System.Linq;
 
 using Parser.Condition;
@@ -10,10 +9,6 @@ using ResIPL = Specification.IPL.Properties.Resources;
 using Result = (Parser.OpStatus Status, Parser.DataStore Data);
 using ResWAD = Specification.WAD.Properties.Resources;
 using ResZDoom = Specification.ZDoom.Properties.Resources;
-using SpecIPL = Specification.IPL.Definition;
-using SpecJSON = Specification.JSON.Definition;
-using SpecXML = Specification.XML.Definition;
-using SpecZDoom = Specification.ZDoom.Definition;
 
 namespace TestConsole;
 
@@ -68,12 +63,6 @@ internal static class Program
 #else
     Verbosity = LogClass.Verbose;
 #endif
-
-    foreach (string file in Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory, "*.dll"))
-    {
-      Assembly.LoadFrom(file);
-    }
-
     LibRef = Library.InitializeLibrary();
 
     if (args.Length == 0)
@@ -91,10 +80,11 @@ internal static class Program
     _ = Console.ReadLine();
     return 0;
   }
+  private static string GetFile (string short_path) => File.ReadAllText(FinishPath(short_path));
   internal static void TestSelectionLoop ()
   {
-    string file_xsd_specification = File.ReadAllText(FinishPath(Paths.xsd_specification));
-    string file_xml_operation = File.ReadAllText(FinishPath(Paths.xml_operation));
+    string file_xsd_specification = GetFile(Paths.xsd_specification);
+    string file_xml_operation = GetFile(Paths.xml_operation);
     string file_json_launch = File.ReadAllText(FinishPath(Paths.json_launch));
     string file_xml_errors = File.ReadAllText(FinishPath(Paths.xml_errors));
     string file_ipl_label = File.ReadAllText(FinishPath(ResIPL.ipl_label));
@@ -135,24 +125,22 @@ internal static class Program
         switch (GetInput())
         {
           case "CAPTURE":
-            generic_spec<CaptureTokenizer>(file_xsd_specification, SpecXML.Spec);
-            generic_spec<CaptureTokenizer>(file_xml_operation, SpecXML.Spec);
-            generic_spec<CaptureTokenizer>(file_xml_errors, SpecXML.Spec);
+            generic_spec<CaptureTokenizer>(file_xsd_specification, LibRef["xml"]);
+            generic_spec<CaptureTokenizer>(file_xml_operation, LibRef["xml"]);
+            generic_spec<CaptureTokenizer>(file_xml_errors, LibRef["xml"]);
             goto Prompt;
           case "GROUP":
-            generic_spec<GroupTokenizer>(file_xsd_specification, SpecXML.Spec);
-            generic_spec<GroupTokenizer>(file_xml_operation, SpecXML.Spec);
-            generic_spec<GroupTokenizer>(file_xml_errors, SpecXML.Spec);
+            generic_spec<GroupTokenizer>(file_xsd_specification, LibRef["xml"]);
+            generic_spec<GroupTokenizer>(file_xml_operation, LibRef["xml"]);
+            generic_spec<GroupTokenizer>(file_xml_errors, LibRef["xml"]);
             goto Prompt;
           case "XPARSER":
             InitialTest(LibRef["xml"], file_xml_operation, use_file_as_text_input: true);
-            InitialTest(SpecXML.Spec, file_xml_errors, use_file_as_text_input: true);
-            InitialTest(SpecXML.Spec, ResZDoom.xml_acs);
+            InitialTest(LibRef["xml"], file_xml_errors, use_file_as_text_input: true);
+            InitialTest(LibRef["xml"], ResZDoom.xml_acs);
             goto Prompt;
           case "MATCH":
-            MatchTokenizer mTokenizer = new() { Rules = StandardRuleSets.XMLTokenRuleSet };
-            Collection<MatchToken> mTokens = mTokenizer.Tokenize(file_xsd_specification);
-            mTokens.Foreach(t => Log(MsgClass.GreenInfo, t.ToString(true), This));
+            generic_spec<MatchTokenizer>(file_xsd_specification, LibRef["xml"]);
             goto Prompt;
           default:
             Log(MsgClass.Error, "Invalid choice.", This);
@@ -167,11 +155,11 @@ internal static class Program
         switch (GetInput())
         {
           case "CAPTURE":
-            generic_spec<CaptureTokenizer>(file_json_launch, SpecJSON.Spec);
+            generic_spec<CaptureTokenizer>(file_json_launch, LibRef["json"]);
             break;
           case "XPARSER":
             InitialTest(LibRef["json"], Paths.json_error);
-            InitialTest(SpecJSON.Spec, Paths.json_launch);
+            InitialTest(LibRef["json"], Paths.json_launch);
             break;
           default:
             Log(MsgClass.Error, "Invalid choice.", This);
@@ -184,36 +172,36 @@ internal static class Program
         InitialTest("wad", ResWAD.wad_tnt);
         break;
       case "MAPINFO":
-        InitialTest(SpecZDoom.MapInfo, ResZDoom.mapinfo_common);
+        InitialTest(LibRef["zdoom.MapInfo"], ResZDoom.mapinfo_common);
         break;
       case "DECORATE":
-        InitialTest(SpecZDoom.Decorate, ResZDoom.dec_mkii);
+        InitialTest(LibRef["zdoom.Decorate"], ResZDoom.dec_mkii);
         break;
       case "ACS":
-        InitialTest(SpecZDoom.ACS, ResZDoom.acs_rpglevel);
-        InitialTest(SpecZDoom.ACS, ResZDoom.acs_rpgmfunc);
-        InitialTest(SpecZDoom.ACS, ResZDoom.acs_foolib);
-        InitialTest(SpecZDoom.ACS, ResZDoom.acs_sample);
+        InitialTest(LibRef["zdoom.ACS"], ResZDoom.acs_rpglevel);
+        InitialTest(LibRef["zdoom.ACS"], ResZDoom.acs_rpgmfunc);
+        InitialTest(LibRef["zdoom.ACS"], ResZDoom.acs_foolib);
+        InitialTest(LibRef["zdoom.ACS"], ResZDoom.acs_sample);
         break;
       case "SNDINFO":
-        InitialTest(SpecZDoom.SndInfo, ResZDoom.sndinfo_test);
+        InitialTest(LibRef["zdoom.SndInfo"], ResZDoom.sndinfo_test);
         break;
       case "UDMF":
-        InitialTest(SpecZDoom.UDMF, ResZDoom.udmf_sample);
-        InitialTest(SpecZDoom.UDMF, ResZDoom.udmf_map00);
+        InitialTest(LibRef["zdoom.UDMF"], ResZDoom.udmf_sample);
+        InitialTest(LibRef["zdoom.UDMF"], ResZDoom.udmf_map00);
         break;
       case "INI":
         InitialTest(LibRef["ini"], file_ini_vncdefault, use_file_as_text_input: true);
         break;
       case "ZS" or "ZSCRIPT":
-        InitialTest(SpecZDoom.ZScript, ResZDoom.zs_demon);
+        InitialTest(LibRef["zdoom.ZScript"], ResZDoom.zs_demon);
         break;
       case "IPL":
         Log(MsgClass.Prompt, "Select a version. (capture/xparser)", This);
         switch (GetInput())
         {
           case "CAPTURE":
-            generic_spec<CaptureTokenizer>(file_ipl_label, SpecIPL.Spec);
+            generic_spec<CaptureTokenizer>(file_ipl_label, LibRef["ipl"]);
             break;
           case "XPARSER":
             InitialTest(LibRef["ipl"], ResIPL.ipl_simple);
