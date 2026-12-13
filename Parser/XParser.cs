@@ -225,7 +225,7 @@ public sealed class XParser
     {
       result = CurrentOp.DoOperation(this);
     }
-    catch (Exception e)
+    catch (OperationException e)
     {
       result = e switch
       {
@@ -234,9 +234,18 @@ public sealed class XParser
         OperationBadResultException => FailBadOpResult,
         OperationNoSuchVarException => FailNoSuchVarName,
         OperationException => Fail,
-        Exception => Error,
       };
 
+      LogPart(MsgClass.Critical, "Operation Error");
+      LogPart(MsgClass.Warning, " : ");
+      LogPart(MsgClass.Error, $"{result}");
+      LogPart(MsgClass.Warning, " : ");
+      LogPart(MsgClass.Error, e.Message);
+      NewLine();
+    }
+    catch (Exception e)
+    {
+      result = Error;
       LogPart(MsgClass.Critical, "Operation Error");
       LogPart(MsgClass.Warning, " : ");
       LogPart(MsgClass.Error, $"{result}");

@@ -1,4 +1,3 @@
-using System;
 using System.Xml.Linq;
 
 using Common.Extensions;
@@ -13,7 +12,7 @@ public class ParserTests
   [Fact]
   public void LibraryTest ()
   {
-    Library lib = Library.InitializeLibrary(AppDomain.CurrentDomain);
+    Library lib = Library.InitializeLibrary();
     Assert.True(lib.Count > 3);
     Assert.Equal("ipl", lib.LookupOrDefault("ipl").Name);
   }

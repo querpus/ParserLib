@@ -1,11 +1,12 @@
 namespace Parser.Ops;
 
+[OperationElementName("AddItem")]
 public class AddItemOperation : Operation, IPlaceholderOperation
 {
-  public required string ListKey { get; init; }
+  public string? ListKey { get; set; }
   /// <summary>A dictionary of property names and data keys to pull their value from.</summary>
-  public Dictionary<string, string> ParameterKeys { get; init; } = [];
-  public required string Type { get; init; }
+  public Dictionary<string, string> ParameterKeys { get; set; } = [];
+  public string? Type { get; set; }
   [NotNull]
   protected Type? ObjType { get; set; }
 
@@ -17,6 +18,9 @@ public class AddItemOperation : Operation, IPlaceholderOperation
   public int Unpack ([NotNull] Collection<IOperation> operations, int index, out Action<XParser>? action)
   {
     action = null;
+
+    if (Type is null)
+      Err.ThrowUnpacked("AddItemOperation had Object Type not defined.");
 
     ObjType = System.Type.GetType(Type);
     ObjType ??= System.Type.GetType("Parser." + Type);

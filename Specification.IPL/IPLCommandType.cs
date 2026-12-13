@@ -13,9 +13,6 @@ public enum IPLCommandType
   Line,
   /// <summary>A property command, can be stored in a line command.</summary>
   Prop,
-  /// <summary>Use 'Prop' and 'Field'.</summary>
-  [Obsolete("Use 'Prop' and 'FieldData'")]
-  Text,
   /// <summary>Selects the indicated field.</summary>
   FieldSet,
   /// <summary>Indicates this could be a data field, and to do more checks.</summary>

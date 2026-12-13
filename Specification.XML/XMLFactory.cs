@@ -1,6 +1,6 @@
 using Parser;
-using Parser.Tokens;
 using Parser.Nodes;
+using Parser.Tokens;
 
 namespace Specification.XML;
 

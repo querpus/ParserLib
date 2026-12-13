@@ -112,10 +112,10 @@
             <summary>The root nodes when <see cref="P:Parser.Nodes.NodeContext.SingleRoot"/> is <see langword="false"/>.</summary>
         </member>
         <member name="P:Parser.Nodes.NodeContext.Root">
-            <summary>The root node.</summary>
+            <summary>The root node when <see cref="P:Parser.Nodes.NodeContext.SingleRoot"/> is <see langword="true"/>.</summary>
         </member>
         <member name="P:Parser.Nodes.NodeContext.Header">
-            <summary>The document header.</summary>
+            <summary>The document header. (XML Documents use this)</summary>
         </member>
         <member name="P:Parser.Nodes.NodeContext.Parent">
             <summary>The top of the <see cref="P:Parser.Nodes.NodeContext.NodeStack"/>.</summary>

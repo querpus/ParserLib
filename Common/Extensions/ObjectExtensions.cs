@@ -42,7 +42,7 @@ public static class ObjectExtensions
     }
     public string ToString (bool strip_special_chars, bool replace_line_endings = false) =>
       strip_special_chars ? obj?.ToString()?.FormatControlChars(replace_line_endings) ?? NullString : obj?.ToString() ?? NullString;
-
+    public string ToString (int indent) => obj?.ToString() ?? SE;
     public string DecodeAsEnum (Type enumType)
     {
       ANEx.ThrowIfNull(enumType);
@@ -110,5 +110,27 @@ public static class ObjectExtensions
     /// <summary>Determines if a <see cref="NumberStyles"/> object contains the binary flag.</summary>
     /// <returns><see langword="true"/> if <paramref name="styles"/> contains <see cref="NumberStyles.AllowBinarySpecifier"/>, otherwise <see langword="false"/>.</returns>
     public bool IsBinary () => styles.HasFlag(NumberStyles.AllowBinarySpecifier);
+  }
+
+  extension(bool b)
+  {
+    public static bool TryParseLoose (string input, [NotNullWhen(true)] out bool? result)
+    {
+      if (input.Like("true", "yes", "1", "on", "enabled"))
+      {
+        result = true;
+        return true;
+      }
+      else if (input.Like("false", "no", "0", "off", "disabled"))
+      {
+        result = false;
+        return true;
+      }
+      else
+      {
+        result = null;
+        return false;
+      }
+    }
   }
 }

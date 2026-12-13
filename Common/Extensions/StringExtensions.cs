@@ -69,7 +69,7 @@ public static class StringExtensions
   }
   private static readonly FrozenSet<ReplaceNode> JSONReplaces = [("\r\n", @"\n"), ("\r", @"\n"), ("\n", @"\n"), (@"\", "\\"), ("\"", "\\\"")];
   private static readonly FrozenSet<ReplaceNode> XMLReplaces = [("&", "&amp;"), ("\"", "&quot;"), ("'", "&apos;"), ("<", "&lt;"), (">", "&gt;")];
-  extension(string s)
+  extension(string text)
   {
     public string FormatControlChars (bool replace_line_endings = false)
     {
@@ -78,21 +78,21 @@ public static class StringExtensions
         if (!replace_line_endings && control.IsLineEnding)
           continue;
 
-        s = s.Replace(control, display);
+        text = text.Replace(control, display);
       }
-      return s;
+      return text;
     }
-    public bool IsAlphanumeric => s.All(item => item.IsAlphanumeric());
-    public bool IsControl => s.All(item => item.IsCtrl);
+    public bool IsAlphanumeric => text.All(item => item.IsAlphanumeric());
+    public bool IsControl => text.All(item => item.IsCtrl);
     /// <summary>Checks to see if the string contains only whitespace.</summary>
     /// <remarks>This is <see langword="true"/> if the string is empty, but <see langword="false"/> if the string is <see langword="null"/>.</remarks>
-    public bool IsWhitespace => s?.All(item => item.IsWhitespace()) ?? false;
-    public bool IsNumber => decimal.TryParse(s, out decimal _);
+    public bool IsWhitespace => text?.All(item => item.IsWhitespace()) ?? false;
+    public bool IsNumber => decimal.TryParse(text, out decimal _);
     public int LastIndexOfAny (IEnumerable<string> checkFor, int startAt, StringComparison sc, out int found_len)
     {
       found_len = DNE;
 
-      if (s.IsEmpty || checkFor?.IsEmpty != false)
+      if (text.IsEmpty || checkFor?.IsEmpty != false)
         return DNE;
 
       int index = DNE;
@@ -102,7 +102,7 @@ public static class StringExtensions
         if (item.IsEmpty)
           continue;
 
-        int cur = s.LastIndexOf(item, startAt, sc);
+        int cur = text.LastIndexOf(item, startAt, sc);
 
         if (index == DNE || (cur > index && cur != DNE))
         {
@@ -117,7 +117,7 @@ public static class StringExtensions
     {
       found_len = DNE;
 
-      if (s.IsEmpty || checkFor?.IsEmpty != false)
+      if (text.IsEmpty || checkFor?.IsEmpty != false)
         return DNE;
 
       int index = DNE;
@@ -127,7 +127,7 @@ public static class StringExtensions
         if (item.IsEmpty)
           continue;
 
-        int cur = s.IndexOf(item, startAt, sc);
+        int cur = text.IndexOf(item, startAt, sc);
 
         if (index == DNE || (cur < index && cur != DNE))
         {
@@ -140,14 +140,14 @@ public static class StringExtensions
     }
     public int ContainsCount (string checkFor, StringComparison sc = SCO)
     {
-      if (s is null || checkFor is null || s.Length == 0 || checkFor.Length == 0)
+      if (text is null || checkFor is null || text.Length == 0 || checkFor.Length == 0)
         return 0;
 
       int count = 0;
       int pos = DNE;
       do
       {
-        pos = s.IndexOf(checkFor, pos == DNE ? 0 : pos, sc);
+        pos = text.IndexOf(checkFor, pos == DNE ? 0 : pos, sc);
         if (pos != DNE)
         {
           count++;
@@ -158,14 +158,14 @@ public static class StringExtensions
     }
     public int ContainsCount (IList<string> checkForAny, StringComparison sc = SCO)
     {
-      if (s is null || checkForAny is null || s.Length == 0 || checkForAny.Count == 0)
+      if (text is null || checkForAny is null || text.Length == 0 || checkForAny.Count == 0)
         return 0;
 
       int count = 0;
       int pos = DNE;
       do
       {
-        pos = s.FirstIndexOfAny(checkForAny, pos == DNE ? 0 : pos, sc, out int found_len);
+        pos = text.FirstIndexOfAny(checkForAny, pos == DNE ? 0 : pos, sc, out int found_len);
         if (pos != DNE)
         {
           count++;
@@ -174,65 +174,67 @@ public static class StringExtensions
       } while (pos != DNE);
       return count;
     }
-    public int? ToInt () => int.TryParse(s, out int value) ? value : null;
-    public decimal? ToDecimal () => decimal.TryParse(s, out decimal value) ? value : null;
-    public bool? ToBool () => bool.TryParse(s, out bool value) ? value : null;
+    public int? ToInt () => int.TryParse(text, out int value) ? value : null;
+    public int ToInt (int valueIfNotParsable) => int.TryParse(text, out int value) ? value : valueIfNotParsable;
+    public decimal? ToDecimal () => decimal.TryParse(text, out decimal value) ? value : null;
+    public bool? ToBool () => bool.TryParseLoose(text, out bool? value) ? value.Value : null;
+    public bool ToBool (bool valueIfNotParsable) => bool.TryParseLoose(text, out bool? value) ? value.Value : valueIfNotParsable;
     public bool ValidateWithRegex ([SS("regex")] string validation_expression, RegexOptions options = RegexOptions.None)
     {
-      MatchCollection matches = Regex.Matches(s, validation_expression, options);
-      return matches.Count == 1 && matches[0].Length == s?.Length;
+      MatchCollection matches = Regex.Matches(text, validation_expression, options);
+      return matches.Count == 1 && matches[0].Length == text?.Length;
     }
-    public DateTime? ToDateTime () => DateTime.TryParse(s, out DateTime value) ? value : null;
-    public TimeSpan? ToTimeSpan () => TimeSpan.TryParse(s, out TimeSpan value) ? value : null;
-    public Collection<string> Expand () => [.. s.Select(item => item.ToString())];
-    public string Remove (Match match) => s is null ? SE : match is null ? s : s.Remove(match.Index, match.Length);
-    public string Remove (Pos pos) => s is null ? SE : pos.IsNull ? s : s.Remove(pos.Start, pos.Length);
+    public DateTime? ToDateTime () => DateTime.TryParse(text, out DateTime value) ? value : null;
+    public TimeSpan? ToTimeSpan () => TimeSpan.TryParse(text, out TimeSpan value) ? value : null;
+    public Collection<string> Expand () => [.. text.Select(item => item.ToString())];
+    public string Remove (Match match) => text is null ? SE : match is null ? text : text.Remove(match.Index, match.Length);
+    public string Remove (Pos pos) => text is null ? SE : pos.IsNull ? text : text.Remove(pos.Start, pos.Length);
     public string Replace (Match match, string replaceWith)
     {
-      if (s is null)
+      if (text is null)
         return SE;
 
       if (match is null || match.Length == 0)
-        return s;
+        return text;
 
-      s = s.Remove(match.Index, match.Length);
-      s = s.Insert(match.Index, replaceWith);
-      return s;
+      text = text.Remove(match.Index, match.Length);
+      text = text.Insert(match.Index, replaceWith);
+      return text;
     }
     public string Replace (IEnumerable<string> lookFor, string replaceWith)
     {
-      if (s is null)
+      if (text is null)
         return SE;
       if (lookFor is null)
-        return s;
+        return text;
       foreach (string lf in lookFor)
-        s = s.Replace(lf, replaceWith, SCO);
-      return s;
+        text = text.Replace(lf, replaceWith, SCO);
+      return text;
     }
-    public string XMLSafe => XMLReplaces.ReplaceByNodes(s, SCO);
-    public string JSONEscaped => JSONReplaces.ReplaceByNodes(s, SCO);
+    public string XMLSafe => XMLReplaces.ReplaceByNodes(text, SCO);
+    public string JSONEscaped => JSONReplaces.ReplaceByNodes(text, SCO);
     public string ReplaceIfContainsGroup (Match match, string group, string replaceWith) =>
-      match?.Groups.ContainsKey(group) == true ? s.Replace(match, replaceWith) : s;
+      match?.Groups.ContainsKey(group) == true ? text.Replace(match, replaceWith) : text;
     public string ReplaceAllIfContainsGroup (MatchCollection matches, string group, string replaceWith)
     {
       if (matches is null)
-        return s;
+        return text;
       foreach (Match m in matches)
-        s = s.ReplaceIfContainsGroup(m, group, replaceWith);
-      return s;
+        text = text.ReplaceIfContainsGroup(m, group, replaceWith);
+      return text;
     }
-    public bool Equals (char c) => s?.Length == 1 && c == s[0];
+    public bool Equals (char c) => text?.Length == 1 && c == text[0];
     public bool EqualsAny (StringComparison sc = SCO, params IEnumerable<string> list) =>
-      list.Any(s2 => s.Equals(s2, sc));
+      list.Any(s2 => text.Equals(s2, sc));
     public bool EqualsAll (StringComparison sc = SCO, params IEnumerable<string> list) =>
-      list.All(s2 => s.Equals(s2, sc));
+      list.All(s2 => text.Equals(s2, sc));
     public bool StartsWithAny (StringComparison sc = SCO, params IEnumerable<string> list) =>
-      list.Any(s2 => s.StartsWith(s2, sc));
+      list.Any(s2 => text.StartsWith(s2, sc));
     public bool EndsWithAny (StringComparison sc = SCO, params IEnumerable<string> list) =>
-      list.Any(s2 => s.EndsWith(s2, sc));
+      list.Any(s2 => text.EndsWith(s2, sc));
     public bool ContainsAny (StringComparison sc = SCO, params IEnumerable<string> list) =>
-      list.Any(s2 => s.Contains(s2, sc));
-    public bool ContainsNewLine () => s?.ContainsAny(SCO, Chars.NewLines) == true;
+      list.Any(s2 => text.Contains(s2, sc));
+    public bool ContainsNewLine () => text?.ContainsAny(SCO, Chars.NewLines) == true;
   }
   /// <summary>String Extensions</summary>
   /// <param name="text">The string to check.</param>
@@ -308,13 +310,11 @@ public static class StringExtensions
     public bool IsNotEmpty => !text.IsEmpty;
 
     /// <summary>Shorthand for case insensitive ordinal comparison.</summary>
-    /// <param name="text">This text.</param>
     /// <param name="other">The other text.</param>
     /// <returns><see langword="true"/> if the values match, otherwise <see langword="false"/>.</returns>
     /// <remarks>If either <paramref name="other"/> or <paramref name="text"/> are <see langword="null"/>, this method will return <see langword="false"/>.</remarks>
     public bool Like ([NotNullWhen(true)] string? other) => text?.Equals(other, SCOIC) ?? false;
     /// <summary>Shorthand for case insensitive ordinal comparison.</summary>
-    /// <param name="text">This text.</param>
     /// <param name="other">The other text.</param>
     /// <returns><see langword="true"/> if any of the values match, otherwise <see langword="false"/>.</returns>
     /// <remarks>If either <paramref name="other"/> is empty, or <paramref name="text"/> is <see langword="null"/>, this method will return <see langword="false"/>.</remarks>

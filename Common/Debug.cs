@@ -54,19 +54,19 @@ public static class Debug
   {
     M.Debug or BlueInfo => C_Blue,
     Forced or BlueValue => C_Cyan,
-    Error or Critical or Hidden => C_Black,
+    Hidden => C_Black,
     Warning => C_Yellow,
     GreenInfo => C_Green,
     Prompt => ConsoleColor.DarkMagenta,
+    Critical => C_Red,
+    Error => C_DarkRed,
     _ => C_White
   };
-  /// <summary>Gets the </summary>
-  /// <param name="msg"></param>
-  /// <returns></returns>
+  /// <summary>Gets the background color.</summary>
+  /// <param name="msg">The message class.</param>
+  /// <returns>Always returns black.</returns>
   private static ConsoleColor GetBackColor (M msg) => msg switch
   {
-    Error => C_DarkRed,
-    Critical => C_Red,
     _ => C_Black,
   };
   private static void PurgeStackTo (int depth)

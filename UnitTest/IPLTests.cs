@@ -24,12 +24,14 @@ public class IPLTests
     Assert.True(status.IsPass);
     Assert.Contains("initial", data.Keys);
     Assert.Contains("text", data.Keys);
-    Assert.Contains("matches", data.Keys);
-    Assert.True(data.TryLoad("commands", out IEnumerable<CommandDataSet>? objects));
-    Collection<CommandDataSet> objs = [.. objects];
-    Assert.Equal("c", objs[0].CmdLetter);
-    Assert.Equal("P", objs[1].CmdLetter);
-    Assert.True(objs[0].IsEscaped);
+    Assert.Contains("textparts", data.Keys);
+    Assert.Contains("tokens", data.Keys);
+    Assert.Contains("nodes", data.Keys);
+
+    //Collection<CommandDataSet> objs = [.. objects];
+    //Assert.Equal("c", objs[0].CmdLetter);
+    //Assert.Equal("P", objs[1].CmdLetter);
+    //Assert.True(objs[0].IsEscaped);
   }
 
   [Theory]

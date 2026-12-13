@@ -12,15 +12,15 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
   private Dictionary<string, ReadOnlyCollection<InferenceNode>> SpecInferences =>
     [.. _specs.Select(
       item => new KeyValuePair<string, ReadOnlyCollection<InferenceNode>>(item.Key, item.Value.FileInferences)) ?? throw new InvalidOperationException("Library must be initialized.")];
-
+  private static bool Loaded { get; set; }
   private Library ()
   {
-    _specs.Add(DefaultSpec.SpecLoader.Name, DefaultSpec.SpecLoader);
-    _specs.Add(DefaultSpec.TextByLines.Name, DefaultSpec.TextByLines);
-    _specs.Add(DefaultSpec.Unknown.Name, DefaultSpec.Unknown);
+    Add(DefaultSpec.SpecLoader.Name, DefaultSpec.SpecLoader);
+    Add(DefaultSpec.TextByLines.Name, DefaultSpec.TextByLines);
+    Add(DefaultSpec.Unknown.Name, DefaultSpec.Unknown);
   }
   public Spec this[string key] { get => _specs[key.ToLower(CIIC)]; set => _specs[key.ToLower(CIIC)] = value; }
-  public Spec? Lookup (string? name) => name is not null && ContainsKey(name) ? _specs[name] : null;
+  public Spec? Lookup (string? name) => name is not null && TryGetValue(name, out Spec? spec) ? spec : null;
   public Type? LookupOperation (string? name) => name is not null && _operations.TryGetValue(name, out Type? optype) ? optype : null;
   public Spec LookupOrDefault (string? name)
   {
@@ -46,19 +46,26 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
   }
   /// <summary>Initializes the library.</summary>
   /// <remarks>This must be called before the library is used.</remarks>
-  /// <param name="domain">The domain that we are loading the <see cref="Spec"/> objects from.</param>
-  public static Library InitializeLibrary (AppDomain domain)
+  public static Library InitializeLibrary ()
   {
-    Instance = new();
-    domain.ThrowIfNull();
+    if (Loaded)
+      return Instance;
 
-    foreach (string file in Directory.GetFiles(domain.BaseDirectory, "*.dll"))
+    Instance = new();
+
+    foreach (string file in Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory, "*.dll"))
     {
-      _ = Assembly.LoadFrom(file);
+      try
+      {
+        _ = Assembly.LoadFrom(file);
+      }
+      catch (FileLoadException)
+      {
+        Log(MsgClass.Warning, $"Failed to load assembly {file}.", nameof(Library));
+      }
     }
 
-    List<Assembly> assemblies = [.. domain.GetAssemblies()];
-    Dictionary<string, Type> operation_lookup = [];
+    List<Assembly> assemblies = [.. AppDomain.CurrentDomain.GetAssemblies()];
     foreach (Assembly assembly in assemblies.OrderBy(static i => i.GetName().Name))
     {
       if (assembly.GetName().Name?.StartsWithAny(SCO, "System", "Microsoft", "Common") ?? false)
@@ -66,27 +73,19 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
 
       foreach (Type type in assembly.GetTypes().Where(t => t.IsClass))
       {
-        if (!type.CustomAttributes.Any(a => a.AttributeType.Name.Like("OperationAttributeNameAttribute", "OperationElementNameAttribute", "OperationListComponentAttribute", "DefinitionExportAttribute")))
+        if (type.GetCustomAttribute<OperationElementNameAttribute>() is { } attr)
         {
-          continue;
+          Instance._operations.Add(attr.ElementName, type);
         }
 
         foreach (PropertyInfo prop in type.GetProperties())
         {
-          bool isSpec = prop.PropertyType.Name.Is(nameof(Spec));
-          bool isOp = prop.PropertyType.IsAssignableTo(typeof(IOperation));
-          bool isMarked = prop.GetCustomAttribute<DefinitionExportAttribute>() is not null;
-          OperationElementNameAttribute? attr = prop.GetCustomAttribute<OperationElementNameAttribute>();
-          if (isSpec && isMarked)
+          if (prop.PropertyType == typeof(Spec) &&
+              prop.GetCustomAttribute<DefinitionExportAttribute>() is not null)
           {
-            Spec? check = prop.GetValue(null) as Spec;
-            check.ThrowIfNull();
-            Instance._specs[check.Name.ToLower(CIIC)] = check;
-          }
-          if (isOp && attr is not null)
-          {
-            string elem_name = attr.ElementName;
-            Instance._operations.Add(elem_name, type);
+            Spec? spec = prop.GetValue(null) as Spec;
+            spec.ThrowIfNull();
+            Instance._specs[spec.Name.ToLower(CIIC)] = spec;
           }
         }
       }
@@ -102,6 +101,7 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
     }
 
     Log(MsgClass.BlueInfo, $"{Instance._specs.Count} Specs Loaded.", nameof(Library));
+    Loaded = true;
     return Instance;
   }
   /// <summary>Provides the <see cref="Spec"/> for the provided file path.</summary>
@@ -138,8 +138,9 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
   IEnumerable<string> IReadOnlyDictionary<string, Spec>.Keys => _specs.Keys;
   public IEnumerable<Spec> Values => _specs.Values;
   public int Count => _specs.Count;
+  [DisallowNull]
   [NotNull]
-  public static Library? Instance { get; private set; }
+  public static Library? Instance { get => field ?? InitializeLibrary(); private set; }
 
   bool IPrintable.HasHeaderLine => true;
 }

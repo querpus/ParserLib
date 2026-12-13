@@ -3,8 +3,13 @@ namespace Parser.Ops;
 [OperationElementName("MakeCursor")]
 public class MakeCursorOperation : Operation
 {
-  public required string CursorKey { get; init; }
-  public required string ContentKey { get; init; }
+  [AllowNull]
+  [OperationAttributeName("cursor_var")]
+  public string CursorKey { get; set; }
+  [AllowNull]
+  [OperationAttributeName("content_var")]
+  public string ContentKey { get; set; }
+  [OperationAttributeName("position")]
   public int Position { get; init; }
   protected override void Execute ()
   {

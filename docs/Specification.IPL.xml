@@ -301,9 +301,6 @@
         <member name="F:Specification.IPL.IPLCommandType.Prop">
             <summary>A property command, can be stored in a line command.</summary>
         </member>
-        <member name="F:Specification.IPL.IPLCommandType.Text">
-            <summary>Use 'Prop' and 'Field'.</summary>
-        </member>
         <member name="F:Specification.IPL.IPLCommandType.FieldSet">
             <summary>Selects the indicated field.</summary>
         </member>

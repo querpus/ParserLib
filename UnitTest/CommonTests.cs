@@ -1,5 +1,7 @@
 #pragma warning disable IDE1006 // Naming Styles
 
+using System.Linq;
+
 using Common.Extensions;
 
 namespace UnitTest;
@@ -12,6 +14,42 @@ public class CommonTests
   {
     string result = data.ToString(true);
     Assert.Equal("␀␐␋", result);
+  }
+
+  [Fact]
+  public void IEnumerableTest ()
+  {
+    IEnumerable<int> enumerable_int = [1, 2, 3];
+    Collection<int> collection_int = [.. enumerable_int];
+
+    IEnumerable<int> enum_from_collection = collection_int;
+
+    IEnumerable<object> and_now_to_object = enum_from_collection.Cast<object>();
+
+    Collection<object> modify_me_1 = [.. and_now_to_object];
+    Collection<int> modify_me_2 = (Collection<int>) enum_from_collection;
+
+    modify_me_1.Add(4);
+    modify_me_2.Add(4);
+
+    if (collection_int is not IEnumerable<object>)
+    {
+      //Assert.Fail("Collection<int> is not IEnumerable<object>");
+    }
+    if (enumerable_int.Cast<object>() is null)
+    {
+      Assert.Fail("IEnumerable<int> Could not cast to IEnumerable<object>");
+    }
+    if (enum_from_collection.Cast<object>() is null)
+    {
+      Assert.Fail("Collection<int> Could not cast to IEnumerable<object>");
+    }
+
+    Assert.Equal(3, enumerable_int.ICount);
+    Assert.Equal(4, enum_from_collection.ICount);
+    Assert.Equal(4, collection_int.Count);
+    Assert.Equal(4, modify_me_1.Count);
+    Assert.Equal(4, modify_me_2.Count);
   }
 
   [Theory]

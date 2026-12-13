@@ -7,10 +7,10 @@ using Parser.Ops.Text;
 
 namespace ParserInterface;
 
-public partial class MainForm : Form
+public partial class OperationForm : Form
 {
   private Spec? LoadedSpec { get; set; }
-  public MainForm () => InitializeComponent();
+  public OperationForm () => InitializeComponent();
   private void ChooseSpecButton_Click (object sender, EventArgs e)
   {
     ChooseSpec chooseSpec = new();
@@ -61,34 +61,60 @@ public partial class MainForm : Form
       3 => OpParamLabel3,
       _ => throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 1 and 3.")
     };
-    void writeParam (int index, string label, string? value)
+    void writeParam<T> (int index, string label, T? value, bool grey_if_null_or_default = false)
     {
       var box = getParamBox(index);
       var lbl = getParamLabel(index);
 
       lbl.Text = label;
-      box.Text = value ?? "<null>";
+      box.Text = value switch
+      {
+        string s => s,
+        int i => $"{i}",
+        decimal d => $"{d}",
+        object o => $"{o}",
+        null => "<null>"
+      };
       lbl.Visible = true;
       box.Visible = true;
+
+      if ((value?.Equals(default(T)) ?? true) && grey_if_null_or_default)
+      {
+        box.BackColor = Color.DimGray;
+      }
+      else
+      {
+        box.BackColor = Color.GhostWhite;
+      }
     }
 
     switch (e.Node.Tag)
     {
       case TokenizeOperation tokop:
         OpTypeBox.Text = "Tokenize";
+        hideAllParams();
         writeParam(1, "Input Key", tokop.InputKey);
         writeParam(2, "Output Key", tokop.OutputKey);
         writeParam(3, "Tokenizer Type", tokop.Tokenizer);
         break;
       case ReadDataOperation rddtop:
-        OpTypeBox.Text = "Read Data";
+        OpTypeBox.Text = "ReadData";
+        hideAllParams();
         writeParam(1, "Content Key", rddtop.ContentKey);
         writeParam(2, "Output Key", rddtop.OutputKey);
         writeParam(3, "Read Mode", rddtop.Mode);
         break;
       case IfBlockConditional option:
         hideAllParams();
-        OpTypeBox.Text = option.Condition ?? "else";
+        OpTypeBox.Text = "IfBlock";
+        writeParam(1, "Condition", option.Condition);
+        break;
+      case ForCountOperation fcop:
+        hideAllParams();
+        writeParam(1, "Cursor Key", fcop.CursorKey);
+        writeParam(2, "Length Key", fcop.LengthKey);
+        writeParam(3, "Length", fcop.Length);
+        OpTypeBox.Text = "ForCountOperation";
         break;
       case IOperation operation:
         hideAllParams();
@@ -101,7 +127,7 @@ public partial class MainForm : Form
     }
   }
 
-  private TreeNode GetTreeNode (IOperation operation)
+  private static TreeNode GetTreeNode (IOperation operation)
   {
     TreeNode node = new(operation.TypeName) { Tag = operation };
 

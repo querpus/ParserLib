@@ -1,10 +1,15 @@
 namespace Parser.Ops;
 
+[OperationElementName("SetCursor")]
 public sealed class SetCursorOperation () : Operation
 {
-  public required string CursorKey { get; init; }
-  public int Position { get; init; } = -1;
-  public string? PositionKey { get; init; }
+  [AllowNull]
+  [OperationAttributeName("cursor_var")]
+  public string CursorKey { get; set; }
+  [OperationAttributeName("position")]
+  public int Position { get; set; } = DNE;
+  [OperationAttributeName("position_var")]
+  public string? PositionKey { get; set; }
 
   protected override void Execute ()
   {
@@ -20,7 +25,7 @@ public sealed class SpecProcessOperation () : Operation
 
   protected override void Execute ()
   {
-    TokenCollection tokens = Data[InputKey] as TokenCollection ?? [];
+    Collection<IToken> tokens = Data.TryLoadArray<IToken>(InputKey, out var data) ? [.. data] : [];
     Spec? newSpec = null;
     int eof = tokens.Count;
 

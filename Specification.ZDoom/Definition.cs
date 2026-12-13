@@ -267,7 +267,7 @@ public static class Definition
     SC = SCOIC,
     DefaultRuleSet = RT.IgnoreCase,
     TokenCompatLookup = {
-      ["Value"]     = ["Int", "Char", "String", "Dec", "Expression", "ExprName", "FunctionCall", "ArrayValue", "ExpressionStandalone"],
+      ["Value"]     = ["Int", "Char", "String", "Dec", "Expression", "ExprName", "FunctionCall", "ArrayValue", "ExpressionStandalone", "ParenExpression"],
       ["Stmt"]      = ["VarDecl", "BasicCmd", "FunctionCallStmt", "VarAssn", "VarInc", "ArrayDecl", "WaitStmt", "VarDeclAssn"],
       ["FuncStmt"]  = ["VarDecl", "BasicCmd", "FunctionCallStmt", "VarAssn", "VarInc", "ArrayDecl", "VarDeclAssn", "ReturnStmt"],
       ["Block"]     = ["IfBlock", "ElseBlock", "ElseIfBlock", "LoopBlock", "SwitchBlock", "ForBlock"],
@@ -341,10 +341,12 @@ public static class Definition
       // Expressions
       new(RT.Recursive, "ArrayDim",               "x:Ao v:Value x:Ac"),
       new(RT.Recursive, "ArrayValue",             "n:ExprName vm:ArrayDim"),
+      new(RT.Recursive, "ParenExpression",        "x:Po d:Expression x:Pc"),
       new(RT.Recursive, "Expression",             "l:Value c:(Binary|Minus) r:Value"),
       new(RT.Recursive, "Expression",             "c:(Unary|Minus) r:Value"),
       new(RT.Recursive, "ExpressionStandalone",   "l:Value c:IncDec"),
       new(RT.Recursive, "ExpressionStandalone",   "c:IncDec r:Value"),
+      new(RT.Recursive, "FunctionCall",           "n:FuncName q:ParenExpression"),
       new(RT.Recursive, "FunctionCall",           "n:FuncName x:Po q:PrintParameterValue xo:Cm qo:PrintParameterValue x:Pc"),
       new(RT.Recursive, "FunctionCall",           "n:FuncName x:Po q:Value x:Pc"),
       new(RT.Recursive, "FunctionCall",           "n:FuncName x:Po q:Value xo:Cm qo:Value xo:Cm qo:Value xo:Cm qo:Value xo:Cm qo:Value xo:Cm qo:Value x:Pc"),

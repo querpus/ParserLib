@@ -12,7 +12,7 @@ public partial class ChooseSpec : Form
   {
     InitializeComponent();
 
-    LibRef = Library.InitializeLibrary(AppDomain.CurrentDomain);
+    LibRef = Library.InitializeLibrary();
   }
 
   private void ChooseSpec_Load (object sender, EventArgs e)

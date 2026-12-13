@@ -22,7 +22,7 @@ public sealed class Token : IToken
 
   int IComparable.CompareTo (object? other) => CompareTo(other is IIndexSortable isort ? isort : null);
   public override string ToString () => $"{Type} : {Content}";
-  public string ToString (int indent) => $"{Type} : {Content}";
+  public string ToString (int _) => $"{Type} : {Content}";
   public void Print (int indent)
   {
     LogPart(MsgClass.BlueValue, $"{Type}");

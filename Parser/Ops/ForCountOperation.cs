@@ -1,5 +1,6 @@
 namespace Parser.Ops;
 
+[OperationElementName("ForCount")]
 public sealed class ForCountOperation : LoopOperation
 {
   public int Length { get; set; } = -1;

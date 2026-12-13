@@ -22,5 +22,5 @@ public class DebugPrintKeyOperation : Operation
     }
   }
 
-  public override string ToString () => $"DebugPrintKeyOperation Key = \"{InputKey}\"";
+  public override string ToString () => $"DebugPrintKeyOperation {{ InputKey = \"{InputKey}\" }}";
 }

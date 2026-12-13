@@ -1,5 +1,6 @@
 namespace Parser.Ops;
 
+[OperationElementName("While")]
 public sealed class WhileOperation : LoopOperation
 {
   /// <summary>While Condition</summary>

@@ -197,6 +197,11 @@
     </xs:union>
   </xs:simpleType>
   <xs:simpleType name="DataReadLength">
+    <xs:annotation>
+      <xs:documentation>
+        Must be a positive integer or -1.
+      </xs:documentation>
+    </xs:annotation>
     <xs:union memberTypes="xs:positiveInteger">
       <xs:simpleType>
         <xs:restriction base="xs:int">
@@ -276,6 +281,7 @@
         </xs:enumeration>
       <xs:enumeration value="MultiLine"/>
       <xs:enumeration value="DotMatchesNewline"/>
+      <xs:enumeration value="SingleLine"/>
       <xs:enumeration value="RightToLeft"/>
       <xs:enumeration value=""/>
     </xs:restriction>
@@ -436,23 +442,7 @@ True by default.
     </xs:sequence>
   </xs:complexType>
   <xs:complexType name="InnerInstructionSet">
-    <!--<xs:sequence>-->
       <xs:choice maxOccurs="unbounded">
-        <!--<xs:element name="CmdSequence">
-          <xs:complexType>
-            <xs:sequence>
-              <xs:element name="Parameter">
-                <xs:complexType mixed="true">
-                  <xs:sequence>
-                    <xs:any processContents="lax"/>
-                  </xs:sequence>
-                  <xs:attribute name="variable_name"/>
-                </xs:complexType>
-              </xs:element>
-            </xs:sequence>
-            <xs:attribute name="ref" type="xs:token" use="required"/>
-          </xs:complexType>
-        </xs:element>-->
         <xs:element name="Jump">
           <xs:annotation>
             <xs:documentation>
@@ -664,7 +654,6 @@ True by default.
           </xs:complexType>
         </xs:element>
       </xs:choice>
-    <!--</xs:sequence>-->
   </xs:complexType>
   <xs:complexType name="NamedInnerInstructionSet">
     <xs:complexContent>

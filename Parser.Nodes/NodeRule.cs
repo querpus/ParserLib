@@ -12,6 +12,7 @@ public class NodeRule
   /// <param name="context">The processing context.</param>
   public static void DefaultAction (NodeContext context) => Log(MsgClass.GreenInfo, $"No Execution Defined for '{context.Token.Type}'", "NodeRule");
   public Action<NodeContext> Execute { get; init; } = DefaultAction;
+  public void DoExecute (NodeContext context) => Execute(context);
   /// <summary>Creates a node rule that discards the token's contents.</summary>
   /// <param name="groupName">The token type to look for.</param>
   /// <param name="exact_text">The exact text to look for.</param>

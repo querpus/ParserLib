@@ -89,7 +89,7 @@ public class MatchToken : IToken
   public void Print (int indent)
   {
     //TODO: Finish adding content to Print function.
-    LogPart(MsgClass.BlueValue, $"{Type}[{MatchIndex}] = {Content.ToString(true)}");
+    LogPart(MsgClass.BlueValue, $"{Type}[{MatchIndex}] = {Content.ToString(true, true)}");
     NewLine();
   }
 }

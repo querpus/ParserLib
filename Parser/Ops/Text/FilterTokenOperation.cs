@@ -3,8 +3,9 @@ namespace Parser.Ops.Text;
 /// <summary>Represents an operation to filter tokens based on specified criteria.</summary>
 public class FilterTokenOperation : Operation
 {
-  public required string StrType { get; init; }
-  public string? OpData { get; init; }
+  [AllowNull]
+  public string StrType { get; set; }
+  public string? OpData { get; set; }
   /// <summary>The input key.</summary>
   [OperationAttributeName("input_var")]
   [AllowNull]

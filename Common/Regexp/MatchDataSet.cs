@@ -45,10 +45,6 @@ public sealed class MatchDataSet : GroupDataSet,
   /// <param name="group">The name of the group.</param>
   /// <returns><see langword="true"/> if the group exists; otherwise, <see langword="false"/>.</returns>
   public bool HasGroup (string group) => Groups.Keys.Any(item => item.Like(group));
-  /// <summary>
-  /// Determines whether the specified group exists and contains no content.</summary>
-  /// <param name="group">The name of the group to check. Cannot be null or empty.</param>
-  /// <returns><see langword="true"/> if the group exists and its content is empty; otherwise, <see langword="false"/>.</returns>
   public new IEnumerator<GroupDataSet> GetEnumerator () => Groups.Values.GetEnumerator();
   /// <summary>
   /// Gets the GroupData associated with the specified group name.</summary>

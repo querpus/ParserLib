@@ -55,11 +55,11 @@ public static class IEnumerableExtensions
     }
   }
   /// <summary>Generic IEnumerable Extensions</summary>
+  /// <param name="list">The enumerable items.</param>
   /// <typeparam name="T">The object type</typeparam>
   extension<T> (IEnumerable<T> list)
   {
     /// <summary>Allows indexing for ienumerable types.</summary>
-    /// <param name="list">The list.</param>
     /// <param name="index">The index to retrieve.</param>
     /// <returns>The object at position <paramref name="index"/>.</returns>
     public T At (int index) => list.ToArray()[index];

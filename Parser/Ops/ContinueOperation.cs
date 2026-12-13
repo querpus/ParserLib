@@ -1,25 +1,19 @@
 namespace Parser.Ops;
 
+[OperationElementName("Continue")]
 public sealed class ContinueOperation : Operation, IEquatable<ContinueOperation>
 {
-  public required int Target { get; set; }
-  public required string CursorKey { get; set; }
-  public required int Increment { get; set; }
+  public int Target { get; set; } = DNE;
+  public string CursorKey { get; set; } = SE;
+  public int Increment { get; set; }
 
-  [SetsRequiredMembers]
   public ContinueOperation (int continue_target, int increment, string cursor_key)
   {
     Target = continue_target;
     CursorKey = cursor_key;
     Increment = increment;
   }
-  [SetsRequiredMembers]
-  public ContinueOperation ()
-  {
-    Target = DNE;
-    CursorKey = SE;
-    Increment = 0;
-  }
+  public ContinueOperation () { }
 
   protected override void Execute ()
   {

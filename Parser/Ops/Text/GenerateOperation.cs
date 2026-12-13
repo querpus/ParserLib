@@ -25,11 +25,12 @@ namespace Parser.Ops.Text;
 /// <see cref="OS.FailNoSuchVarName"/>: The key was not found in the <see cref="DataStore"/>.
 /// </code>
 /// </remarks>
+[OperationElementName("Generate")]
 public class GenerateOperation<TIn, TOut> : Operation where TOut : notnull
 {
   protected Dictionary<int, TOut> Results { get; } = [];
   protected Predicate<TIn> Predicate { get; }
-  protected Func<TIn, TOut> Function { get; }
+  protected Converter<TIn, TOut> Function { get; }
   /// <summary>The input key.</summary>
   [OperationAttributeName("input_var")]
   [AllowNull]
@@ -44,12 +45,12 @@ public class GenerateOperation<TIn, TOut> : Operation where TOut : notnull
   /// </summary>
   /// <param name="func">The generation function.</param>
   /// <param name="predicate">The condition that the generation function requires.</param>
-  public GenerateOperation (Func<TIn, TOut> func, Predicate<TIn> predicate)
+  public GenerateOperation (Converter<TIn, TOut> func, Predicate<TIn> predicate)
   {
     Predicate = predicate;
     Function = func;
   }
-  public GenerateOperation (Func<TIn, TOut> func)
+  public GenerateOperation (Converter<TIn, TOut> func)
   {
     Predicate = _ => true;
     Function = func;

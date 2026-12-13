@@ -134,19 +134,53 @@ public static class OperationFactory
 
         foreach (var prop in optype.GetProperties())
         {
-          if (prop.CanWrite && prop.GetCustomAttributes(typeof(OperationAttributeNameAttribute), true).FirstOrDefault() is OperationAttributeNameAttribute attr)
+          OperationAttributeNameAttribute? attr_name_attr = prop.GetCustomAttribute<OperationAttributeNameAttribute>(true);
+
+          if (prop.CanWrite && attr_name_attr is not null)
           {
-            string attr_name = attr.AttributeName;
+            string attr_name = attr_name_attr.AttributeName;
             string? attr_value = GetA(attr_name, element);
             if (attr_value is not null)
             {
-              prop.SetValue(op, attr_value);
+              if (prop.PropertyType == typeof(int))
+              {
+                int? converted_value = attr_value.ToInt() ?? throw Err.ThrowBadDef($"Invalid value for property<{prop.PropertyType.Name}> {prop.Name}: {attr_value}");
+                prop.SetValue(op, converted_value);
+              }
+              else if (prop.PropertyType == typeof(bool))
+              {
+                bool? converted_value = attr_value.ToBool() ?? throw Err.ThrowBadDef($"Invalid value for property<bool> {prop.Name}: {attr_value}");
+                prop.SetValue(op, converted_value);
+              }
+              else
+              {
+                prop.SetValue(op, attr_value);
+              }
             }
           }
+          else if (attr_name_attr is not null && !prop.CanWrite)
+          {
+            string parent = prop.DeclaringType?.Name ?? "<null>";
+            Log(MsgClass.Warning, $"Property in {parent}: '{prop.Name}' is not able to be written to, but is marked to be assigned.", "OperationFactory");
+          }
+        }
+
+        if (op is
+          ForCountOperation or
+          ForEachOperation or
+          ReadDataOperation or
+          IfOperation or
+          WhileOperation or
+          ReadDataOperation
+        )
+        {
+          goto OldMethod;
         }
 
         return op;
       }
+
+    OldMethod:
 
       return lname switch
       {
@@ -220,7 +254,7 @@ public static class OperationFactory
         // These are setup during unpacking, so they can be used as placeholders for
         // break/continue targets in loops and switches. They will be replaced with the
         // correct target index during unpacking.
-        "Break" => BreakOperation.Null,
+        "Break" => new BreakOperation(),
         "Continue" => new ContinueOperation(),
         "Switch" => new OperationSwitch
         {

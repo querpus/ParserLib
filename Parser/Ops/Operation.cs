@@ -67,7 +67,9 @@ public abstract class Operation : IOperation
   protected OpStatus Status { get; set; } = OpStatus.AtStart;
   #endregion
   #region Operation Flags
+  [OperationAttributeName("continue_on_fail")]
   public bool ContinueOnFail { get; set; }
+  [OperationAttributeName("skip")]
   public bool SkipOperation { get; set; }
   public virtual bool NoExecution { get; init; }
   #endregion

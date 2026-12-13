@@ -1,11 +1,14 @@
 namespace Parser.Ops;
 
+[OperationElementName("Initialize")]
 public class InitializeOperation : Operation
 {
-  public required string InitialKey { get; init; }
-  public string? KeyType { get; init; }
-  public string? ValueType { get; init; }
-  public required string Type { get; init; }
+  [AllowNull]
+  [OperationAttributeName("initial_var")]
+  public string InitialKey { get; set; }
+  public string? KeyType { get; set; }
+  public string? ValueType { get; set; }
+  public string Type { get; set; }
   protected override void Execute ()
   {
     Type key = Type switch { "string" => typeof(string), _ => typeof(int) };

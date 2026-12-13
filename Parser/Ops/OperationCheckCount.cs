@@ -1,26 +1,28 @@
 namespace Parser.Ops;
 
+[OperationElementName("CheckCount")]
 public sealed class OperationCheckCount : Operation
 {
-  public int BreakTarget { get; set; }
-  public string CursorKey { get; set; }
+  [OperationAttributeName("target")]
+  public int Target { get; set; } = DNE;
+  [OperationAttributeName("cursor_var")]
+  public string? CursorKey { get; set; }
 
   public OperationCheckCount (string cursor_key, int break_target)
   {
-    BreakTarget = break_target;
+    Target = break_target;
     CursorKey = cursor_key;
   }
-  public OperationCheckCount ()
-  {
-    BreakTarget = DNE;
-    CursorKey = SE;
-  }
+  public OperationCheckCount () { }
 
   protected override void Execute ()
   {
+    if (CursorKey is null)
+      Err.ThrowBadDef("CheckCountOperation had a null CursorKey.");
+
     if (Data.GetCursorByKey(CursorKey).AtEnd)
     {
-      Parser.SetNextOperationIndex(BreakTarget);
+      Parser.SetNextOperationIndex(Target);
       _ = Data.Remove(CursorKey);
       Status = OpStatus.LoopBreak;
     }
@@ -29,4 +31,6 @@ public sealed class OperationCheckCount : Operation
       Status = OpStatus.ConditionPass;
     }
   }
+
+  public override string ToString () => $"CheckCountOperation {{ CursorKey = {CursorKey}, Target = {Target} }}";
 }

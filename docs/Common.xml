@@ -120,9 +120,9 @@
             <summary>The method name.</summary>
         </member>
         <member name="M:Common.Debug.GetBackColor(Common.MsgClass)">
-            <summary>Gets the </summary>
-            <param name="msg"></param>
-            <returns></returns>
+            <summary>Gets the background color.</summary>
+            <param name="msg">The message class.</param>
+            <returns>Always returns black.</returns>
         </member>
         <member name="M:Common.Debug.DoCatch(System.String)">
             <summary>Purges the stack until the specified key.</summary>
@@ -320,11 +320,11 @@
         </member>
         <member name="T:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.&lt;M&gt;$23639E4D5B9A2C11A922FC7710A99100">
             <summary>Generic IEnumerable Extensions</summary>
+            <param name="list">The enumerable items.</param>
             <typeparam name="T">The object type</typeparam>
         </member>
         <member name="M:Common.Extensions.IEnumerableExtensions.&lt;G&gt;$E09FCB5EB13C1AE2FC524F6744DE5322`1.At(System.Int32)">
             <summary>Allows indexing for ienumerable types.</summary>
-            <param name="list">The list.</param>
             <param name="index">The index to retrieve.</param>
             <returns>The object at position <paramref name="index"/>.</returns>
         </member>
@@ -544,13 +544,13 @@
             <summary>Removes all null characters from the string.</summary>
             <returns>The input string with all null characters removed.</returns>
         </member>
-        <member name="P:Common.Extensions.StringExtensions.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsWhitespace">
-            <summary>Checks to see if the string contains only whitespace.</summary>
-            <remarks>This is <see langword="true"/> if the string is empty, but <see langword="false"/> if the string is <see langword="null"/>.</remarks>
-        </member>
         <member name="T:Common.Extensions.StringExtensions.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.&lt;M&gt;$7DEC1F26B9FD125E814434F43CFB8880">
             <summary>String Extensions</summary>
             <param name="text">The string to check.</param>
+        </member>
+        <member name="P:Common.Extensions.StringExtensions.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsWhitespace">
+            <summary>Checks to see if the string contains only whitespace.</summary>
+            <remarks>This is <see langword="true"/> if the string is empty, but <see langword="false"/> if the string is <see langword="null"/>.</remarks>
         </member>
         <member name="P:Common.Extensions.StringExtensions.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.IsPosInteger">
             <summary>Checks if this string is a positive integer.</summary>
@@ -574,14 +574,12 @@
         </member>
         <member name="M:Common.Extensions.StringExtensions.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Like(System.String)">
             <summary>Shorthand for case insensitive ordinal comparison.</summary>
-            <param name="text">This text.</param>
             <param name="other">The other text.</param>
             <returns><see langword="true"/> if the values match, otherwise <see langword="false"/>.</returns>
             <remarks>If either <paramref name="other"/> or <paramref name="text"/> are <see langword="null"/>, this method will return <see langword="false"/>.</remarks>
         </member>
         <member name="M:Common.Extensions.StringExtensions.&lt;G&gt;$34505F560D9EACF86A87F3ED1F85E448.Like(System.Collections.Generic.IEnumerable{System.String})">
             <summary>Shorthand for case insensitive ordinal comparison.</summary>
-            <param name="text">This text.</param>
             <param name="other">The other text.</param>
             <returns><see langword="true"/> if any of the values match, otherwise <see langword="false"/>.</returns>
             <remarks>If either <paramref name="other"/> is empty, or <paramref name="text"/> is <see langword="null"/>, this method will return <see langword="false"/>.</remarks>
@@ -1089,12 +1087,6 @@
             <summary>Checks if the specified group exists in the match.</summary>
             <param name="group">The name of the group.</param>
             <returns><see langword="true"/> if the group exists; otherwise, <see langword="false"/>.</returns>
-        </member>
-        <member name="M:Common.RegExp.MatchDataSet.GetEnumerator">
-            <summary>
-            Determines whether the specified group exists and contains no content.</summary>
-            <param name="group">The name of the group to check. Cannot be null or empty.</param>
-            <returns><see langword="true"/> if the group exists and its content is empty; otherwise, <see langword="false"/>.</returns>
         </member>
         <member name="P:Common.RegExp.MatchDataSet.Item(System.String)">
             <summary>

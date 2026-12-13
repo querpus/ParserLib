@@ -2,6 +2,24 @@
 
 namespace Parser.Tokens;
 
+public static class ImmutableExt
+{
+  extension(ImmutableList<IToken> tokens)
+  {
+    public string ToString (int indent)
+    {
+      string result = $"{tokens.Count} Tokens\n";
+
+      foreach (var item in tokens)
+      {
+        result += new string(' ', indent);
+        result += item.ToString(indent + 2);
+      }
+      return result;
+    }
+  }
+}
+
 /// <summary>A token made up of other tokens that have roles within this one.</summary>
 public sealed class ComplexToken : IToken, IMultiToken
 {
@@ -148,11 +166,11 @@ public sealed class ComplexToken : IToken, IMultiToken
   {
     foreach (KeyValuePair<string, dynamic?> part in Parts.Where(k => k.Value is not null))
     {
-      if (part.Key.Like("Value") && (part.Value is not TokenCollection tc || tc.Count == 1))
+      if (part.Key.Like("Value") && (part.Value is not IEnumerable<IToken> tc || tc.ICount == 1))
       {
         action(part);
       }
-      else if (part.Key.Like("ValueList") && (part.Value is TokenCollection tc2 && tc2.Count > 1))
+      else if (part.Key.Like("ValueList") && (part.Value is IEnumerable<IToken> tc2 && tc2.ICount > 1))
       {
         action(part);
       }
@@ -193,14 +211,27 @@ public sealed class ComplexToken : IToken, IMultiToken
     EachPart(kvp =>
     {
       if (kvp.Value is null ||
-      (kvp.Value is TokenCollection tc && tc.IsEmpty) ||
+      (kvp.Value is IEnumerable<IToken> tc && tc.IsEmpty) ||
       (kvp.Key is "Value" && multiple_values) ||
       (kvp.Key is "ValueList" && !multiple_values))
       {
-        return;
-      }
 
-      temp += $"\n{indent2}{kvp.Key} = {kvp.Value.ToString(spCount + 2)}";
+      }
+      else if (kvp.Value is IEnumerable<IToken> tokens)
+      {
+        string result = $"{tokens.ICount} Tokens\n";
+
+        foreach (IToken item in tokens)
+        {
+          result += new string(' ', indent);
+          result += item.ToString(indent + 2);
+        }
+        temp += result;
+      }
+      else
+      {
+        temp += $"\n{indent2}{kvp.Key} = {kvp.Value.ToString(spCount + 2)}";
+      }
     });
     return temp;
   }

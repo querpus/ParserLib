@@ -4,6 +4,7 @@ using Common.Extensions;
 
 using Parser.Inference;
 using Parser.Nodes;
+using Parser.Ops;
 using Parser.Ops.Text;
 using Parser.Tokens;
 
@@ -41,6 +42,7 @@ public static class Definition
       "standard",
       "fieldtext"];
   */
+  #endregion
   private static readonly RxS
     AVal = Gp($",?{Value()}"),
     MVal = AVal.Any,
@@ -85,7 +87,6 @@ public static class Definition
     Cmd("fieldtext", AnyLazy)
   ];
   public static Regex OpRegex => new(Regex, Spec.RxOpt);
-  #endregion
 
   private const RegexOptions RxOpts = ROML | ROIPW | ROEC | ROSL | ROCI;
 
@@ -94,8 +95,16 @@ public static class Definition
   {
     Name = "ipl",
     Operations = [
-      new SplitOperation(@"(<ETX>).*?(<STX>)|\A.*?(<STX>)|;", RxOpts, "text", "textparts"),
-
+      new SplitOperation {
+        RegexOptions = [ "MultiLine" , "SingleLine" , "CultureInvariant" ],
+        InputKey = "text",
+        OutputKey = "textparts",
+        Procedure = "Regex",
+        Delims = [@"(<ETX>).*?(<STX>)|\A.*?(<STX>)|;"]
+      },
+      new DebugPrintKeyOperation { InputKey = "textparts" },
+      new TokenizeOperation {InputKey = "textparts", OutputKey="tokens", Tokenizer="capture"},
+      new NodeOperation { InputKey = "tokens", OutputKey="nodes" }
       //new TokenizeOperation(),
       //new DebugToStringOperation("tokens"),
       //new DebugWaitForInputOperation(),

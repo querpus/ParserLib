@@ -29,16 +29,12 @@ public class SplitOperation : Operation
   [AllowNull]
   public string OutputKey { get; set; }
   [OperationAttributeName("type")]
-  public string? Procedure { get; init; }
+  public string? Procedure { get; set; }
   public IEnumerable<string> Delims { get; set; } = [];
   public IEnumerable<string> RegexOptions { get; set; } = [];
 
   #region Constructors
-  public SplitOperation ()
-  {
-
-  }
-  [SetsRequiredMembers]
+  public SplitOperation () { }
   public SplitOperation (string delimeter, string input_key, string output_key)
   {
     Procedure = "Delim";
@@ -46,7 +42,6 @@ public class SplitOperation : Operation
     InputKey = input_key;
     OutputKey = output_key;
   }
-  [SetsRequiredMembers]
   public SplitOperation (IEnumerable<string> delimeters, string input_key = "text", string output_key = "textparts")
   {
     Procedure = "Delim";
@@ -54,7 +49,6 @@ public class SplitOperation : Operation
     InputKey = input_key;
     OutputKey = output_key;
   }
-  [SetsRequiredMembers]
   public SplitOperation ([SS("regex")] string regex, RegexOptions regex_options, string input_key = "text", string output_key = "textparts")
   {
     Procedure = "Regex";
@@ -63,7 +57,6 @@ public class SplitOperation : Operation
     InputKey = input_key;
     OutputKey = output_key;
   }
-  [SetsRequiredMembers]
   public SplitOperation (RxSCollection regexes, RegexOptions regex_options, string input_key = "text", string output_key = "textparts")
   {
     Procedure = "Regex";
@@ -72,7 +65,6 @@ public class SplitOperation : Operation
     InputKey = input_key;
     OutputKey = output_key;
   }
-  [SetsRequiredMembers]
   public SplitOperation (string input_key = "text", string output_key = "textparts")
   {
     Procedure = "None";

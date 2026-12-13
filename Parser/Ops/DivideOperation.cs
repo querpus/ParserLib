@@ -5,6 +5,7 @@ using static Parser.OpStatus;
 namespace Parser.Ops;
 
 /// <summary>Divides 2 integers to find the quotient.</summary>
+[OperationElementName("Divide")]
 public class DivideOperation : Operation
 {
   public string? DivisorKey { get; init; }

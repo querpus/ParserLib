@@ -74,7 +74,7 @@ internal static class Program
       Assembly.LoadFrom(file);
     }
 
-    LibRef = Library.InitializeLibrary(AppDomain.CurrentDomain);
+    LibRef = Library.InitializeLibrary();
 
     if (args.Length == 0)
     {

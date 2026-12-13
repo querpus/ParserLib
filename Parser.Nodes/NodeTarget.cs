@@ -2,6 +2,7 @@
 #pragma warning disable format // Formatting
 
 using static Parser.Nodes.NodeTarget;
+
 using NT = Parser.Nodes.NodeTarget;
 
 namespace Parser.Nodes;

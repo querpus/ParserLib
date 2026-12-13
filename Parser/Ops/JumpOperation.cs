@@ -7,6 +7,7 @@ public class JumpOperation : Operation, IValidateOperation
 {
   [OperationAttributeName("target")]
   public int TargetIndex { get; init; } = DNE;
+  [OperationAttributeName("target_var")]
   public string? TargetIndexVar { get; init; }
   [OperationAttributeName("name")]
   public string? TargetLabel { get; init; }

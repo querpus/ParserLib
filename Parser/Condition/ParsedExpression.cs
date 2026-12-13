@@ -1,6 +1,6 @@
-using Pair = (string Name, string Value);
-
 using static Parser.Condition.KeyOption;
+
+using Pair = (string Name, string Value);
 
 namespace Parser.Condition;
 

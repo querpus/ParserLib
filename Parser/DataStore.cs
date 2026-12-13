@@ -11,7 +11,7 @@ namespace Parser;
 /// </list>
 /// </summary>
 /// <remarks>Any string may be used as a key.</remarks>
-public sealed class DataStore
+public sealed class DataStore : IEnumerable<KeyValuePair<string, object>>
 {
   private readonly Dictionary<string, object> _dict = [];
   /// <summary>Gets a value indicating whether the collection contains any elements.</summary>
@@ -184,7 +184,7 @@ public sealed class DataStore
   }
   public int GetCountOfKey (string key) =>
     !CanLoad(key) ? 0 :
-    _dict[key] is IEnumerable<object> list ? list.Count() :
+    _dict[key] is IEnumerable<object> list ? list.ICount :
     1;
   public bool TryGetCursorByKey (string key, out CursorData? cd) =>
     !CanLoad(key) ? throw Err.ThrowNoVar(key) :
@@ -208,4 +208,6 @@ public sealed class DataStore
   /// <param name="key">The key to clear.</param>
   /// <returns><see langword="true"/> if the key existed to be cleared, <see langword="false"/> otherwise.</returns>
   public bool Remove (string key) => _dict.Remove(key);
+  public IEnumerator<KeyValuePair<string, object>> GetEnumerator () => ((IEnumerable<KeyValuePair<string, object>>) _dict).GetEnumerator();
+  IEnumerator IEnumerable.GetEnumerator () => ((IEnumerable) _dict).GetEnumerator();
 }

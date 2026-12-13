@@ -13,4 +13,5 @@ public interface IToken : IIndexSortable, ISerializable, IPrintable
   /// <value>A value of "None", "-", or "" means there was no type assigned, likely due to it not needing to have one.</value>
   string Type { get; }
   bool HasType => Type?.Like("None", "-", SE) == false;
+  string ToString (int indent) => ToString() ?? SE;
 }

@@ -400,9 +400,9 @@ public class NodeContext : IPrintable, INotifyPropertyChanged
   public INode? Current { get; set; }
   /// <summary>The root nodes when <see cref="SingleRoot"/> is <see langword="false"/>.</summary>
   public ObservableCollection<INode> RootNodes { get; } = [];
-  /// <summary>The root node.</summary>
+  /// <summary>The root node when <see cref="SingleRoot"/> is <see langword="true"/>.</summary>
   public INode? Root { get; set; }
-  /// <summary>The document header.</summary>
+  /// <summary>The document header. (XML Documents use this)</summary>
   public INode? Header { get; set; }
   /// <summary>The top of the <see cref="NodeStack"/>.</summary>
   public INode? Parent => HasParent ? NodeStack.Peek() : null;
@@ -631,6 +631,10 @@ public class NodeContext : IPrintable, INotifyPropertyChanged
         break;
       case "PopNodeTo" when target is not NT.None:
         _ = PopTo(target);
+        break;
+      case "PopNodeTo" when target is NT.None:
+        _ = NodeStack.Pop();
+        Notify(nameof(NodeStack));
         break;
       default:
         throw new InvalidOperationException($"Improper XML element {action}");

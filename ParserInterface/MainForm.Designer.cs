@@ -2,7 +2,7 @@ using System.Drawing;
 
 namespace ParserInterface;
 
-partial class MainForm
+partial class OperationForm
 {
   /// <summary>
   ///  Required designer variable.
@@ -50,6 +50,8 @@ partial class MainForm
     StrategyNameBox = new ComboBox();
     label2 = new Label();
     ParseOperationsCheck = new CheckBox();
+    label5 = new Label();
+    SpecTypeBox = new TextBox();
     OpDataBox.SuspendLayout();
     groupBox1.SuspendLayout();
     SpecDataBox.SuspendLayout();
@@ -189,6 +191,8 @@ partial class MainForm
     // 
     // SpecDataBox
     // 
+    SpecDataBox.Controls.Add(SpecTypeBox);
+    SpecDataBox.Controls.Add(label5);
     SpecDataBox.Controls.Add(SpecNameBox);
     SpecDataBox.Controls.Add(label4);
     SpecDataBox.Controls.Add(ChooseSpecButton);
@@ -202,7 +206,7 @@ partial class MainForm
     // SpecNameBox
     // 
     SpecNameBox.BorderStyle = BorderStyle.FixedSingle;
-    SpecNameBox.Location = new Point(6, 45);
+    SpecNameBox.Location = new Point(6, 51);
     SpecNameBox.Name = "SpecNameBox";
     SpecNameBox.ReadOnly = true;
     SpecNameBox.Size = new Size(151, 23);
@@ -211,7 +215,7 @@ partial class MainForm
     // label4
     // 
     label4.AutoSize = true;
-    label4.Location = new Point(6, 27);
+    label4.Location = new Point(6, 33);
     label4.Name = "label4";
     label4.Size = new Size(39, 15);
     label4.TabIndex = 2;
@@ -254,7 +258,25 @@ partial class MainForm
     ParseOperationsCheck.Text = "Parse Operations?";
     ParseOperationsCheck.UseVisualStyleBackColor = true;
     // 
-    // MainForm
+    // label5
+    // 
+    label5.AutoSize = true;
+    label5.Location = new Point(163, 33);
+    label5.Name = "label5";
+    label5.Size = new Size(32, 15);
+    label5.TabIndex = 2;
+    label5.Text = "Type";
+    // 
+    // SpecTypeBox
+    // 
+    SpecTypeBox.BorderStyle = BorderStyle.FixedSingle;
+    SpecTypeBox.Location = new Point(163, 51);
+    SpecTypeBox.Name = "SpecTypeBox";
+    SpecTypeBox.ReadOnly = true;
+    SpecTypeBox.Size = new Size(59, 23);
+    SpecTypeBox.TabIndex = 3;
+    // 
+    // OperationForm
     // 
     AutoScaleDimensions = new SizeF(7F, 15F);
     AutoScaleMode = AutoScaleMode.Font;
@@ -269,8 +291,8 @@ partial class MainForm
     Controls.Add(OperationTreeView);
     FormBorderStyle = FormBorderStyle.FixedSingle;
     FormRevealMode = FormRevealMode.Deferred;
-    Name = "MainForm";
-    Text = "MainForm";
+    Name = "OperationForm";
+    Text = "Operations";
     OpDataBox.ResumeLayout(false);
     OpDataBox.PerformLayout();
     groupBox1.ResumeLayout(false);
@@ -296,7 +318,6 @@ partial class MainForm
   private Label label4;
   private Button ChooseSpecButton;
   private CheckBox ParseOperationsCheck;
-  private BindingSource bindingSource1;
   private TextBox OpParamBox3;
   private TextBox OpParamBox2;
   private Label OpParamLabel3;
@@ -304,4 +325,6 @@ partial class MainForm
   private TextBox OpParamBox1;
   private Label OpParamLabel1;
   private GroupBox groupBox1;
+  private TextBox SpecTypeBox;
+  private Label label5;
 }
