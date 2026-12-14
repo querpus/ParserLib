@@ -4,9 +4,40 @@ using static Parser.OpStatus;
 
 namespace Parser;
 
+public class ParserEventArgs : EventArgs
+{
+  public int OpIndex { get; set; }
+  public int NextOpIndex { get; set; }
+  public IOperation? CurrentOperation { get; set; }
+  public OperationStrategy? CurrentStrategy { get; set; }
+  public DataStore? CurrentData { get; set; }
+}
+
+public class DataEventArgs : EventArgs
+{
+  public string? Key { get; set; }
+  public object? Data { get; set; }
+  public bool IsCursorUpdate { get; set; }
+}
+
 /// <summary>A parser the takes a file's content and turns it into tokens or objects.</summary>
 public sealed class XParser
 {
+  public event EventHandler<ParserEventArgs>? ParserAdvanced;
+  public event EventHandler<ParserEventArgs>? ParserPassed;
+  public event EventHandler<ParserEventArgs>? ParserFailed;
+  public event EventHandler<DataEventArgs>? DataWritten;
+  public event EventHandler<ParserEventArgs>? NextOpIndexChanged;
+
+  private ParserEventArgs GetEventData () => new()
+  {
+    CurrentData = Data,
+    CurrentOperation = CurrentOp,
+    CurrentStrategy = CurrentStrategy,
+    NextOpIndex = NextOpIndex,
+    OpIndex = OpIndex
+  };
+
   private record struct State (int Index, int NextIndex, OperationStrategy Strategy, ReadOnlyCollection<IOperation> ParsedOperations, Collection<Action<XParser>> Actions, ReadOnlyDictionary<string, int> Labels)
   {
     public static State Snapshot (XParser parser) => new()
@@ -159,6 +190,8 @@ public sealed class XParser
   }
   #endregion
   #region Private Methods
+
+  private void DataHasBeenWritten (object? sender, DataEventArgs args) => DataWritten?.Invoke(Data, args);
   private void InitializeData<T> (T data)
   {
     Spec.ThrowIfNull();
@@ -168,12 +201,14 @@ public sealed class XParser
       {
         string => LibRef["textbylines"],
         IEnumerable<byte> => LibRef["binary"],
-        XElement => LibRef["xelement"],
-        _ => throw new InvalidDataException("Data must by a byte array, a string, or ")
+        //XElement => LibRef["xelement"], //TODO: Add more handlers.
+        //Stream => LibRef["stream"],
+        _ => throw new InvalidDataException("Data must by a byte array or a string.")
       };
     }
     data.ThrowIfNull();
     Data.Initialize(data);
+    Data.DataWritten += DataHasBeenWritten;
   }
   /// <summary>Sets up the Specification and DataStore for the parser.</summary>
   /// <param name="spec">The specification to use.</param>
@@ -194,6 +229,7 @@ public sealed class XParser
     }
     OpIndex = NextOpIndex;
     NextOpIndex++;
+    ParserAdvanced?.Invoke(this, GetEventData());
   }
   /// <summary>Performs all the operations, ending on a fail or a completion of the sequence.</summary>
   /// <returns>The <see cref="OpStatus"/> representing the result.</returns>
@@ -204,6 +240,12 @@ public sealed class XParser
     {
       status = PerformOperation();
     }
+
+    if (status.IsPass)
+      ParserPassed?.Invoke(this, GetEventData());
+    else if (status.IsFail)
+      ParserFailed?.Invoke(this, GetEventData());
+
     return status;
   }
   /// <summary>Performs the operation indicated by <see cref="OpIndex"/> and advances to the next operation.</summary>
@@ -308,7 +350,12 @@ public sealed class XParser
   }
   /// <summary>Sets the next operation to be the one at <paramref name="index"/>.</summary>
   /// <param name="index">The index of the next operation to execute.</param>
-  public void SetNextOperationIndex (int index) => NextOpIndex = index;
+  public void SetNextOperationIndex (int index)
+  {
+    NextOpIndex = index;
+    NextOpIndexChanged?.Invoke(this, GetEventData());
+  }
+
   /// <summary>Assigns the input to the parser.</summary>
   /// <typeparam name="TData">The type of input. Can be a <see langword="string"/> or a <see langword="byte"/> array.</typeparam>
   /// <param name="input">The input to assign.</param>

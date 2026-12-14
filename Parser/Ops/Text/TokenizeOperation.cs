@@ -4,7 +4,8 @@ namespace Parser.Ops.Text;
 [OperationElementName("Tokenize")]
 public class TokenizeOperation : Operation
 {
-  [OperationListComponent("Rule", "TokenRule", "Rule")]
+  //[OperationListComponent("Rule", "TokenRule", "Rule")]
+  //TODO: finisjh
   public Collection<TokenRule> AdditionalRules { get; set; } = [];
   [OperationAttributeName("input_var")]
   public required string InputKey { get; set; }

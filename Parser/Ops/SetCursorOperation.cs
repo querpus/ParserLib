@@ -1,39 +1,30 @@
 namespace Parser.Ops;
 
 [OperationElementName("SetCursor")]
-public sealed class SetCursorOperation () : Operation
+public sealed class SetCursorOperation () : Operation, IValidateOperation
 {
-  [AllowNull]
+  #region Serialized Properties
   [OperationAttributeName("cursor_var")]
-  public string CursorKey { get; set; }
+  public string? CursorKey { get; set; }
+
   [OperationAttributeName("position")]
   public int Position { get; set; } = DNE;
+
   [OperationAttributeName("position_var")]
   public string? PositionKey { get; set; }
+  #endregion
+
+  [MemberNotNull(nameof(CursorKey))]
+  public void Validate ()
+  {
+    if (CursorKey is null)
+      Err.ThrowBadDef("CursorKey was not defined in SetCursorOperation.");
+  }
 
   protected override void Execute ()
   {
+    Validate();
     CursorData cursor = Data.GetCursorByKey(CursorKey);
     cursor.Index = Position == -1 ? Data[PositionKey] is int i ? i : 0 : Position;
-  }
-}
-
-public sealed class SpecProcessOperation () : Operation
-{
-  public required string InputKey { get; init; }
-  public required string OutputKey { get; init; }
-
-  protected override void Execute ()
-  {
-    Collection<IToken> tokens = Data.TryLoadArray<IToken>(InputKey, out var data) ? [.. data] : [];
-    Spec? newSpec = null;
-    int eof = tokens.Count;
-
-    for (int pos = 0; pos < eof; pos++)
-    {
-
-    }
-
-    Data[OutputKey] = newSpec!;
   }
 }

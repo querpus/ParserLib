@@ -128,9 +128,40 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
   public bool TryGetValue (string key, [MaybeNullWhen(false)] out Spec value) => _specs.TryGetValue(key.ToLower(CIIC), out value);
   public void Add (KeyValuePair<string, Spec> item) => _specs.Add(item.Key.ToLower(CIIC), item.Value);
   IEnumerator IEnumerable.GetEnumerator () => _specs.GetEnumerator();
+  bool IPrintable.HasHeaderLine => true;
+  public override string ToString () =>
+    $"Library {{ Specs: {_specs.Count}, Operations: {_operations.Count} }}";
   public void Print (int indent)
   {
+    LogPart(MsgClass.GreenInfo, "Library");
+    LogPart(MsgClass.BlueInfo, " { ");
+    LogPart(MsgClass.BlueValue, $"Specs: {_specs.Count}");
+    LogPart(MsgClass.BlueInfo, ", ");
+    LogPart(MsgClass.BlueValue, $"Operations: {_operations.Count}");
+    LogPart(MsgClass.BlueInfo, " } ");
+    NewLine();
+    foreach (KeyValuePair<string, Spec> kvp in _specs)
+    {
+      LogPart(MsgClass.GreenInfo, "  Spec");
+      LogPart(MsgClass.BlueInfo, " { ");
+      LogPart(MsgClass.BlueValue, $"Name: {kvp.Value.Name}");
+      LogPart(MsgClass.BlueInfo, " } ");
+      NewLine();
+      NewLine();
+      LogPart(MsgClass.BlueValue, kvp.Value.Serialize());
+      NewLine();
+    }
 
+    foreach (KeyValuePair<string, Type> iop in _operations)
+    {
+      LogPart(MsgClass.GreenInfo, "  Operation");
+      LogPart(MsgClass.BlueInfo, " { ");
+      LogPart(MsgClass.BlueValue, $"Type: {iop.Value.Name}");
+      LogPart(MsgClass.BlueInfo, ", ");
+      LogPart(MsgClass.BlueValue, $"ElementName: {iop.Key}");
+      LogPart(MsgClass.BlueInfo, " } ");
+      NewLine();
+    }
   }
 
   public IEnumerator<Spec> GetEnumerator () => _specs.Values.GetEnumerator();
@@ -142,6 +173,4 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
   [DisallowNull]
   [NotNull]
   public static Library? Instance { get => field ?? InitializeLibrary(); private set; }
-
-  bool IPrintable.HasHeaderLine => true;
 }

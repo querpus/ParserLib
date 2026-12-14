@@ -50,11 +50,6 @@ public static class DefaultSpec
         Tokenizer = "xparser"
       },
       // TODO: Complete this operation for spec parsing.
-      new SpecProcessOperation
-      {
-        InputKey = "tokens",
-        OutputKey = "specs"
-      }
     ],
     IsTextFile = true,
     SC = SCOIC,

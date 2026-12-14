@@ -45,8 +45,20 @@ public static class OperationFactory
     Condition = parent?.Attribute(NS + "condition")?.Value,
     Operations = GetOps(parent)
   };
-  private static Dictionary<string, string> GetValueList (XElement? parent = null) => [.. parent?.Elements().Select(i => new KeyValuePair<string, string>(i.Attribute("name")?.Value ?? SE, i.Attribute("content_var")?.Value ?? SE)) ?? []];
-  //private static IEnumerable<XElement> GetElems (XElement? parent = null) => parent?.Elements() ?? [];
+  private static Collection<ContentProperty> GetPropertyList (XElement? parent = null)
+  {
+    Collection<ContentProperty> result = [];
+    foreach (XElement prop in parent?.Elements(NS + "Property") ?? [])
+    {
+      string name = GetS("name", prop);
+      string? cvar = GetA("content_var", prop);
+      string? cont = GetA("content", prop);
+
+      ContentProperty prop_def = new() { Content = cont, ContentKey = cvar, PropertyName = name };
+      result.Add(prop_def);
+    }
+    return result;
+  }
   private static IEnumerable<XElement> GetElems (string name, XElement? parent = null) => parent?.Elements(NS + name) ?? [];
   private static readonly Dictionary<int, IfOperation?> IfDictionary = new() { [0] = null };
   private static int IfDepth;
@@ -170,15 +182,7 @@ public static class OperationFactory
 
             if (list is IList<ContentProperty> props)
             {
-              foreach (var prop_item in element.Elements())
-              {
-                string prop_name = GetS("name", prop_item);
-                string? prop_content_var = GetA("content_var", prop_item);
-                string? prop_content = GetA("content", prop_item);
-
-                ContentProperty prop_def = new() { Content = prop_content, ContentKey = prop_content_var, PropertyName = prop_name };
-                props.Add(prop_def);
-              }
+              props.AddRange(GetPropertyList())
             }
           }
         }
@@ -188,14 +192,17 @@ public static class OperationFactory
           ForEachOperation or
           ReadDataOperation or
           IfOperation or
-          WhileOperation or
-          ReadDataOperation
+          WhileOperation
         )
         {
           goto OldMethod;
         }
 
         return op;
+      }
+      else
+      {
+        Log(MsgClass.Warning, $"Operation {lname} is not marked with attributes.", nameof(OperationFactory));
       }
 
     OldMethod:
@@ -242,24 +249,24 @@ public static class OperationFactory
           Endianness = endian,
           Encoding = encoding,
         },
-        "MakeCursor" => new MakeCursorOperation
-        {
-          CursorKey = cursor_var,
-          ContentKey = content_var,
-          Position = position == -1 ? 0 : position
-        },
-        "SetCursorPos" => new SetCursorOperation
-        {
-          CursorKey = cursor_var,
-          Position = position,
-          PositionKey = position_var
-        },
-        "Tokenize" => new TokenizeOperation
-        {
-          InputKey = input_var,
-          OutputKey = output_var,
-          Tokenizer = tokenizer
-        },
+        //"MakeCursor" => new MakeCursorOperation
+        //{
+        //  CursorKey = cursor_var,
+        //  ContentKey = content_var,
+        //  Position = position == DNE ? 0 : position
+        //},
+        //"SetCursorPos" => new SetCursorOperation
+        //{
+        //  CursorKey = cursor_var,
+        //  Position = position,
+        //  PositionKey = position_var
+        //},
+        //"Tokenize" => new TokenizeOperation
+        //{
+        //  InputKey = input_var,
+        //  OutputKey = output_var,
+        //  Tokenizer = tokenizer
+        //},
         //"TokenAssemble" => new TokenAssembleOperation
         //{
         //  InputKey = input_var,
@@ -272,8 +279,8 @@ public static class OperationFactory
         // These are setup during unpacking, so they can be used as placeholders for
         // break/continue targets in loops and switches. They will be replaced with the
         // correct target index during unpacking.
-        "Break" => new BreakOperation(),
-        "Continue" => new ContinueOperation(),
+        //"Break" => new BreakOperation(),
+        //"Continue" => new ContinueOperation(),
         "Switch" => new OperationSwitch
         {
           ConditionString = condition,
@@ -305,19 +312,19 @@ public static class OperationFactory
           ListKey = list_var,
           Operations = GetOps(element),
         },
-        "Initialize" => new InitializeOperation
-        {
-          InitialKey = initial_var,
-          Type = type,
-          KeyType = key_type,
-          ValueType = value_type,
-        },
-        "AddItem" => new AddItemOperation
-        {
-          ListKey = list_var,
-          Type = type,
-          ParameterKeys = GetValueList(element)
-        },
+        //"Initialize" => new InitializeOperation
+        //{
+        //  InitialKey = initial_var,
+        //  Type = type,
+        //  KeyType = key_type,
+        //  ValueType = value_type,
+        //},
+        //"AddItem" => new AddItemOperation
+        //{
+        //  ListKey = list_var,
+        //  Type = type,
+        //  Parameters = GetPropertyList(element)
+        //},
         "Print" => new DebugPrintKeyOperation { InputKey = check_var },
         // TODO: Replace with expression evaluation system that can handle
         // more than just basic math operations. It is built.
@@ -329,28 +336,28 @@ public static class OperationFactory
           Divisor = divisor == -1 ? 0 : divisor,
           OutputKey = output_var,
         },
-        "Split" => new SplitOperation
-        {
-          InputKey = input_var,
-          OutputKey = output_var,
-          Procedure = type,
-          Delims = []
-          //TODO: Finish this...
-        },
-        "Extract" => new ExtractOperation
-        {
-          InputKey = input_var,
-          OutputKey = output_var,
-          ExtractedKey = extracted_var,
-          Pattern = pattern,
-        },
-        "Load" => new LoadOperation
-        {
-          InputKey = input_var,
-          OutputKey = output_var,
-          IgnoreMissing = !strict,
-          LoadBinary = binary,
-        },
+        //"Split" => new SplitOperation
+        //{
+        //  InputKey = input_var,
+        //  OutputKey = output_var,
+        //  Procedure = type,
+        //  Delims = []
+        //  //TODO: Finish this...
+        //},
+        //"Extract" => new ExtractOperation
+        //{
+        //  InputKey = input_var,
+        //  OutputKey = output_var,
+        //  ExtractedKey = extracted_var,
+        //  Pattern = pattern,
+        //},
+        //"Load" => new LoadOperation
+        //{
+        //  InputKey = input_var,
+        //  OutputKey = output_var,
+        //  IgnoreMissing = !strict,
+        //  LoadBinary = binary,
+        //},
         _ => Err.ThrowBadDef($"Unknown Command {element.Name.LocalName}.")
       };
     }

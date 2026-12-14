@@ -1,14 +1,12 @@
 namespace Parser.Ops;
 
-public record struct ContentProperty (string PropertyName, string? ContentKey = null, string? Content = null);
-
 [OperationElementName("AddItem")]
-public class AddItemOperation : Operation, IPlaceholderOperation
+public class AddItemOperation : Operation, IPlaceholderOperation, IValidateOperation
 {
   public string? ListKey { get; set; }
   /// <summary>A dictionary of property names and data keys to pull their value from.</summary>
   [OperationListProperties]
-  public IList<ContentProperty> Parameters { get; } = [];
+  public IList<ContentProperty> Parameters { get; set; } = [];
   public string? Type { get; set; }
   [NotNull]
   protected Type? ObjType { get; set; }
@@ -36,9 +34,21 @@ public class AddItemOperation : Operation, IPlaceholderOperation
     return operations.Count;
   }
 
+  public void Validate ()
+  {
+    foreach (ContentProperty cp in Parameters)
+    {
+      if (!(cp.PropertyName.IsNotEmpty && (cp.Content is not null || cp.ContentKey.IsNotEmpty)))
+      {
+        Err.ThrowBadDef("Property in AddItemOperation was missing a required attribute.");
+      }
+    }
+  }
+
   protected override void Execute ()
   {
-    Dictionary<string, object> values = [.. Parameters.Select(cp => new KeyValuePair<(cp.PropertyName, cp.ContentKey is not null ? Data[cp.ContentKey] : cp.Content))];
+    Validate();
+    Dictionary<string, object> values = [.. Parameters.Select(cp => new KeyValuePair<string, object>(cp.PropertyName, cp.ContentKey is not null ? Data[cp.ContentKey] : cp.Content!))];
 
     object? created = ObjType.GetConstructor([])?.Invoke([]);
 

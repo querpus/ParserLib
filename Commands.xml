@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<XmlCommands xsi:schemaLocation="https://extensiblemarkupextension.heydorn.dev https://extensiblemarkupextension.heydorn.dev/ExtensibleMarkupExtensionSchema.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://extensiblemarkupextension.heydorn.dev">
+  <XmlCommand icon="Settings" buttonTitle="Setup new Commands" attachToProjectContextMenu="false" attachToToolbar="true" projectFilename="csproj">
+    <!--	
+	variables:
+	$(SolutionDir), $(SolutionPath), $(SolutionName), $(UserOptionsPath), $(VisualStudioPath), $(ProjectDir), $(ProjectPath), $(ActiveDocumentPath)
+	
+	icons:
+	PowershellFile, JSScript, ExecuteDDL, Git, Play, New, LogError, Log, Output, Open, StartWebSite, StartupApplication, SymlinkFile, Sync, ASPWebSite, PackageDeployment, AzureWebSites, CSDynamicWebSite, Home, IntellisenseLightBulb, VisualStudio, Windows, WindowsAzure, Console, Refresh, Settings, Add, Remove, Edit, Save, Search, Download, Upload, StatusWarning
+	
+-->
+    <RunApplicationCommand workingDirectory="$(SolutionDir)" path="$(VisualStudioPath)" arguments="&quot;$(SolutionDir)Commands.xml&quot; /Edit" />
+  </XmlCommand>
+</XmlCommands>

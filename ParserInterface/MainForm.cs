@@ -52,6 +52,8 @@ public partial class OperationForm : Form
       1 => OpParamBox1,
       2 => OpParamBox2,
       3 => OpParamBox3,
+      //4 => OpParamBox4,
+      //5 => OpParamBox5,
       _ => throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 1 and 3.")
     };
     Label getParamLabel (int index) => index switch
@@ -59,6 +61,8 @@ public partial class OperationForm : Form
       1 => OpParamLabel1,
       2 => OpParamLabel2,
       3 => OpParamLabel3,
+      //4 => OpParamLabel4,
+      //5 => OpParamLabel5,
       _ => throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 1 and 3.")
     };
     void writeParam<T> (int index, string label, T? value, bool grey_if_null_or_default = false)

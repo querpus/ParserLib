@@ -13,6 +13,11 @@ namespace Parser;
 /// <remarks>Any string may be used as a key.</remarks>
 public sealed class DataStore : IEnumerable<KeyValuePair<string, object>>
 {
+  public event DataEvent? DataWritten;
+
+  private void DataWriteEvent (string key, object data, bool isCursorUpdate) =>
+    DataWritten?.Invoke(this, new() { Data = data, Key = key, IsCursorUpdate = isCursorUpdate });
+
   private readonly Dictionary<string, object> _dict = [];
   /// <summary>Gets a value indicating whether the collection contains any elements.</summary>
   public bool HasData => Count > 0;
@@ -37,6 +42,7 @@ public sealed class DataStore : IEnumerable<KeyValuePair<string, object>>
         return;
 
       _ = DoSave<object>(key, value, DM.Overwrite);
+
     }
   }
 

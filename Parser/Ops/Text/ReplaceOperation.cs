@@ -19,7 +19,7 @@ namespace Parser.Ops.Text;
 [OperationElementName("Replace")]
 public class ReplaceOperation : Operation
 {
-  [OperationListComponent("Nodes", "Node", "ReplaceNode")]
+  //TODO: Finish this
   public Collection<ReplaceNode> Nodes { get; init; } = [(RX.LnEnd, Chars.LFs)];
   /// <summary>The input key.</summary>
   [OperationAttributeName("input_var")]
