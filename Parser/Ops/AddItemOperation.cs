@@ -1,11 +1,14 @@
 namespace Parser.Ops;
 
+public record struct ContentProperty (string PropertyName, string? ContentKey = null, string? Content = null);
+
 [OperationElementName("AddItem")]
 public class AddItemOperation : Operation, IPlaceholderOperation
 {
   public string? ListKey { get; set; }
   /// <summary>A dictionary of property names and data keys to pull their value from.</summary>
-  public Dictionary<string, string> ParameterKeys { get; set; } = [];
+  [OperationListProperties]
+  public IList<ContentProperty> Parameters { get; } = [];
   public string? Type { get; set; }
   [NotNull]
   protected Type? ObjType { get; set; }
@@ -35,7 +38,7 @@ public class AddItemOperation : Operation, IPlaceholderOperation
 
   protected override void Execute ()
   {
-    Dictionary<string, object> values = [.. ParameterKeys.Select(kvp => new KeyValuePair<string, object>(kvp.Key, Data[kvp.Value]))];
+    Dictionary<string, object> values = [.. Parameters.Select(cp => new KeyValuePair<(cp.PropertyName, cp.ContentKey is not null ? Data[cp.ContentKey] : cp.Content))];
 
     object? created = ObjType.GetConstructor([])?.Invoke([]);
 

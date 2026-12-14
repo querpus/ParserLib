@@ -134,7 +134,7 @@ public static class OperationFactory
         foreach (var prop in optype.GetProperties())
         {
           OperationAttributeNameAttribute? attr_name_attr = prop.GetCustomAttribute<OperationAttributeNameAttribute>(true);
-          OperationListComponentAttribute? attr_list_comp = prop.GetCustomAttribute<OperationListComponentAttribute>(true);
+          OperationListPropertiesAttribute? attr_list_comp = prop.GetCustomAttribute<OperationListPropertiesAttribute>(true);
           string parent = prop.DeclaringType?.Name ?? "<null>";
 
           if (prop.CanWrite && attr_name_attr is not null)
@@ -167,18 +167,18 @@ public static class OperationFactory
           else if (attr_list_comp is not null)
           {
             var list = prop.GetValue(op);
-            string format_type = attr_list_comp.FormatType;
-            if (format_type.Like("Property"))
+
+            if (list is IList<ContentProperty> props)
             {
-              //TODO: Property Model
-            }
-            else if (format_type.Like("Rule"))
-            {
-              //TODO: Rule Model
-            }
-            else
-            {
-              Log(MsgClass.Warning, $"Property in {parent}: '{prop.Name}' had an invalid format type on the list component attribute '{format_type}'", "OperationFactory");
+              foreach (var prop_item in element.Elements())
+              {
+                string prop_name = GetS("name", prop_item);
+                string? prop_content_var = GetA("content_var", prop_item);
+                string? prop_content = GetA("content", prop_item);
+
+                ContentProperty prop_def = new() { Content = prop_content, ContentKey = prop_content_var, PropertyName = prop_name };
+                props.Add(prop_def);
+              }
             }
           }
         }
@@ -189,8 +189,7 @@ public static class OperationFactory
           ReadDataOperation or
           IfOperation or
           WhileOperation or
-          ReadDataOperation or
-          AddItemOperation
+          ReadDataOperation
         )
         {
           goto OldMethod;
