@@ -20,7 +20,7 @@ public abstract class LoopOperation : Operation, IPlaceholderOperation
   /// <summary>The inner operations with the breaks and continues configured.</summary>
   protected IEnumerable<IOperation> InnerOperations => Operations.Select(item => item switch
   {
-    BreakOperation ob => new BreakOperation(CurrentIndex + 1, CursorKey),
+    BreakOperation ob => new BreakOperation { Target = CurrentIndex + 1, CursorVar = CursorKey },
     ContinueOperation oc => ContinueOp,
     _ => item
   });
