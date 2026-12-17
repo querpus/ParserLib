@@ -105,7 +105,7 @@ public static class Definition
       new(RT.StoreOther, "Value", SE)],
     GroupTokenRules = [
       new("NamespaceDec", "n:Namespace x:Eq v:String x:Sc"),
-      new("Property", "n:Name x:Eq v:Value x:Sc"),
+      new("Property", "n:Name x:Eq v:{Value|Bool|Dec|String} x:Sc"),
       new("Structure", "n:Vertex x:Bo pm:Property x:Bc"),
       new("Structure", "n:Thing x:Bo pm:Property x:Bc"),
       new("Structure", "n:Sector x:Bo pm:Property x:Bc"),

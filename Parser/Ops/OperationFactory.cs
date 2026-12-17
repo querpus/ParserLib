@@ -1,7 +1,6 @@
 using System.Xml.Linq;
 
 using Parser.Condition;
-using Parser.Ops.Text;
 
 namespace Parser.Ops;
 
@@ -182,7 +181,7 @@ public static class OperationFactory
 
             if (list is IList<ContentProperty> props)
             {
-              props.AddRange(GetPropertyList())
+              props.AddRange(GetPropertyList());
             }
           }
         }

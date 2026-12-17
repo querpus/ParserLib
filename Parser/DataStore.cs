@@ -13,7 +13,7 @@ namespace Parser;
 /// <remarks>Any string may be used as a key.</remarks>
 public sealed class DataStore : IEnumerable<KeyValuePair<string, object>>
 {
-  public event DataEvent? DataWritten;
+  public event EventHandler<DataEventArgs>? DataWritten;
 
   private void DataWriteEvent (string key, object data, bool isCursorUpdate) =>
     DataWritten?.Invoke(this, new() { Data = data, Key = key, IsCursorUpdate = isCursorUpdate });
@@ -101,6 +101,8 @@ public sealed class DataStore : IEnumerable<KeyValuePair<string, object>>
   {
     if (data is null)
       return false;
+
+    DataWriteEvent(key, data, false);
 
     if (key.StartsWith('+', SCO))
     {
@@ -204,8 +206,18 @@ public sealed class DataStore : IEnumerable<KeyValuePair<string, object>>
     _dict[key] is CursorData cursor ? cursor :
     throw Err.ThrowBadInput(nameof(CursorData), $"{_dict[key].GetType()}");
 
-  public void SetCursorIndex (string key, int index) => GetCursorByKey(key).Index = index;
-  public void IncCursorIndex (string key, int inc) => GetCursorByKey(key).Index += inc;
+  public void SetCursorIndex (string key, int index)
+  {
+    DataWriteEvent(key, index, true);
+    GetCursorByKey(key).Index = index;
+  }
+
+  public void IncCursorIndex (string key, int inc)
+  {
+    DataWriteEvent(key, inc, true);
+    GetCursorByKey(key).Index += inc;
+  }
+
   /// <summary>Checks if a cursor exists on a given key.</summary>
   /// <param name="key">The key to check.</param>
   /// <returns><see langword="true"/> if the cursor exists on <paramref name="key"/>, <see langword="false"/> otherwise.</returns>

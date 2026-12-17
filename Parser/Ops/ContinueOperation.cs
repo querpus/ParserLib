@@ -1,10 +1,10 @@
 namespace Parser.Ops;
 
 [OperationElementName("Continue")]
-public sealed class ContinueOperation : Operation, IEquatable<ContinueOperation>
+public sealed class ContinueOperation : Operation, IEquatable<ContinueOperation>, IValidateOperation
 {
   public int Target { get; set; } = DNE;
-  public string CursorKey { get; set; } = SE;
+  public string? CursorKey { get; set; }
   public int Increment { get; set; }
 
   public ContinueOperation (int continue_target, int increment, string cursor_key)
@@ -17,10 +17,7 @@ public sealed class ContinueOperation : Operation, IEquatable<ContinueOperation>
 
   protected override void Execute ()
   {
-    if (Target == -1)
-    {
-      throw Err.ThrowBadDef("Continue operation not set up.");
-    }
+    Validate();
 
     Parser.SetNextOperationIndex(Target);
 
@@ -32,7 +29,14 @@ public sealed class ContinueOperation : Operation, IEquatable<ContinueOperation>
     Status = OpStatus.Pass;
   }
 
-  public bool Equals (ContinueOperation? other) => Target.Equals(other?.Target) && CursorKey.Equals(other?.CursorKey, SCOIC) && Increment.Equals(other?.Increment);
+  public bool Equals (ContinueOperation? other) => Target.Equals(other?.Target) && CursorKey?.Equals(other?.CursorKey, SCOIC) == true && Increment.Equals(other?.Increment);
   public override bool Equals (object? obj) => Equals(obj as ContinueOperation);
   public override int GetHashCode () => HashCode.Combine(Target, CursorKey, Increment);
+  public void Validate ()
+  {
+    if (Target == DNE)
+    {
+      throw Err.ThrowBadDef("Continue operation not set up.");
+    }
+  }
 }

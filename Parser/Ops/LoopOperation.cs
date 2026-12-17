@@ -4,9 +4,8 @@ public abstract class LoopOperation : Operation, IPlaceholderOperation
 {
 
   /// <summary>The key name to store this loop operation's <see cref="CursorData"/>.</summary>
-  [AllowNull]
   [OperationAttributeName("cursor_var")]
-  public string CursorKey { get; set; }
+  public string? CursorKey { get; set; }
   /// <summary>Operations to perform.</summary>
   public IEnumerable<IOperation> Operations { get; set; } = [];
 
