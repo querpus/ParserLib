@@ -14,7 +14,7 @@ public sealed class XMLFactory (TokenCollection parents)
     {
       IXMLObject? xml = token.Type switch
       {
-        "ElementStart" => token is ComplexToken ct ? new XMLElement() { Tag = ct.Name!.Content } : null,
+        "ElementStart" => token is ComplexToken ct ? new XMLElement() { Tag = ct[TokenRef.Name].Value?.Content! } : null,
         _ => new XMLContent() { Content = token.Content }
       };
 

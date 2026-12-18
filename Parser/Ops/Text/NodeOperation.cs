@@ -6,12 +6,10 @@ public class NodeOperation : Operation
 {
   /// <summary>The input key.</summary>
   [OperationAttributeName("input_var")]
-  [AllowNull]
-  public string InputKey { get; set; }
+  public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
   [OperationAttributeName("output_var")]
-  [AllowNull]
-  public string OutputKey { get; set; }
+  public string? OutputKey { get; set; }
 
   protected override void Execute ()
   {
@@ -31,7 +29,7 @@ public class NodeOperation : Operation
     }
     else
     {
-      throw Err.ThrowBadInput("string", Data[InputKey].TypeName);
+      throw Err.ThrowBadInput("IEnumerable<IToken>", Data[InputKey].TypeName);
     }
   }
 }

@@ -57,7 +57,7 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
     {
       try
       {
-        _ = Assembly.Load(file);
+        _ = Assembly.LoadFile(file);
       }
       catch (FileLoadException)
       {

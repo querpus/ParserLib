@@ -60,7 +60,7 @@ public sealed class DataStore : IEnumerable<KeyValuePair<string, object>>
 
   [DisallowNull]
   [NotNull]
-  public object this[string? key, dynamic value_if_not_found]
+  public object this[string? key, object value_if_not_found]
   {
     get => key is null ? value_if_not_found : LoadIfAble(key) ?? value_if_not_found;
     set
@@ -225,7 +225,7 @@ public sealed class DataStore : IEnumerable<KeyValuePair<string, object>>
   /// <summary>Removes the indicated key from storage.</summary>
   /// <param name="key">The key to clear.</param>
   /// <returns><see langword="true"/> if the key existed to be cleared, <see langword="false"/> otherwise.</returns>
-  public bool Remove (string key) => _dict.Remove(key);
+  public bool Remove (string? key) => key is not null && _dict.Remove(key);
   public IEnumerator<KeyValuePair<string, object>> GetEnumerator () => ((IEnumerable<KeyValuePair<string, object>>) _dict).GetEnumerator();
   IEnumerator IEnumerable.GetEnumerator () => ((IEnumerable) _dict).GetEnumerator();
 }

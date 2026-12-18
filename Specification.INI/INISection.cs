@@ -1,7 +1,5 @@
 //using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
-using System.Collections.Immutable;
-
 using Parser.Nodes;
 using Parser.Tokens;
 
@@ -23,8 +21,8 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
       throw Err.ThrowBadResult($"Token was not formed ({token.Content}).");
     }
 
-    string? name = ct.Name?.Content;
-    ImmutableList<IToken>? props = ct.Properties;
+    string? name = ct[TokenRef.Name].Value?.Content;
+    OneOrMany<IToken> props = ct[TokenRef.PropertyList];
 
     if (name is null)
     {
@@ -39,7 +37,7 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
       return;
     }
 
-    foreach (IToken prop in props)
+    foreach (IToken prop in props.Values)
     {
       if (prop.Type.Like("Property"))
       {
@@ -71,8 +69,12 @@ public sealed class INISection : IEnumerable<IProperty<string>>, ISerializable, 
   public static PropertyBase<string> GenerateProp (ComplexToken input)
   {
     input.ThrowIfNull();
-    IToken name = input[TokenRef.Name];
-    IToken value = input[TokenRef.Value];
+    IToken? name = input[TokenRef.Name].Value;
+    IToken? value = input[TokenRef.Value].Value;
+
+    if (name is null || value is null)
+      throw new ArgumentNullException(nameof(input));
+
     return new() { Key = name.Content, Value = value.Content };
   }
   /// <summary>Sets the given property to the given value.</summary>

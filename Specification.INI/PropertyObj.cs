@@ -40,8 +40,8 @@ public class PropertyObj : PropertyBase<string>, ISerializable
   {
     if (token is ComplexToken ct)
     {
-      Key = ct.GetPieceContent(TokenRef.Name) ?? throw Err.ThrowBadResult($"No Key in \"{token}\"");
-      Value = ct.GetPieceContent(TokenRef.Value) ?? SE;
+      Key = ct[TokenRef.Name].Value?.Content ?? throw Err.ThrowBadResult($"No Key in \"{token}\"");
+      Value = ct[TokenRef.Value].Value?.Content ?? SE;
     }
     else
     {

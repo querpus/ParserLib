@@ -4,16 +4,14 @@ A VS Code extension that adds syntax highlighting and language support for a cus
 
 ## Features
 
-- Syntax highlighting for Specification files (.spec files)
-- Comment support (line and block comments)
-- String and number recognition
-- Keyword and identifier highlighting
-- Smart indentation rules
-- Auto-closing pairs
+- Syntax highlighting for the ParserLib specification DSL in `.spec` files
+- Line and block comments, escaped strings, and numeric literals
+- Specification directives, inference expressions, token rules, and constructs
+- Smart indentation and auto-closing pairs
 
 ## Project Structure
 
-- **syntaxes/customlang.tmLanguage.json** - TextMate grammar definition for syntax highlighting
+- **syntaxes/spec-definition.tmLanguage.json** - TextMate grammar for the specification DSL
 - **language-configuration.json** - Language-specific configuration (comments, brackets, indentation)
 - **package.json** - Extension manifest with language contributions
 - **src/extension.ts** - Extension activation code
@@ -49,20 +47,20 @@ A VS Code extension that adds syntax highlighting and language support for a cus
 ### Testing the Extension
 
 1. Press `F5` to open the Extension Development Host
-2. Create or open a `.clang` file to see syntax highlighting in action
-3. Edit the grammar file (`syntaxes/customlang.tmLanguage.json`) to customize highlighting rules
+2. Open a `.spec` file to see syntax highlighting in action
+3. Edit `syntaxes/spec-definition.tmLanguage.json` to customize highlighting rules
 
 ## Customization
 
 ### Adding Keywords
 
-Edit `syntaxes/customlang.tmLanguage.json` and modify the keyword patterns:
+Edit `syntaxes/spec-definition.tmLanguage.json` and modify the keyword patterns. Use the `spec-definition` scope suffix for new scopes.
 
 ```json
 "keyword": {
   "patterns": [
     {
-      "name": "keyword.control.customlang",
+      "name": "keyword.control.spec-definition",
       "match": "\\b(yourKeyword1|yourKeyword2)\\b"
     }
   ]

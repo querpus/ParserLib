@@ -12,7 +12,7 @@
   "contributes": {
     "languages": [
       {
-        "id": "customlang",
+        "id": "spec-spec",
         "aliases": [
           "spec", "spec-definition"
         ],
@@ -24,7 +24,7 @@
     ],
     "grammars": [
       {
-        "language": "spec-definition",
+        "language": "spec-spec",
         "scopeName": "source.spec-definition",
         "path": "./syntaxes/spec-definition.tmLanguage.json"
       }

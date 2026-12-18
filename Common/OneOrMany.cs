@@ -35,6 +35,9 @@ public class OneOrMany<T> () : IOneOrMany<T> where T : notnull
   public bool IsEmpty => Count == 0;
   public bool IsMany => Count > 1;
 
+  public void Add (T item) => Items.Add(item);
+  public void Add (IEnumerable<T> items) => Items.AddRange(items);
+
   public static implicit operator T? (OneOrMany<T> combo) => combo.Value;
   public static implicit operator ImmutableList<T>? (OneOrMany<T> combo) => [.. combo.Values];
 

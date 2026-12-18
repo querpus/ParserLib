@@ -5,32 +5,32 @@ using static Parser.OpStatus;
 namespace Parser.Ops;
 
 [OperationElementName("ReadData")]
-public sealed class ReadDataOperation : Operation
+public sealed class ReadDataOperation : Operation, IValidateOperation
 {
   private bool IsBinary => Mode.Like("binary", "bin");
   private bool IsText => Mode.Like("text", "string", "str");
   private bool IsValue => Mode.Like("int", "integer", "int32", "value", "short", "byte", "long", "int16", "int64");
 
   [OperationAttributeName("cursor_var")]
-  public string? CursorKey { get; init; }
+  public string? CursorKey { get; set; }
   [OperationAttributeName("output_var")]
-  public string? OutputKey { get; init; }
+  public string? OutputKey { get; set; }
   [OperationAttributeName("length_var")]
-  public string? LengthKey { get; init; }
+  public string? LengthKey { get; set; }
   [OperationAttributeName("length")]
-  public int Length { get; set; } = -1;
+  public int Length { get; set; } = DNE;
   [OperationAttributeName("mode")]
-  public required string Mode { get; init; }
+  public string? Mode { get; set; }
   [OperationAttributeName("position")]
-  public int Position { get; set; } = -1;
+  public int Position { get; set; } = DNE;
   [OperationAttributeName("position_var")]
-  public string? PositionKey { get; init; }
+  public string? PositionKey { get; set; }
   [OperationAttributeName("content_var")]
-  public string? ContentKey { get; init; }
+  public string? ContentKey { get; set; }
   [OperationAttributeName("endianness")]
-  public string? Endianness { get; init; }
+  public string? Endianness { get; set; }
   [OperationAttributeName("encoding")]
-  public string? Encoding { get; init; }
+  public string? Encoding { get; set; }
 
   private Memory<byte> ReadBytes (int count)
   {
@@ -90,9 +90,14 @@ public sealed class ReadDataOperation : Operation
       _ => Err.ThrowBadResult("Size was not valid")
     };
 
-    Log(MsgClass.BlueInfo, $"Read: {value}", this);
+    Log(MsgClass.BlueInfo, $"Read: '{value}'", this);
 
     Data[OutputKey] = value;
     Status = Pass;
+  }
+
+  public void Validate ()
+  {
+
   }
 }

@@ -102,7 +102,7 @@ public static class StringExtensions
         if (item.IsEmpty)
           continue;
 
-        int cur = text.LastIndexOf(item, startAt, sc);
+        int cur = text.LastIndexOf(item, text.Length - 1, sc);
 
         if (index == DNE || (cur > index && cur != DNE))
         {

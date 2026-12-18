@@ -20,12 +20,12 @@ public class TokenizeOperation : Operation
       if (Tokenizer.Like(["xparser", "tokenfactory"]) || Tokenizer is null)
       {
         TokenFactory factory = new(Spec, AdditionalRules);
-        Data[OutputKey] = factory.Tokenize(input);
+        Data[OutputKey] = (ReadOnlyCollection<IToken>) [.. factory.Tokenize(input)];
       }
       else if (Tokenizer.Like(["capture", "cap", "capturetokenizer"]))
       {
         CaptureTokenizer ctokenizer = new() { Rules = Spec };
-        Data[OutputKey] = ctokenizer.Tokenize(input);
+        Data[OutputKey] = (ReadOnlyCollection<IToken>) ctokenizer.Tokenize(input);
       }
       else if (Tokenizer.Like(["match", "mat", "matchtokenizer"]))
       {

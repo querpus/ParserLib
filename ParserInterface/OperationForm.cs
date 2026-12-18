@@ -172,4 +172,19 @@ public partial class OperationForm : Form
       LoadedSpec?.Operations.Foreach(o => _ = OperationTreeView.Nodes.Add(GetTreeNode(o)));
     }
   }
+
+  private void EditButton_Click (object sender, EventArgs e)
+  {
+    //TODO: Edit Operations
+  }
+
+  private void ExecuteButton_Click (object sender, EventArgs e)
+  {
+    if (LoadedSpec is null)
+      return;
+
+    RunnerForm runner = new(LoadedSpec);
+
+    runner.Show();
+  }
 }

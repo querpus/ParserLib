@@ -5,8 +5,12 @@
   "patterns": [
     { "include": "#comment" },
     { "include": "#string" },
+    { "include": "#rule-definition" },
+    { "include": "#rule-continuation" },
     { "include": "#number" },
     { "include": "#keyword" },
+    { "include": "#operator" },
+    { "include": "#punctuation" },
     { "include": "#identifier" }
   ],
   "repository": {
@@ -28,7 +32,7 @@
         {
           "name": "string.quoted.double.spec-definition",
           "begin": "\"",
-          "end": "\"",
+          "end": "(?<!\\\\)\"",
           "patterns": [
             {
               "name": "constant.character.escape.spec-definition",
@@ -39,7 +43,7 @@
         {
           "name": "string.quoted.single.spec-definition",
           "begin": "'",
-          "end": "'",
+          "end": "(?<!\\\\)'",
           "patterns": [
             {
               "name": "constant.character.escape.spec-definition",
@@ -49,15 +53,56 @@
         }
       ]
     },
+    "rule-definition": {
+      "patterns": [
+        {
+          "name": "meta.rule.definition.spec-definition",
+          "contentName": "string.regexp.spec-definition",
+          "begin": "^([ \\t]*)(TokenComment|TokenMatch|TokenExact|TokenExtract|ErrorMatch|SplitMatch|SplitExact|StoreExtra|StoreOther|ThrowMatch|Competitive)\\b([ \\t]+)(\"(?:\\\\.|[^\"\\\\])*\")?([ \\t]+)",
+          "beginCaptures": {
+            "2": { "name": "storage.type.rule.spec-definition" },
+            "4": { "name": "string.quoted.double.spec-definition" }
+          },
+          "end": "$",
+          "patterns": [
+            { "include": "#regex-comment" }
+          ]
+        }
+      ]
+    },
+    "rule-continuation": {
+      "patterns": [
+        {
+          "name": "meta.rule.continuation.spec-definition",
+          "contentName": "string.regexp.spec-definition",
+          "begin": "^([ \\t]*)(=>)([ \\t]*)",
+          "beginCaptures": {
+            "2": { "name": "keyword.operator.continuation.spec-definition" }
+          },
+          "end": "$",
+          "patterns": [
+            { "include": "#regex-comment" }
+          ]
+        }
+      ]
+    },
+    "regex-comment": {
+      "patterns": [
+        {
+          "name": "comment.block.regex.spec-definition",
+          "match": "\\(\\?#.*?\\)"
+        }
+      ]
+    },
     "number": {
       "patterns": [
         {
           "name": "constant.numeric.float.spec-definition",
-          "match": "\\b([0-9]+\\.[0-9]*|\\.[0-9]+)([eE][+-]?[0-9]+)?\\b"
+          "match": "(?<![\\w.])(?:[0-9]+\\.[0-9]*|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?\\b"
         },
         {
           "name": "constant.numeric.integer.spec-definition",
-          "match": "\\b([0-9]+)\\b"
+          "match": "\\b[0-9]+\\b"
         }
       ]
     },
@@ -65,11 +110,55 @@
       "patterns": [
         {
           "name": "keyword.control.spec-definition",
-          "match": "\\b(Spec|Inferences|for|while|return|function|class|const|let|var)\\b"
+          "match": "\\b(Spec|Default|Format|Inferences|Tokens|RegexOptions|Rules|Groups|Constructs|Construct|Condition|Type|CriticalProperty|Property)\\b"
+        },
+        {
+          "name": "keyword.operator.inference.spec-definition",
+          "match": "\\b(ExtIs|Or|And|Not)\\b"
+        },
+        {
+          "name": "constant.language.regex-option.spec-definition",
+          "match": "\\b(None|MultiLine|Multiline|DotAsNewLine|DotMatchesNewline|SingleLine|Singleline|RightToLeft|ExplicitCapture|IgnorePatternWhitespace|CaseInsensitive|IgnoreCase)\\b"
+        },
+        {
+          "name": "constant.language.collection.spec-definition",
+          "match": "\\b(Collection|HashSet|Dictionary)\\b"
+        },
+        {
+          "name": "variable.language.spec-definition",
+          "match": "\\b(TokenType|TokenLength|TokenText|IsComplex|IsBasic|Name|Value|ValueList|PropertyList)\\b"
+        },
+        {
+          "name": "support.function.spec-definition",
+          "match": "\\bHasGroup(?=\\s*\\()"
+        },
+        {
+          "name": "constant.language.format.spec-definition",
+          "match": "\\b(Text|true|false|null)\\b"
         },
         {
           "name": "keyword.type.spec-definition",
           "match": "\\b(int|string|bool|float|void)\\b"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.spec-definition",
+          "match": "&&|\\|\\||=|\\|"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.spec-definition",
+          "match": "[,;:]"
+        },
+        {
+          "name": "punctuation.section.spec-definition",
+          "match": "[{}\\[\\]()]"
         }
       ]
     },

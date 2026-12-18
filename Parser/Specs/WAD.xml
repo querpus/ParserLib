@@ -12,7 +12,7 @@
         <ReadData output_var="lump_pos" content_var="bytes" type="int" encoding="ASCII" cursor_var="current_pos"/>
         <ReadData output_var="lump_size" content_var="bytes" type="int" encoding="ASCII" cursor_var="current_pos"/>
         <ReadData output_var="lump_name" content_var="bytes" type="text" length="8" cursor_var="current_pos"/>
-        <ReadData output_var="lump_data" content_var="bytes" type="binary" length_var="lump_size" position_var="lump_pos"/>
+        <ReadData output_var="lump_data" content_var="bytes" type="binary" length_var="lump_size" position_var="lump_pos" ignore_fail="true"/>
         <AddItem list_var="directory" type="PositionalDataBlock">
           <Property name="Offset" content_var="lump_pos"/>
           <Property name="Name" content_var="lump_name"/>

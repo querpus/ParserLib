@@ -2,38 +2,124 @@
 
 namespace Parser.Tokens;
 
-public static class ImmutableExt
+public sealed class ComplexToken : IMultiToken
 {
-  extension(ImmutableList<IToken> tokens)
-  {
-    public string ToString (int indent)
-    {
-      string result = $"{tokens.Count} Tokens\n";
+  private readonly Collection<IToken> _children = [];
+  private readonly Dictionary<TokenRef, OneOrMany<IToken>> _token_pieces = [];
 
-      foreach (var item in tokens)
+  public string Delim { get; init; } = " ";
+  public string Content => (this as IMultiToken).Content;
+
+  public OneOrMany<IToken> this[TokenRef piece]
+  {
+    get
+    {
+      if (piece.HasFlag(TokenRef.Inherit))
       {
-        result += new string(' ', indent);
-        result += item.ToString(indent + 2);
+        piece = piece.RemoveBit<TokenRef>(TokenRef.Inherit);
       }
-      return result;
+
+      if (piece != GetListID(piece))
+      {
+        piece = GetListID(piece);
+      }
+
+      if (_token_pieces.TryGetValue(piece, out var value))
+      {
+        return value;
+      }
+
+      return new();
     }
   }
+
+  public IList<IToken> Children => _children;
+  public IDictionary<TokenRef, IToken> TokenPieces => (IDictionary<TokenRef, IToken>) _token_pieces;
+
+  public string Type { get; set; } = "None";
+
+  public int Index => _children.IsNotEmpty ? _children[0].Index : DNE;
+
+  public bool HasHeaderLine => true;
+
+  void IMultiToken.Add (IToken token) => Add(TokenRef.Value, token);
+
+  public void Add (TokenRef piece, IToken token)
+  {
+    bool inherit = false;
+
+    if (piece.HasFlag(TokenRef.Inherit))
+    {
+      inherit = true;
+      piece = piece.RemoveBit<TokenRef>(TokenRef.Inherit);
+    }
+
+    if (piece != GetListID(piece))
+    {
+      piece = GetListID(piece);
+    }
+
+    if (inherit)
+    {
+      _children.Add(token);
+      foreach (var (ptype, tokens) in _token_pieces)
+      {
+        Add(ptype, tokens.Values);
+      }
+      return;
+    }
+
+    _children.Add(token);
+    if (_token_pieces.TryGetValue(piece, out OneOrMany<IToken>? entry))
+    {
+      entry.Add(token);
+    }
+    else
+    {
+      _token_pieces[piece] = new(token);
+    }
+  }
+  public void Add (TokenRef piece, IEnumerable<IToken> tokens)
+  {
+    foreach (var token in tokens)
+    {
+      Add(piece, token);
+    }
+  }
+  private static TokenRef GetListID (TokenRef itemID) => itemID switch
+  {
+    TokenRef.Value => TokenRef.ValueList,
+    TokenRef.Property => TokenRef.PropertyList,
+    TokenRef.Statement => TokenRef.StatementList,
+    TokenRef.Parameter => TokenRef.ParameterList,
+    TokenRef.AddFlag => TokenRef.AddFlagList,
+    TokenRef.SubFlag => TokenRef.SubFlagList,
+    _ => itemID
+  };
+
+  public int CompareTo (IIndexSortable? other) => Index.CompareTo(other?.Index);
+  public void Print (int indent)
+  {
+    //TODO: Finish Print(int);
+  }
+  string ISerializable.Serialize () => Children.Select(c => c.Serialize()).TextJoin(Delim);
+  int IComparable.CompareTo (object? obj) => obj is IIndexSortable iis ? CompareTo(iis) : -1;
 }
 
+/*
 /// <summary>A token made up of other tokens that have roles within this one.</summary>
-public sealed class ComplexToken : IToken, IMultiToken
+public sealed class ComplexToken : IMultiToken
 {
   public string Delim { get; init; } = " ";
-  private readonly Dictionary<TokenRef, IToken> _token_pieces = [];
-  public TokenRef? AssignTo { get; set; }
+  private readonly Dictionary<TokenRef, OneOrMany<IToken>> _token_pieces = [];
   /// <summary>The dictionary of tokens making up this complex token.</summary>
-  public Dictionary<TokenRef, IToken?> TokenPieces
+  public Dictionary<TokenRef, OneOrMany<IToken>> TokenPieces
   {
     init => _token_pieces = [.. value];
     get => [.. _token_pieces];
   }
   public Dictionary<string, IToken> CustomProperties { get; } = [];
-  public IToken this[TokenRef piece_type]
+  public OneOrMany<IToken> this[TokenRef piece_type]
   {
     get => _token_pieces[piece_type];
     set => _token_pieces[piece_type] = value;
@@ -42,16 +128,16 @@ public sealed class ComplexToken : IToken, IMultiToken
   public IToken? Name => GetPiece(TokenRef.Name);
   public IToken? ObjType => GetPiece(TokenRef.Type);
   /// <summary>Value is simply the first item in the ValueList.</summary>
-  public IToken? Value => Values?.Count > 0 ? Values[0] : null;
+  public IToken? Value => Values?.Count > 0 ? Values.Value : null;
   public IToken? Left => GetPiece(TokenRef.Left);
   public IToken? Right => GetPiece(TokenRef.Right);
   public IToken? Center => GetPiece(TokenRef.Center);
-  public ImmutableList<IToken>? AddFlags => GetPieces(TokenRef.AddFlagList);
-  public ImmutableList<IToken>? SubFlags => GetPieces(TokenRef.SubFlagList);
-  public ImmutableList<IToken>? Properties => GetPieces(TokenRef.PropertyList);
-  public ImmutableList<IToken>? Parameters => GetPieces(TokenRef.ParameterList);
-  public ImmutableList<IToken>? Statements => GetPieces(TokenRef.StatementList);
-  public ImmutableList<IToken>? Values => GetPieces(TokenRef.ValueList);
+  public OneOrMany<IToken>? AddFlags => GetPieces(TokenRef.AddFlagList);
+  public OneOrMany<IToken>? SubFlags => GetPieces(TokenRef.SubFlagList);
+  public OneOrMany<IToken>? Properties => GetPieces(TokenRef.PropertyList);
+  public OneOrMany<IToken>? Parameters => GetPieces(TokenRef.ParameterList);
+  public OneOrMany<IToken>? Statements => GetPieces(TokenRef.StatementList);
+  public OneOrMany<IToken>? Values => GetPieces(TokenRef.ValueList);
 
   public string Content => Children.Select(i => i.Content).TextJoin(Delim);
   public IReadOnlyCollection<TokenRef> PiecesPresent => [.. _token_pieces.Keys.Where(kvp => kvp.IsUsed(_token_pieces))];
@@ -63,10 +149,9 @@ public sealed class ComplexToken : IToken, IMultiToken
   public int CompareTo (IIndexSortable? other) => Index.CompareTo(other?.Index);
   public bool Equals (IToken? other) => other is ComplexToken ct && Children.SequenceEqual(ct.Children);
   public IToken? GetPiece (TokenRef piece_type) => _token_pieces.TryGetValue(GetListID(piece_type), out IToken? value) ? value : null;
-  public ImmutableList<IToken>? GetPieces (TokenRef piece_type) => _token_pieces.TryGetValue(GetListID(piece_type), out IToken? value) && value is IMultiToken multi ? [.. multi.Children.Cast<IToken>()] : null;
+  public OneOrMany<IToken>? GetPieces (TokenRef piece_type) => _token_pieces.TryGetValue(GetListID(piece_type), out IToken? value) && value is IMultiToken multi ? new(multi.Children.Cast<IToken>()) : null;
   public string? GetPieceContent (TokenRef piece_type) => _token_pieces.TryGetValue(GetListID(piece_type), out IToken? value) ? value.Content : null;
   public bool HasPieceType (TokenRef piece_type) => piece_type.IsUsed(_token_pieces);
-  public bool HasPieceTypes (TokenRef[] piece_types) => piece_types.All(p => p.IsUsed(_token_pieces));
   private static TokenRef GetListID (TokenRef itemID) => itemID switch
   {
     TokenRef.Value => TokenRef.ValueList,
@@ -87,7 +172,7 @@ public sealed class ComplexToken : IToken, IMultiToken
     }
     if (!HasPieceType(piece_type))
     {
-      TokenCollection new_list = [token];
+      OneOrMany<IToken> new_list = new(token);
       SetPieceType(GetListID(piece_type), new_list);
       SetPieceType(piece_type, new_list);
       return;
@@ -125,7 +210,7 @@ public sealed class ComplexToken : IToken, IMultiToken
       AddPieceType(piece_type, token);
     }
   }
-  private void SetPieceType (TokenRef piece_type, IToken token) => _token_pieces[piece_type] = token;
+  private void SetPieceType (TokenRef piece_type, OneOrMany<IToken> token) => _token_pieces[piece_type] = token;
   public override bool Equals (object? obj) => obj is IToken ct && Equals(ct);
   public override int GetHashCode () => _token_pieces.GetHashCode();
   public static bool operator == (ComplexToken left, ComplexToken right) => left is null ? right is null : left.Equals(right);
@@ -243,7 +328,8 @@ public sealed class ComplexToken : IToken, IMultiToken
     Children = [.. Children],
     Type = Type,
   };
-  string ISerializable.Serialize () => Children.Select(c => c.Serialize()).TextJoin("");
+  string ISerializable.Serialize () => Children.Select(c => c.Serialize()).TextJoin(Delim);
   int IComparable.CompareTo (object? obj) => obj is IIndexSortable iis ? CompareTo(iis) : -1;
   void IMultiToken.Add (IToken token) => Children.Add(token);
 }
+*/

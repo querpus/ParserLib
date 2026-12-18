@@ -11,7 +11,7 @@ public static class OperationFactory
   private static string? GetA (string name, XElement? parent = null) => parent?.Attribute(name)?.Value;
   private static int GetI (string name, XElement? parent = null) => GetA(name, parent)?.ToInt(-1) ?? -1;
   private static string GetS (string name, XElement? parent = null) => GetA(name, parent) ?? SE;
-  private static bool GetB (string name, XElement? parent = null, bool valueIfNull = false) => GetA(name, parent)?.ToBool(valueIfNull) ?? valueIfNull;
+  //private static bool GetB (string name, XElement? parent = null, bool valueIfNull = false) => GetA(name, parent)?.ToBool(valueIfNull) ?? valueIfNull;
   private static Collection<IOperation> GetOps (XElement? parent = null)
   {
     IfDepth++;
@@ -71,8 +71,8 @@ public static class OperationFactory
       int target = GetI("target", element);
       int position = GetI("position", element);
       int length = GetI("length", element);
-      int divisor = GetI("divisor", element);
-      int dividend = GetI("dividend", element);
+      //int divisor = GetI("divisor", element);
+      //int dividend = GetI("dividend", element);
 
       string initial_var = GetS("initial_var", element);
       string target_var = GetS("target_var", element);
@@ -85,9 +85,9 @@ public static class OperationFactory
       string list_var = GetS("list_var", element);
       string user_var = GetS("user_var", element);
       string check_var = GetS("check_var", element);
-      string dividend_var = GetS("dividend_var", element);
-      string divisor_var = GetS("divisor_var", element);
-      string extracted_var = GetS("extracted_var", element);
+      //string dividend_var = GetS("dividend_var", element);
+      //string divisor_var = GetS("divisor_var", element);
+      //string extracted_var = GetS("extracted_var", element);
 
       string condition = GetS("condition", element);
       string message = GetS("message", element);
@@ -99,13 +99,11 @@ public static class OperationFactory
       string endian = GetS("endian", element);
       string encoding = GetS("encoding", element);
       string pattern = GetS("pattern", element);
-      string tokenizer = GetS("tokenizer", element);
+      //string tokenizer = GetS("tokenizer", element);
 
-      bool strict = GetB("strict", element);
-      bool binary = GetB("binary", element);
+      //bool strict = GetB("strict", element);
+      //bool binary = GetB("binary", element);
 
-      //Reset block if any non-conditional block is reached.
-      //This allows for multiple if blocks in a row without else if/else sections.
       string lname = element.Name.LocalName;
 
       if (lname is "If")
@@ -133,6 +131,8 @@ public static class OperationFactory
         return null;
       }
 
+      //Reset block if any non-conditional block is reached.
+      //This allows for multiple if blocks in a row without else if/else sections.
       IfDictionary[IfDepth] = null;
 
       Type? optype = Library.Instance.LookupOperation(lname);
@@ -142,7 +142,7 @@ public static class OperationFactory
         if (Activator.CreateInstance(optype) is not IOperation op)
           throw Err.ThrowBadDef($"Operation {lname} could not be created.");
 
-        foreach (var prop in optype.GetProperties())
+        foreach (PropertyInfo prop in optype.GetProperties())
         {
           OperationAttributeNameAttribute? attr_name_attr = prop.GetCustomAttribute<OperationAttributeNameAttribute>(true);
           OperationListPropertiesAttribute? attr_list_comp = prop.GetCustomAttribute<OperationListPropertiesAttribute>(true);
@@ -327,14 +327,14 @@ public static class OperationFactory
         "Print" => new DebugPrintKeyOperation { InputKey = check_var },
         // TODO: Replace with expression evaluation system that can handle
         // more than just basic math operations. It is built.
-        "Divide" => new DivideOperation
-        {
-          DividendKey = dividend_var,
-          DivisorKey = divisor_var,
-          Dividend = dividend == -1 ? 0 : dividend,
-          Divisor = divisor == -1 ? 0 : divisor,
-          OutputKey = output_var,
-        },
+        //"Divide" => new DivideOperation
+        //{
+        //  DividendKey = dividend_var,
+        //  DivisorKey = divisor_var,
+        //  Dividend = dividend == -1 ? 0 : dividend,
+        //  Divisor = divisor == -1 ? 0 : divisor,
+        //  OutputKey = output_var,
+        //},
         //"Split" => new SplitOperation
         //{
         //  InputKey = input_var,

@@ -1,6 +1,6 @@
 namespace Parser.Ops;
 
-[OperationElementName("SetCursor")]
+[OperationElementName("SetCursorPos")]
 public sealed class SetCursorOperation () : Operation, IValidateOperation
 {
   #region Serialized Properties
@@ -19,12 +19,25 @@ public sealed class SetCursorOperation () : Operation, IValidateOperation
   {
     if (CursorKey is null)
       Err.ThrowBadDef("CursorKey was not defined in SetCursorOperation.");
+
+    if (PositionKey is null && Position == DNE)
+      Err.ThrowBadDef("Position or PositionKey was not defined in SetCursorOperation.");
   }
 
   protected override void Execute ()
   {
     Validate();
     CursorData cursor = Data.GetCursorByKey(CursorKey);
-    cursor.Index = Position == -1 ? Data[PositionKey] is int i ? i : 0 : Position;
+    if (Position == DNE)
+    {
+      if (Data[PositionKey] is int i)
+      {
+        cursor.Index = i;
+      }
+    }
+    else
+    {
+      cursor.Index = Position;
+    }
   }
 }

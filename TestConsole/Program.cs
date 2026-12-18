@@ -85,11 +85,11 @@ internal static class Program
   {
     string file_xsd_specification = GetFile(Paths.xsd_specification);
     string file_xml_operation = GetFile(Paths.xml_operation);
-    string file_json_launch = File.ReadAllText(FinishPath(Paths.json_launch));
-    string file_xml_errors = File.ReadAllText(FinishPath(Paths.xml_errors));
-    string file_ipl_label = File.ReadAllText(FinishPath(ResIPL.ipl_label));
+    string file_json_launch = GetFile(Paths.json_launch);
+    string file_xml_errors = GetFile(Paths.xml_errors);
+    string file_ipl_label = GetFile(ResIPL.ipl_label);
     // TODO: Fix the ini in the wrong module.
-    string file_ini_vncdefault = File.ReadAllText(FinishPath(ResIPL.ini_vncdefault));
+    string file_ini_vncdefault = GetFile(ResIPL.ini_vncdefault);
 
     static void generic_spec<TTokenizer> (string file, Spec rule_spec) where TTokenizer : ITokenizer<IBasicToken>, new()
     {
@@ -286,7 +286,7 @@ internal static class Program
     {
       try
       {
-        string data = File.ReadAllText(FinishPath(file));
+        string data = GetFile(file);
         (status, _) = StepAndOutput(data, spec);
       }
       catch (FileNotFoundException)

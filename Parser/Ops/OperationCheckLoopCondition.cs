@@ -3,18 +3,29 @@ using Parser.Condition;
 namespace Parser.Ops;
 
 /// <summary>This is placed at the start of a while loop.</summary>
-/// <param name="condition">The condition to check.</param>
-/// <param name="cursor_key">The key for the cursor.</param>
-/// <param name="break_target">The target index to break to.</param>
-public sealed class OperationCheckLoopCondition (string condition, string cursor_key, int break_target) : Operation
+public sealed class OperationCheckLoopCondition : Operation, IValidateOperation
 {
-  public int BreakTarget { get; init; } = break_target;
-  public string CursorKey { get; init; } = cursor_key;
-  public ParsedExpression Condition { get; init; } = (ParsedExpression) condition;
+  public int BreakTarget { get; set; } = DNE;
+  public string? CursorKey { get; set; }
+  public string? Condition { get; set; }
+
+  [MemberNotNull(nameof(Condition))]
+  public void Validate ()
+  {
+    if (BreakTarget == DNE)
+      Err.ThrowBadDef("Improper usage of CheckLoopCondition. BreakTarget must not be -1.");
+
+    if (Condition is null)
+      Err.ThrowBadDef("Must define a condition for CheckLoopCondition.");
+  }
 
   protected override void Execute ()
   {
-    if (Condition.Evaluate(Data) is bool b && b)
+    Validate();
+
+    var expression = (ParsedExpression) Condition;
+
+    if (expression.Evaluate(Data) is bool b && b)
     {
       Status = OpStatus.ConditionPass;
     }

@@ -58,26 +58,17 @@ public sealed class TokenAssembler
 
     ComplexToken complex_token = new()
     {
-      Type = _rule.TypeToAssign,
-      Children = [.. tokens_to_assemble.Select(i => i.Token)],
-      Spec = _spec,
+      Type = _rule.TypeToAssign
     };
 
     foreach (var (piece, token) in tokens_to_assemble)
     {
       if (token is Token tok)
-      {
         tok.Parent = complex_token;
-      }
-
-      if (token is ComplexToken ct)
-      {
-        ct.Parent = complex_token;
-      }
 
       if (piece is not TokenRef.Ignore)
       {
-        complex_token.AddPieceType(piece, token);
+        complex_token.Add(piece, token);
       }
     }
 

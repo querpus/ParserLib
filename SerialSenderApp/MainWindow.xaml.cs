@@ -1,4 +1,3 @@
-global using System.Diagnostics.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -13,10 +12,7 @@ public partial class MainWindow : Window
   private readonly string _connectionString =
       "Server=aimwrnnyssql2;Database=NYSUS_SEQUENCE_MES;Integrated Security=True;TrustServerCertificate=True;";
 
-  public MainWindow ()
-  {
-    InitializeComponent();
-  }
+  public MainWindow () => InitializeComponent();
 
   internal static bool IsValidSerial (string input)
   {
