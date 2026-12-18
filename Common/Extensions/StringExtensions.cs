@@ -102,7 +102,7 @@ public static class StringExtensions
         if (item.IsEmpty)
           continue;
 
-        int cur = text.LastIndexOf(item, text.Length - 1, sc);
+        int cur = text.LastIndexOf(item, startAt, sc);
 
         if (index == DNE || (cur > index && cur != DNE))
         {
@@ -278,7 +278,7 @@ public static class StringExtensions
         return (DNE, DNE);
       string before = text[..position];
 
-      int lnst = before.LastIndexOfAny(Chars.NewLines, 0, SCO, out _);
+      int lnst = before.LastIndexOfAny(Chars.NewLines, text.Length - 1, SCO, out _);
       int lines = before.ContainsCount(Chars.NewLines, SCO);
       int col = before.Length - lnst;
       return (lines, col);

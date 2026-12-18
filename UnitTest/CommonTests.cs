@@ -75,4 +75,12 @@ public class CommonTests
     Assert.NotNull(m_tokens);
     Assert.NotNull(c_tokens);
   }
+
+  [Theory]
+  [InlineData("\"\\\\\\d\"")]
+  public void RecursiveReplaceJSON (string path)
+  {
+    string content = path.JSONEscaped;
+    Assert.Equal("\\\"\\\\\\\\\\\\d\\\"", content);
+  }
 }
