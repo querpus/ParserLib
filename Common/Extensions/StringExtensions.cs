@@ -67,7 +67,7 @@ public static class StringExtensions
     }
     public string Replace (ReplaceNode node, RegexOptions options = ROIPW) => node?.ReplaceRegex(text ?? SE, options) ?? SE;
   }
-  private static readonly FrozenSet<ReplaceNode> JSONReplaces = [("\r\n", @"\n"), ("\r", @"\n"), ("\n", @"\n"), (@"\", "\\"), ("\"", "\\\"")];
+  private static readonly FrozenSet<ReplaceNode> JSONReplaces = [("\r\n", @"\n"), ("\r", @"\n"), ("\n", @"\n"), ("\"", "\\\""), (@"\", "\\\\")];
   private static readonly FrozenSet<ReplaceNode> XMLReplaces = [("&", "&amp;"), ("\"", "&quot;"), ("'", "&apos;"), ("<", "&lt;"), (">", "&gt;")];
   extension(string text)
   {
@@ -212,7 +212,27 @@ public static class StringExtensions
       return text;
     }
     public string XMLSafe => XMLReplaces.ReplaceByNodes(text, SCO);
-    public string JSONEscaped => JSONReplaces.ReplaceByNodes(text, SCO);
+    public string JSONEscaped
+    {
+      get
+      {
+        string temp = text;
+        for (int i = 0; i < JSONReplaces.Count; i++)
+        {
+          ReplaceNode rn = JSONReplaces[i];
+          char intermediate = (char) ('\u7000' + i);
+          temp = StaticReplace(temp, rn.LookFor, intermediate.ToString(), SCO);
+        }
+        for (int i = 0; i < JSONReplaces.Count; i++)
+        {
+          ReplaceNode rn = JSONReplaces[i];
+          char intermediate = (char) ('\u7000' + i);
+          temp = StaticReplace(temp, intermediate.ToString(), rn.ReplaceWith ?? SE, SCO);
+        }
+        return temp;
+      }
+    }
+
     public string ReplaceIfContainsGroup (Match match, string group, string replaceWith) =>
       match?.Groups.ContainsKey(group) == true ? text.Replace(match, replaceWith) : text;
     public string ReplaceAllIfContainsGroup (MatchCollection matches, string group, string replaceWith)
@@ -271,6 +291,11 @@ public static class StringExtensions
         temp = temp.Replace(lf, rw, options);
 
       return temp;
+    }
+    public string StaticReplace (string lf, string rw, StringComparison options = SCO)
+    {
+      string temp = text.RecursiveReplace(lf, "\u7000", options);
+      return temp.RecursiveReplace("\u7000", rw, options);
     }
     public (int Line, int Col) Get2DPosition (int position)
     {

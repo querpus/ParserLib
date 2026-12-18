@@ -83,7 +83,7 @@ public sealed class ReplaceNode : IEquatable<ReplaceNode>, IEquatable<IProperty<
   /// <param name="input">The text to operate on.</param>
   /// <param name="sc"><see cref="StringComparison"/> properties.</param>
   /// <returns>A <see cref="string"/> with the text replaced as directed.</returns>
-  public string ReplaceText (string input, StringComparison sc = SCO) => input.RecursiveReplace(LookFor, ReplaceWith ?? SE, sc);
+  public string ReplaceText (string input, StringComparison sc = SCO) => input.StaticReplace(LookFor, ReplaceWith ?? SE, sc);
   public bool Equals (IProperty<string?>? other) =>
     LookFor.Content.Equals(other?.Key, SCO) && (
       (ReplaceWith is not null &&
