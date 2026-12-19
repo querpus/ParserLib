@@ -25,12 +25,10 @@ public class ExternalOperation<TIn, TOut> (Func<TIn, TOut> operation, Func<TOut,
   private readonly Func<TOut, bool> _validation = validation;
   /// <summary>The input key.</summary>
   [OperationAttributeName("input_var")]
-  [AllowNull]
-  public string InputKey { get; set; }
+  public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
   [OperationAttributeName("output_var")]
-  [AllowNull]
-  public string OutputKey { get; set; }
+  public string? OutputKey { get; set; }
 
   protected override void Execute ()
   {

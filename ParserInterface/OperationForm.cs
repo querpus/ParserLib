@@ -21,13 +21,17 @@ public partial class OperationForm : Form
       LoadedSpec = chooseSpec.SelectedSpec;
       SpecNameBox.Text = LoadedSpec.Name;
       StrategyNameBox.Items.Clear();
-      int pos = StrategyNameBox.Items.Add("default");
-      StrategyNameBox.SelectedIndex = pos;
+      StrategyNameBox.SelectedIndex = StrategyNameBox.Items.Add("default");
       StrategyNameBox.Refresh();
       ReloadButton.Enabled = true;
+      EditButton.Enabled = true;
+      ExecuteButton.Enabled = true;
     }
     else if (LoadedSpec is null)
     {
+      SpecNameBox.Text = "";
+      EditButton.Enabled = false;
+      ExecuteButton.Enabled = false;
       ReloadButton.Enabled = false;
       StrategyNameBox.Items.Clear();
     }
@@ -37,6 +41,17 @@ public partial class OperationForm : Form
   {
     if (e.Node is null)
       return;
+
+    if (e.Node.Tag is IOperation o)
+    {
+      ContinueCheck.CheckState = o.ContinueOnFail ? CheckState.Checked : CheckState.Unchecked;
+      SkipCheck.CheckState = o.SkipOperation ? CheckState.Checked : CheckState.Unchecked;
+    }
+    else
+    {
+      ContinueCheck.CheckState = CheckState.Indeterminate;
+      SkipCheck.CheckState = CheckState.Indeterminate;
+    }
 
     void hideAllParams ()
     {
@@ -102,6 +117,14 @@ public partial class OperationForm : Form
         writeParam(2, "Output Key", tokop.OutputKey);
         writeParam(3, "Tokenizer Type", tokop.Tokenizer);
         break;
+      case DebugToStringOperation dtsop:
+        OpTypeBox.Text = "DebugToString";
+        writeParam(1, "Input Key", dtsop.InputKey);
+        break;
+      case LabelOperation lop:
+        OpTypeBox.Text = "Label";
+        writeParam(1, "Name", lop.Name);
+        break;
       case SplitOperation spop:
         OpTypeBox.Text = "Split";
         writeParam(1, "Input Key", spop.InputKey);
@@ -113,7 +136,8 @@ public partial class OperationForm : Form
         writeParam(1, "Content Key", rddtop.ContentKey);
         writeParam(2, "Output Key", rddtop.OutputKey);
         writeParam(3, "Read Mode", rddtop.Mode);
-        writeParam(4, "Length", rddtop.Length);
+        writeParam(4, "Length", rddtop.Length, true);
+        writeParam(5, "Length Key", rddtop.LengthKey, true);
         break;
       case IfBlockConditional option:
         OpTypeBox.Text = "IfBlock";
@@ -121,8 +145,8 @@ public partial class OperationForm : Form
         break;
       case ForCountOperation fcop:
         writeParam(1, "Cursor Key", fcop.CursorKey);
-        writeParam(2, "Length Key", fcop.LengthKey);
-        writeParam(3, "Length", fcop.Length);
+        writeParam(2, "Length Key", fcop.LengthKey, true);
+        writeParam(3, "Length", fcop.Length, true);
         OpTypeBox.Text = "ForCountOperation";
         break;
       case IOperation operation:
@@ -134,42 +158,17 @@ public partial class OperationForm : Form
     }
   }
 
-  private static TreeNode GetTreeNode (IOperation operation)
-  {
-    TreeNode node = new(operation.TypeName) { Tag = operation };
-
-    if (operation is IfOperation ifOp)
-    {
-      node.Name = "If Block";
-      foreach (IfBlockConditional option in ifOp.Options)
-      {
-        string name = option.Condition is null ? "Else" : "If (" + option.Condition + ")";
-
-        TreeNode ifnode = new(name) { Tag = option };
-
-        option.Operations.Foreach(o => _ = ifnode.Nodes.Add(GetTreeNode(o)));
-
-        _ = node.Nodes.Add(ifnode);
-      }
-    }
-    else if (operation is LoopOperation loopOp)
-    {
-      loopOp.Operations.Foreach(o => _ = node.Nodes.Add(GetTreeNode(o)));
-    }
-    return node;
-  }
-
   private void ReloadButton_Click (object sender, EventArgs e)
   {
     OperationTreeView.Nodes.Clear();
     if (ParseOperationsCheck.Checked && LoadedSpec is not null)
     {
       XParser parser = new(LoadedSpec);
-      parser.ParsedOperations.Foreach(o => _ = OperationTreeView.Nodes.Add(GetTreeNode(o)));
+      parser.ParsedOperations.Foreach(o => _ = OperationTreeView.Nodes.Add(o.GetTreeNode()));
     }
     else
     {
-      LoadedSpec?.Operations.Foreach(o => _ = OperationTreeView.Nodes.Add(GetTreeNode(o)));
+      LoadedSpec?.Operations.Foreach(o => _ = OperationTreeView.Nodes.Add(o.GetTreeNode()));
     }
   }
 

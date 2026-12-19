@@ -98,4 +98,6 @@ public enum NodeTarget
   /// <summary>A modifier that indicates how to assign data to a list.</summary>
   /// <summary>Removes the referenced data from the list.</summary>
   Remove = 1 << 13,
+  /// <summary>A modifier that indicates to remove the starting and ending characters when using the data.</summary>
+  DeQuote = 1 << 14,
 }

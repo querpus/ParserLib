@@ -26,31 +26,29 @@ namespace Parser.Ops.Text;
 /// </code>
 /// </remarks>
 [OperationElementName("Generate")]
-public class GenerateOperation<TIn, TOut> : Operation where TOut : notnull
+public class GenerateOperation<TIn, TOut> () : Operation where TOut : notnull
 {
   protected Dictionary<int, TOut> Results { get; } = [];
-  protected Predicate<TIn> Predicate { get; }
-  protected Converter<TIn, TOut> Function { get; }
+  protected Predicate<TIn>? Predicate { get; }
+  protected Converter<TIn, TOut>? Function { get; }
   /// <summary>The input key.</summary>
   [OperationAttributeName("input_var")]
-  [AllowNull]
-  public string InputKey { get; set; }
+  public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
   [OperationAttributeName("output_var")]
-  [AllowNull]
-  public string OutputKey { get; set; }
+  public string? OutputKey { get; set; }
   /// <summary>
   /// Generates a <typeparamref name="TOut"/> from a <typeparamref name="TIn"/>.
   /// Validates the <typeparamref name="TOut"/> against the <paramref name="predicate"/> and stores the result.
   /// </summary>
   /// <param name="func">The generation function.</param>
   /// <param name="predicate">The condition that the generation function requires.</param>
-  public GenerateOperation (Converter<TIn, TOut> func, Predicate<TIn> predicate)
+  public GenerateOperation (Converter<TIn, TOut> func, Predicate<TIn> predicate) : this()
   {
     Predicate = predicate;
     Function = func;
   }
-  public GenerateOperation (Converter<TIn, TOut> func)
+  public GenerateOperation (Converter<TIn, TOut> func) : this()
   {
     Predicate = _ => true;
     Function = func;
@@ -65,7 +63,7 @@ public class GenerateOperation<TIn, TOut> : Operation where TOut : notnull
       {
         TIn mdd = mddList[i];
 
-        if (Predicate(mdd))
+        if (Predicate is not null && Function is not null && Predicate(mdd))
         {
           TOut? result = Function(mdd);
           Results.Add(i, result);
@@ -76,7 +74,7 @@ public class GenerateOperation<TIn, TOut> : Operation where TOut : notnull
     }
     else if (Data[InputKey] is TIn mdd)
     {
-      if (Predicate(mdd))
+      if (Predicate is not null && Function is not null && Predicate(mdd))
       {
         Data[OutputKey] = Function(mdd);
         Status = OS.Pass;

@@ -269,6 +269,9 @@
             <summary>A modifier that indicates how to assign data to a list.</summary>
             <summary>Removes the referenced data from the list.</summary>
         </member>
+        <member name="F:Parser.Nodes.NodeTarget.DeQuote">
+            <summary>A modifier that indicates to remove the starting and ending characters when using the data.</summary>
+        </member>
         <member name="P:Parser.Nodes.XMLCommentNode.Content">
             <summary>Gets the content of this node.</summary>
         </member>

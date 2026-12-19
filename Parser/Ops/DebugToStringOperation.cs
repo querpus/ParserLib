@@ -1,8 +1,10 @@
 namespace Parser.Ops;
 /// <summary>An operation that logs the contents of the provided key.</summary>
+[OperationElementName("DebugToString")]
 public class DebugToStringOperation : Operation
 {
-  public required string InputKey { get; init; }
+  [OperationAttributeName("input_var")]
+  public string? InputKey { get; set; }
 
   /// <inheritdoc/>
   /// <remarks>This is a debugging operation and does not store data.</remarks>

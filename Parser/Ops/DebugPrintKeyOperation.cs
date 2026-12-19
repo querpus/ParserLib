@@ -6,7 +6,8 @@ namespace Parser.Ops;
 public class DebugPrintKeyOperation : Operation
 {
   /// <summary>The key to print.</summary>
-  public string? InputKey { get; init; }
+  [OperationAttributeName("input_var")]
+  public string? InputKey { get; set; }
   /// <inheritdoc/>
   /// <remarks>This is a debugging operation and does not store data.</remarks>
   protected override void Execute ()

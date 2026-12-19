@@ -2,16 +2,20 @@ namespace Parser.Ops;
 
 /// <include file="operation.xml" path="/doc/members/member[@name=&quot;T:Parser.Ops.Operation&quot;]"></include>
 /// <summary>Constructs an operation that waits for a specific key press or the enter key.</summary>
-/// <param name="key">The key to wait for.</param>
-public class DebugWaitForInputOperation (ConsoleKey key = ConsoleKey.Enter) : Operation()
+[OperationElementName("DebugWaitForInput")]
+public class DebugWaitForInputOperation : Operation
 {
+  [OperationAttributeName("key")]
+  public string? Key { get; set; }
+
+  private ConsoleKey CKey => Enum.Parse<ConsoleKey>(Key ?? "Enter");
 
   protected override void Execute ()
   {
     ConsoleKeyInfo keyInfo;
-    Log(MsgClass.Prompt, $"Press the {key} key to continue.", this);
+    Log(MsgClass.Prompt, $"Press the {Key} key to continue.", this);
     do keyInfo = Console.ReadKey(true);
-    while (keyInfo.Key != key);
+    while (keyInfo.Key != CKey);
     Status = OpStatus.Pass;
   }
 }

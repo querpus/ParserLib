@@ -193,7 +193,7 @@ public class CommandDataSet : IEquatable<CommandDataSet>, ISerializable, ICompar
     }
     catch (InvalidCastException ice)
     {
-      LogException(ice);
+      Log(MsgClass.Error, ice.Message, this);
       return ErrVal;
     }
   }

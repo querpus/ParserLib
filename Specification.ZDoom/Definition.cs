@@ -106,20 +106,10 @@ public static class Definition
     GroupTokenRules = [
       new("NamespaceDec", "n:Namespace x:Eq v:String x:Sc"),
       new("Property", "n:Name x:Eq v:{Value|Bool|Dec|String} x:Sc"),
-      new("Structure", "n:Vertex x:Bo pm:Property x:Bc"),
-      new("Structure", "n:Thing x:Bo pm:Property x:Bc"),
-      new("Structure", "n:Sector x:Bo pm:Property x:Bc"),
-      new("Structure", "n:LineDef x:Bo pm:Property x:Bc"),
-      new("Structure", "n:SideDef x:Bo pm:Property x:Bc"),
+      new("Structure", "n:{Vertex|Thing|Sector|LineDef|SideDef} x:Bo pm:Property x:Bc"),
       ],
     SC = SCOIC,
     IsTextFile = true,
-    TokenCompatLookup =
-    {
-      ["Keyword"] = ["Vertex", "Thing", "Sector", "LineDef", "SideDef"],
-
-      ["Value"] = ["Bool", "Dec", "String"],
-    },
   };
   /// <summary>This is the specification for the SndInfo ZDoom lump.</summary>
   [DefinitionExport]

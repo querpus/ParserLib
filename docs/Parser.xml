@@ -387,12 +387,6 @@
         <member name="T:Parser.Ops.DebugWaitForInputOperation">
             <!-- No matching elements were found for the following include tag --><include file="operation.xml" path="/doc/members/member[@name=&quot;T:Parser.Ops.Operation&quot;]" />
             <summary>Constructs an operation that waits for a specific key press or the enter key.</summary>
-            <param name="key">The key to wait for.</param>
-        </member>
-        <member name="M:Parser.Ops.DebugWaitForInputOperation.#ctor(System.ConsoleKey)">
-            <!-- No matching elements were found for the following include tag --><include file="operation.xml" path="/doc/members/member[@name=&quot;T:Parser.Ops.Operation&quot;]" />
-            <summary>Constructs an operation that waits for a specific key press or the enter key.</summary>
-            <param name="key">The key to wait for.</param>
         </member>
         <member name="T:Parser.Ops.DivideOperation">
             <summary>Divides 2 integers to find the quotient.</summary>
@@ -669,6 +663,29 @@
             <summary>The output key,</summary>
         </member>
         <member name="T:Parser.Ops.Text.GenerateOperation`2">
+            <summary>
+            Takes an input as a collection of <see cref="T:Common.RegExp.MatchDataSet"/> objects,
+            and generates a <see cref="T:System.Collections.Generic.Dictionary`2"/> of items from it,
+            provided that the specified group (or groups) are present.
+            </summary>
+            <typeparam name="TIn">The accepted input.</typeparam>
+            <typeparam name="TOut">The type of object to create.</typeparam>
+            <remarks><code>
+            Inputs: IDictionary&lt;int, MatchData>, IEnumerable&lt;MatchData>
+            Output: <see cref="T:System.Collections.Generic.Dictionary`2">Dictionary&lt;int, TOutput></see></code>
+            <br/>
+            Statuses:
+            <code>
+            <see cref="F:Parser.OpStatus.Pass"/>: Operation completed successfully.<br/>
+            <see cref="F:Parser.OpStatus.Skipped"/>: Operation completed successfully, but no work was done.<br/>
+            <see cref="F:Parser.OpStatus.FailOverride"/>: Operation failed, but is allowed to continue.<br/>
+            <see cref="F:Parser.OpStatus.FailBadInputType"/>: Operation was provided the wrong type as input.<br/>
+            <see cref="F:Parser.OpStatus.FailBadInputNull"/>: The data at the key was <see langword="null"/> or missing.<br/>
+            <see cref="F:Parser.OpStatus.FailNoSuchVarName"/>: The key was not found in the <see cref="T:Parser.DataStore"/>.
+            </code>
+            </remarks>
+        </member>
+        <member name="M:Parser.Ops.Text.GenerateOperation`2.#ctor">
             <summary>
             Takes an input as a collection of <see cref="T:Common.RegExp.MatchDataSet"/> objects,
             and generates a <see cref="T:System.Collections.Generic.Dictionary`2"/> of items from it,
@@ -1150,7 +1167,7 @@
             <summary>Performs all the operations, ending on a fail or a completion of the sequence.</summary>
             <returns>The <see cref="T:Parser.OpStatus"/> representing the result.</returns>
         </member>
-        <member name="M:Parser.XParser.PerformOperation">
+        <member name="M:Parser.XParser.PerformOperation(System.Boolean)">
             <summary>Performs the operation indicated by <see cref="P:Parser.XParser.OpIndex"/> and advances to the next operation.</summary>
             <returns>The <see cref="T:Parser.OpStatus"/> representing the result.</returns>
         </member>

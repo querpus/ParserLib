@@ -14,8 +14,6 @@ global using Parser.Tokens;
 global using static Common.Names;
 global using static Parser.DefinitionStaticFunctions;
 
-global using Debug = Common.Debug;
-
 using System.Reflection;
 using System.Resources;
 

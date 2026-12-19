@@ -103,61 +103,26 @@
         <member name="T:Common.Debug">
             <summary>Static class containing debugging log functions and other useful tools.</summary>
         </member>
-        <member name="T:Common.Debug.StackLoc">
-            <summary>A pair of strings, that store the classname and the method name.</summary>
-            <param name="ClassName">The classname.</param>
-            <param name="Method">The method name.</param>
-        </member>
-        <member name="M:Common.Debug.StackLoc.#ctor(System.String,System.String)">
-            <summary>A pair of strings, that store the classname and the method name.</summary>
-            <param name="ClassName">The classname.</param>
-            <param name="Method">The method name.</param>
-        </member>
-        <member name="P:Common.Debug.StackLoc.ClassName">
-            <summary>The classname.</summary>
-        </member>
-        <member name="P:Common.Debug.StackLoc.Method">
-            <summary>The method name.</summary>
-        </member>
         <member name="M:Common.Debug.GetBackColor(Common.MsgClass)">
             <summary>Gets the background color.</summary>
             <param name="msg">The message class.</param>
             <returns>Always returns black.</returns>
         </member>
-        <member name="M:Common.Debug.DoCatch(System.String)">
-            <summary>Purges the stack until the specified key.</summary>
-            <param name="key">The key of the position to resume.</param>
-        </member>
-        <member name="M:Common.Debug.AddCatch(System.String)">
-            <summary>Adds a catch point to resume logging in the event of an execption.</summary>
-            <param name="key">The key to store the position under.</param>
-        </member>
-        <member name="M:Common.Debug.DebugIn(System.String)">
-            <summary>Sets the logging location for any logs.</summary>
-            <remarks>This keeps the classname the same as it was since the last <c>DebugIn</c> call.</remarks>
-            <param name="method">The method name.</param>
-        </member>
-        <member name="M:Common.Debug.DebugIn(System.String,System.String)">
-            <summary>Sets the logging location for any logs.</summary>
-            <param name="classname">The class name.</param>
-            <param name="method">The method name.</param>
-        </member>
-        <member name="M:Common.Debug.DebugOut">
-            <summary>Clears the last location set by DebugIn and restores the one before it.</summary>
-        </member>
         <member name="P:Common.Debug.Verbosity">
             <summary>Set to define what level of debugging information to display.</summary>
         </member>
-        <member name="M:Common.Debug.SetStream(System.IO.TextWriter)">
+        <member name="M:Common.Debug.SetStreamOut(System.IO.TextWriter)">
             <summary>Sets the output stream.</summary>
             <param name="stream">The stream to output to.</param>
         </member>
         <member name="M:Common.Debug.ClearLog">
             <summary>Clears the console.</summary>
         </member>
-        <member name="M:Common.Debug.LogHead(Common.MsgClass)">
+        <member name="M:Common.Debug.LogHead(Common.MsgClass,System.Object,System.String)">
             <summary>Only writes the location of the log, and does not add a newline.</summary>
             <param name="cls">The color if not default.</param>
+            <param name="obj">The calling object.</param>
+            <param name="method">The method name.</param>
         </member>
         <member name="M:Common.Debug.LogPart(Common.MsgClass,System.String)">
             <summary>Logs a portion of a line to the output stream, and does not append a line feed.</summary>
@@ -170,7 +135,6 @@
         </member>
         <member name="M:Common.Debug.Log(Common.MsgClass,System.String,System.String,System.String)">
             <summary>Logs a message to the output stream using the callers name.</summary>
-            <remarks>This method always assumes that <see cref="M:Common.Debug.DebugIn(System.String,System.String)"/> has been called, and uses that location as the caller.</remarks>
             <param name="msgClass">The color and verbosity of the message.</param>
             <param name="message">The message text.</param>
             <param name="caller">The name of the caller of this method.</param>
@@ -178,15 +142,10 @@
         </member>
         <member name="M:Common.Debug.Log(Common.MsgClass,System.String,System.Object,System.String)">
             <summary>Logs a message to the output stream.</summary>
-            <remarks>This method always assumes that <see cref="M:Common.Debug.DebugIn(System.String,System.String)"/> has been called, and uses that location as the caller.</remarks>
             <param name="msgClass">The color and verbosity of the message.</param>
             <param name="message">The message text.</param>
             <param name="caller">The object calling this method.</param>
             <param name="method">The name of this method.</param>
-        </member>
-        <member name="M:Common.Debug.LogException(System.Exception)">
-            <summary>Logs an exception that was handled internally.</summary>
-            <param name="e">The exception to log.</param>
         </member>
         <member name="T:Common.DictionaryMode">
             <summary>The procedure to follow when writing to a dictionary.</summary>

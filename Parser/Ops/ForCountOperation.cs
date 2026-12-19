@@ -3,11 +3,13 @@ namespace Parser.Ops;
 [OperationElementName("ForCount")]
 public sealed class ForCountOperation : LoopOperation
 {
+  [OperationAttributeName("length")]
   public int Length { get; set; } = -1;
-  public string? LengthKey { get; init; }
+  [OperationAttributeName("length_var")]
+  public string? LengthKey { get; set; }
 
   protected override IOperation ContinueOp => new ContinueOperation { Target = LoopIndex, Increment = 1, CursorKey = CursorKey };
-  protected override IOperation StartLoop => new OperationCheckCount { CursorKey = CursorKey, Target = CurrentIndex };
+  protected override IOperation StartLoop => new CheckCountOperation { CursorKey = CursorKey, Target = CurrentIndex };
 
   protected override void Execute ()
   {

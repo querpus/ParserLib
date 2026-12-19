@@ -1,19 +1,19 @@
 namespace Parser.Ops;
 
 [OperationElementName("CheckCount")]
-public sealed class OperationCheckCount : Operation
+public sealed class CheckCountOperation : Operation
 {
   [OperationAttributeName("target")]
   public int Target { get; set; } = DNE;
   [OperationAttributeName("cursor_var")]
   public string? CursorKey { get; set; }
 
-  public OperationCheckCount (string cursor_key, int break_target)
+  public CheckCountOperation (string cursor_key, int break_target)
   {
     Target = break_target;
     CursorKey = cursor_key;
   }
-  public OperationCheckCount () { }
+  public CheckCountOperation () { }
 
   protected override void Execute ()
   {

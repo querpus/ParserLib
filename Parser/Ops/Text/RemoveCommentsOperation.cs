@@ -8,12 +8,10 @@ public class RemoveCommentsOperation ([SS("Regex")] string comment, [SS("Regex")
   protected Regex OpRegex => new(Assembled);
   /// <summary>The input key.</summary>
   [OperationAttributeName("input_var")]
-  [AllowNull]
-  public string InputKey { get; set; }
+  public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
   [OperationAttributeName("output_var")]
-  [AllowNull]
-  public string OutputKey { get; set; }
+  public string? OutputKey { get; set; }
 
   private string Task (string s) => s.ReplaceAllIfContainsGroup(OpRegex.Matches(s), "_comment", replaceWith);
 

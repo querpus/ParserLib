@@ -32,7 +32,7 @@ partial class RunnerForm
     label1 = new Label();
     SpecBox = new TextBox();
     AdvanceButton = new Button();
-    richTextBox1 = new RichTextBox();
+    ConsoleBox = new RichTextBox();
     label2 = new Label();
     InputFilePathCombo = new ComboBox();
     label3 = new Label();
@@ -41,6 +41,13 @@ partial class RunnerForm
     label5 = new Label();
     label6 = new Label();
     StrategyBox = new TextBox();
+    InitializeButton = new Button();
+    LastStatusBox = new TextBox();
+    label7 = new Label();
+    CloseButton = new Button();
+    BrowseButton = new Button();
+    ResetButton = new Button();
+    OpenInputFileDialog = new OpenFileDialog();
     SuspendLayout();
     // 
     // OpTreeView
@@ -64,12 +71,14 @@ partial class RunnerForm
     SpecBox.Enabled = false;
     SpecBox.Location = new Point(12, 27);
     SpecBox.Name = "SpecBox";
+    SpecBox.ReadOnly = true;
     SpecBox.Size = new Size(132, 23);
     SpecBox.TabIndex = 2;
     // 
     // AdvanceButton
     // 
-    AdvanceButton.Location = new Point(657, 403);
+    AdvanceButton.Enabled = false;
+    AdvanceButton.Location = new Point(659, 128);
     AdvanceButton.Name = "AdvanceButton";
     AdvanceButton.Size = new Size(131, 35);
     AdvanceButton.TabIndex = 3;
@@ -77,13 +86,14 @@ partial class RunnerForm
     AdvanceButton.UseVisualStyleBackColor = true;
     AdvanceButton.Click += AdvanceButton_Click;
     // 
-    // richTextBox1
+    // ConsoleBox
     // 
-    richTextBox1.Location = new Point(150, 128);
-    richTextBox1.Name = "richTextBox1";
-    richTextBox1.Size = new Size(503, 310);
-    richTextBox1.TabIndex = 4;
-    richTextBox1.Text = "";
+    ConsoleBox.Location = new Point(150, 128);
+    ConsoleBox.Name = "ConsoleBox";
+    ConsoleBox.ReadOnly = true;
+    ConsoleBox.Size = new Size(503, 310);
+    ConsoleBox.TabIndex = 4;
+    ConsoleBox.Text = "";
     // 
     // label2
     // 
@@ -99,7 +109,7 @@ partial class RunnerForm
     InputFilePathCombo.FormattingEnabled = true;
     InputFilePathCombo.Location = new Point(150, 27);
     InputFilePathCombo.Name = "InputFilePathCombo";
-    InputFilePathCombo.Size = new Size(638, 23);
+    InputFilePathCombo.Size = new Size(503, 23);
     InputFilePathCombo.TabIndex = 6;
     // 
     // label3
@@ -124,6 +134,7 @@ partial class RunnerForm
     // 
     CurrentOpBox.Location = new Point(150, 71);
     CurrentOpBox.Name = "CurrentOpBox";
+    CurrentOpBox.ReadOnly = true;
     CurrentOpBox.Size = new Size(158, 23);
     CurrentOpBox.TabIndex = 7;
     // 
@@ -152,17 +163,91 @@ partial class RunnerForm
     StrategyBox.Size = new Size(132, 23);
     StrategyBox.TabIndex = 7;
     // 
+    // InitializeButton
+    // 
+    InitializeButton.Location = new Point(659, 64);
+    InitializeButton.Name = "InitializeButton";
+    InitializeButton.Size = new Size(131, 35);
+    InitializeButton.TabIndex = 8;
+    InitializeButton.Text = "Initialize";
+    InitializeButton.UseVisualStyleBackColor = true;
+    InitializeButton.Click += InitializeButton_Click;
+    // 
+    // LastStatusBox
+    // 
+    LastStatusBox.Location = new Point(342, 71);
+    LastStatusBox.Name = "LastStatusBox";
+    LastStatusBox.ReadOnly = true;
+    LastStatusBox.Size = new Size(289, 23);
+    LastStatusBox.TabIndex = 9;
+    LastStatusBox.TextChanged += LastStatusBox_TextChanged;
+    // 
+    // label7
+    // 
+    label7.AutoSize = true;
+    label7.Location = new Point(342, 53);
+    label7.Name = "label7";
+    label7.Size = new Size(63, 15);
+    label7.TabIndex = 10;
+    label7.Text = "Last Status";
+    // 
+    // CloseButton
+    // 
+    CloseButton.Location = new Point(659, 403);
+    CloseButton.Name = "CloseButton";
+    CloseButton.Size = new Size(131, 35);
+    CloseButton.TabIndex = 11;
+    CloseButton.Text = "Close";
+    CloseButton.UseVisualStyleBackColor = true;
+    CloseButton.Click += CloseButton_Click;
+    // 
+    // BrowseButton
+    // 
+    BrowseButton.Location = new Point(659, 20);
+    BrowseButton.Name = "BrowseButton";
+    BrowseButton.Size = new Size(131, 35);
+    BrowseButton.TabIndex = 8;
+    BrowseButton.Text = "Browse";
+    BrowseButton.UseVisualStyleBackColor = true;
+    BrowseButton.Click += BrowseButton_Click;
+    // 
+    // ResetButton
+    // 
+    ResetButton.Enabled = false;
+    ResetButton.Location = new Point(659, 169);
+    ResetButton.Name = "ResetButton";
+    ResetButton.Size = new Size(131, 35);
+    ResetButton.TabIndex = 12;
+    ResetButton.Text = "Reset";
+    ResetButton.UseVisualStyleBackColor = true;
+    // 
+    // OpenInputFileDialog
+    // 
+    OpenInputFileDialog.AddExtension = false;
+    OpenInputFileDialog.Filter = "All Files|*.*";
+    OpenInputFileDialog.OkRequiresInteraction = true;
+    OpenInputFileDialog.ShowPreview = true;
+    OpenInputFileDialog.Title = "Select Input File";
+    // 
     // RunnerForm
     // 
+    AcceptButton = InitializeButton;
     AutoScaleDimensions = new SizeF(7F, 15F);
     AutoScaleMode = AutoScaleMode.Font;
+    CancelButton = CloseButton;
     ClientSize = new Size(800, 450);
+    Controls.Add(ResetButton);
+    Controls.Add(CloseButton);
+    Controls.Add(label7);
+    Controls.Add(LastStatusBox);
+    Controls.Add(BrowseButton);
+    Controls.Add(InitializeButton);
     Controls.Add(StrategyBox);
     Controls.Add(CurrentOpBox);
     Controls.Add(InputFilePathCombo);
     Controls.Add(label4);
     Controls.Add(label2);
-    Controls.Add(richTextBox1);
+    Controls.Add(ConsoleBox);
     Controls.Add(AdvanceButton);
     Controls.Add(SpecBox);
     Controls.Add(label3);
@@ -170,8 +255,15 @@ partial class RunnerForm
     Controls.Add(label5);
     Controls.Add(label1);
     Controls.Add(OpTreeView);
+    FormBorderStyle = FormBorderStyle.FixedToolWindow;
+    MaximizeBox = false;
+    MinimizeBox = false;
     Name = "RunnerForm";
-    Text = "RunnerForm";
+    ShowInTaskbar = false;
+    SizeGripStyle = SizeGripStyle.Hide;
+    StartPosition = FormStartPosition.CenterParent;
+    Text = "XParser Executor";
+    TopMost = true;
     Load += RunnerForm_Load;
     ResumeLayout(false);
     PerformLayout();
@@ -183,7 +275,7 @@ partial class RunnerForm
   private Label label1;
   private TextBox SpecBox;
   private Button AdvanceButton;
-  private RichTextBox richTextBox1;
+  private RichTextBox ConsoleBox;
   private Label label2;
   private ComboBox InputFilePathCombo;
   private Label label3;
@@ -192,4 +284,11 @@ partial class RunnerForm
   private Label label5;
   private Label label6;
   private TextBox StrategyBox;
+  private Button InitializeButton;
+  private TextBox LastStatusBox;
+  private Label label7;
+  private Button CloseButton;
+  private Button BrowseButton;
+  private Button ResetButton;
+  private OpenFileDialog OpenInputFileDialog;
 }

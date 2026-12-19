@@ -1,17 +1,22 @@
 namespace Parser.Ops.Text;
 
-public class DictionaryOperation (RegexOptions options, bool fullMatchText, RxS? full_match_fail) : Operation
+[OperationElementName("MakeDictionary")]
+public class DictionaryOperation : Operation
 {
-  protected Regex OpRegex => new(RegexList.Combined, options);
-  protected Regex OpRegexFail => full_match_fail is null ? OpRegex : new(full_match_fail, options);
+  public IEnumerable<string> RegexOptions { get; set; } = [];
+
+  private readonly RegexOptions _options;
+  private readonly bool _fullMatchText;
+  private readonly RxS? _full_match_fail;
+
+  protected Regex OpRegex => new(RegexList.Combined, _options);
+  protected Regex OpRegexFail => _full_match_fail is null ? OpRegex : new(_full_match_fail, _options);
   /// <summary>The input key.</summary>
   [OperationAttributeName("input_var")]
-  [AllowNull]
-  public string InputKey { get; set; }
+  public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
   [OperationAttributeName("output_var")]
-  [AllowNull]
-  public string OutputKey { get; set; }
+  public string? OutputKey { get; set; }
   public required RxSCollection RegexList { get; init; } = [];
   protected override void Execute ()
   {
@@ -26,7 +31,7 @@ public class DictionaryOperation (RegexOptions options, bool fullMatchText, RxS?
       foreach (string part in list)
       {
         MatchDataCollection mdds = OpRegex.Matches(part).ToMDDCollection();
-        if (fullMatchText && mdds.Count > 1)
+        if (_fullMatchText && mdds.Count > 1)
         {
           Match m = OpRegexFail.Match(part);
           if (m.Success)
@@ -37,7 +42,7 @@ public class DictionaryOperation (RegexOptions options, bool fullMatchText, RxS?
           result.AddRange(mdds);
         }
       }
-      if (result.Count != list.Count() && fullMatchText)
+      if (result.Count != list.Count() && _fullMatchText)
       {
         Log(MsgClass.Error, $"Not all input strings matched. Expected {list.Count()}, got {result.Count}.", this);
       }

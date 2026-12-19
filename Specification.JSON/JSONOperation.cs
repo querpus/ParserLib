@@ -3,6 +3,8 @@ using System.Linq;
 using Parser.Exceptions;
 using Parser.Nodes;
 
+using static Common.Debug;
+
 namespace Specification.JSON;
 
 public class JSONOperation : Operation
@@ -89,7 +91,7 @@ public class JSONOperation : Operation
       }
       void innerArray (bool initial)
       {
-        Debug.Log(MsgClass.Debug, $"{Index} : Array Entered", this);
+        Log(MsgClass.Debug, $"{Index} : Array Entered", this);
         int start_point = Index;
         int exit_depth = depth;
         int sequence = 0;
@@ -102,7 +104,7 @@ public class JSONOperation : Operation
           if (tContent is "{" or "[")
           {
             ThrowIf(sequence != 0, $"Sequence was not correct, {sequence} needs to be 0.");
-            Debug.Log(MsgClass.Debug, $"{Index} : Opener '{tContent}'", this);
+            Log(MsgClass.Debug, $"{Index} : Opener '{tContent}'", this);
             addContainer(tContent);
             sequence++;
           }
@@ -111,7 +113,7 @@ public class JSONOperation : Operation
             ThrowIf(order.Peek() != tContent, $"Expected to close a {order.Peek()}, but got a {tContent}.");
             ThrowIf(depth != exit_depth, $"Depth was not correct, {depth} needs to be {exit_depth}.");
             ThrowIf(sequence != 1, $"Sequence was not correct, {sequence} needs to be 1.");
-            Debug.Log(MsgClass.Debug, $"{Index} : Closer '{tContent}'", this);
+            Log(MsgClass.Debug, $"{Index} : Closer '{tContent}'", this);
             closeContainer(tContent);
             return;
           }
@@ -119,7 +121,7 @@ public class JSONOperation : Operation
           {
             ThrowIf(sequence != 1, $"Sequence was not correct, {sequence} needs to be 1.");
             ThrowIf(initial, "Only one parent object allowed.");
-            Debug.Log(MsgClass.Debug, $"{Index} : Comma '{tContent}'", this);
+            Log(MsgClass.Debug, $"{Index} : Comma '{tContent}'", this);
             sequence = 0;
             Index++;
           }
@@ -127,26 +129,26 @@ public class JSONOperation : Operation
           {
             // No property keys in an array.
             ThrowIf(true, $"Invalid token '='. Expected {(sequence == 0 ? "value" : $", OR {order.Peek()}")}.");
-            Debug.Log(MsgClass.Debug, $"{Index} : op '{tContent}' [ERROR]", this);
+            Log(MsgClass.Debug, $"{Index} : op '{tContent}' [ERROR]", this);
             sequence = 0;
             Index++;
           }
           else if (tType is "Num" or "Null" or "Str" or "Bool")
           {
             ThrowIf(sequence != 0, $"Sequence was not correct, {sequence} needs to be 0.");
-            Debug.Log(MsgClass.Debug, $"{Index} : primitive '{tType}'", this);
+            Log(MsgClass.Debug, $"{Index} : primitive '{tType}'", this);
             sequence++;
             addValueToAssembly();
           }
           else
           {
-            Debug.Log(MsgClass.Debug, $"{Index} : unknown type '{tContent}'", this);
+            Log(MsgClass.Debug, $"{Index} : unknown type '{tContent}'", this);
           }
         }
       }
       void innerObject ()
       {
-        Debug.Log(MsgClass.Debug, $"{Index} : Object Entered", this);
+        Log(MsgClass.Debug, $"{Index} : Object Entered", this);
         int start_point = Index;
         int exit_depth = depth;
         int sequence = 0;
@@ -160,14 +162,14 @@ public class JSONOperation : Operation
           if (tContent is "{" or "[")
           {
             ThrowIf(sequence != 2, $"Sequence was not correct, {sequence} needs to be 2.");
-            Debug.Log(MsgClass.Debug, $"{Index} : op '{tContent}'", this);
+            Log(MsgClass.Debug, $"{Index} : op '{tContent}'", this);
             addContainer(tContent);
             sequence++;
           }
           else if (tContent is ",")
           {
             ThrowIf(sequence != 3, $"Sequence was not correct, {sequence} needs to be 3.");
-            Debug.Log(MsgClass.Debug, $"{Index} : op '{tContent}'", this);
+            Log(MsgClass.Debug, $"{Index} : op '{tContent}'", this);
             sequence = 0;
             Index++;
           }
@@ -176,34 +178,34 @@ public class JSONOperation : Operation
             ThrowIf(order.Peek() != tContent, $"Expected to close a {order.Peek()}, but got a {tContent}.");
             ThrowIf(depth != exit_depth, $"Depth was not correct, {depth} needs to be {exit_depth}.");
             ThrowIf(sequence != 3, $"Sequence was not correct, {sequence} needs to be 3.");
-            Debug.Log(MsgClass.Debug, $"{Index} : op '{tContent}'", this);
+            Log(MsgClass.Debug, $"{Index} : op '{tContent}'", this);
             closeContainer(tContent);
             return;
           }
           else if (tContent is "=" or ":")
           {
             ThrowIf(sequence != 1, $"Sequence was not correct, {sequence} needs to be 1.");
-            Debug.Log(MsgClass.Debug, $"{Index} : op '{tContent}'", this);
+            Log(MsgClass.Debug, $"{Index} : op '{tContent}'", this);
             sequence++;
             Index++;
           }
           else if (tType is "Num" or "Null" or "Bool")
           {
             ThrowIf(sequence != 2, $"Sequence was not correct, {sequence} needs to be 2.");
-            Debug.Log(MsgClass.Debug, $"{Index} : primitive '{tType}'", this);
+            Log(MsgClass.Debug, $"{Index} : primitive '{tType}'", this);
             sequence++;
             addValueToAssembly();
           }
           else if (tType is "Str")
           {
             ThrowIf(sequence is not 0 and not 2, $"Sequence was not correct, {sequence} needs to be 0 or 2.");
-            Debug.Log(MsgClass.Debug, $"{Index} : primitive '{tType}'", this);
+            Log(MsgClass.Debug, $"{Index} : primitive '{tType}'", this);
             sequence++;
             addValueToAssembly();
           }
           else
           {
-            Debug.Log(MsgClass.Debug, $"{Index} : unknown type '{tContent}'", this);
+            Log(MsgClass.Debug, $"{Index} : unknown type '{tContent}'", this);
             return;
           }
         }
@@ -215,7 +217,7 @@ public class JSONOperation : Operation
       }
       catch (Exception e)
       {
-        Debug.LogException(e);
+        Log(MsgClass.Error, e.Message, this);
         throw new OperationException("JSON Operation Failed", e);
       }
 

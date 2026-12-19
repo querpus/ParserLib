@@ -3,12 +3,10 @@ namespace Parser.Ops.Text;
 [OperationElementName("Trim")]
 public class TrimOperation : Operation
 {
-  [AllowNull]
   [OperationAttributeName("input_var")]
-  public string InputKey { get; set; }
-  [AllowNull]
+  public string? InputKey { get; set; }
   [OperationAttributeName("output_var")]
-  public string OutputKey { get; set; }
+  public string? OutputKey { get; set; }
   protected override void Execute ()
   {
     Status = OpStatus.Pass;

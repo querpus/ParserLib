@@ -4,22 +4,6 @@ using static Parser.OpStatus;
 
 namespace Parser;
 
-public class ParserEventArgs : EventArgs
-{
-  public int OpIndex { get; set; }
-  public int NextOpIndex { get; set; }
-  public IOperation? CurrentOperation { get; set; }
-  public OperationStrategy? CurrentStrategy { get; set; }
-  public DataStore? CurrentData { get; set; }
-}
-
-public class DataEventArgs : EventArgs
-{
-  public string? Key { get; set; }
-  public object? Data { get; set; }
-  public bool IsCursorUpdate { get; set; }
-}
-
 /// <summary>A parser the takes a file's content and turns it into tokens or objects.</summary>
 public sealed class XParser
 {
@@ -250,12 +234,12 @@ public sealed class XParser
   }
   /// <summary>Performs the operation indicated by <see cref="OpIndex"/> and advances to the next operation.</summary>
   /// <returns>The <see cref="OpStatus"/> representing the result.</returns>
-  private OpStatus PerformOperation ()
+  private OpStatus PerformOperation (bool advance = true)
   {
     if (CurrentOp.SkipOperation)
     {
       Log(MsgClass.Warning, "Skip Operation Encountered", this);
-      AdvanceOperation();
+      if (advance) AdvanceOperation();
       return Skipped;
     }
 
@@ -303,7 +287,7 @@ public sealed class XParser
     if (result is EndCommand || result.IsFail)
       NextOpIndex = -1;
 
-    AdvanceOperation();
+    if (advance) AdvanceOperation();
     return result;
   }
   #endregion
@@ -355,6 +339,15 @@ public sealed class XParser
     NextOpIndex = index;
     NextOpIndexChanged?.Invoke(this, GetEventData());
   }
+  public OpStatus ParseOneStep ()
+  {
+    if (NextOpIndex != DNE)
+      return PerformOperation(false);
+    else
+      return EndCommand;
+  }
+
+  public void AdvanceOpIndex () => AdvanceOperation();
 
   /// <summary>Assigns the input to the parser.</summary>
   /// <typeparam name="TData">The type of input. Can be a <see langword="string"/> or a <see langword="byte"/> array.</typeparam>

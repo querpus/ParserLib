@@ -115,6 +115,7 @@ partial class OperationForm
     // SkipCheck
     // 
     SkipCheck.AutoSize = true;
+    SkipCheck.Enabled = false;
     SkipCheck.Location = new Point(6, 129);
     SkipCheck.Name = "SkipCheck";
     SkipCheck.Size = new Size(104, 19);
@@ -125,6 +126,7 @@ partial class OperationForm
     // ContinueCheck
     // 
     ContinueCheck.AutoSize = true;
+    ContinueCheck.Enabled = false;
     ContinueCheck.Location = new Point(6, 104);
     ContinueCheck.Name = "ContinueCheck";
     ContinueCheck.Size = new Size(113, 19);
@@ -147,6 +149,7 @@ partial class OperationForm
     XMLOpBox.Margin = new Padding(3, 2, 3, 2);
     XMLOpBox.Multiline = true;
     XMLOpBox.Name = "XMLOpBox";
+    XMLOpBox.ReadOnly = true;
     XMLOpBox.Size = new Size(322, 67);
     XMLOpBox.TabIndex = 5;
     // 
@@ -174,9 +177,9 @@ partial class OperationForm
     OpParamLabel1.AutoSize = true;
     OpParamLabel1.Location = new Point(44, 28);
     OpParamLabel1.Name = "OpParamLabel1";
-    OpParamLabel1.Size = new Size(57, 15);
+    OpParamLabel1.Size = new Size(91, 15);
     OpParamLabel1.TabIndex = 2;
-    OpParamLabel1.Text = "Input Key";
+    OpParamLabel1.Text = "OpParamLabel1";
     OpParamLabel1.Visible = false;
     // 
     // OpParamBox5
@@ -234,9 +237,9 @@ partial class OperationForm
     OpParamLabel5.AutoSize = true;
     OpParamLabel5.Location = new Point(44, 199);
     OpParamLabel5.Name = "OpParamLabel5";
-    OpParamLabel5.Size = new Size(57, 15);
+    OpParamLabel5.Size = new Size(91, 15);
     OpParamLabel5.TabIndex = 2;
-    OpParamLabel5.Text = "Input Key";
+    OpParamLabel5.Text = "OpParamLabel5";
     OpParamLabel5.Visible = false;
     // 
     // OpParamLabel4
@@ -244,9 +247,9 @@ partial class OperationForm
     OpParamLabel4.AutoSize = true;
     OpParamLabel4.Location = new Point(44, 158);
     OpParamLabel4.Name = "OpParamLabel4";
-    OpParamLabel4.Size = new Size(57, 15);
+    OpParamLabel4.Size = new Size(91, 15);
     OpParamLabel4.TabIndex = 2;
-    OpParamLabel4.Text = "Input Key";
+    OpParamLabel4.Text = "OpParamLabel4";
     OpParamLabel4.Visible = false;
     // 
     // OpParamLabel2
@@ -254,9 +257,9 @@ partial class OperationForm
     OpParamLabel2.AutoSize = true;
     OpParamLabel2.Location = new Point(44, 72);
     OpParamLabel2.Name = "OpParamLabel2";
-    OpParamLabel2.Size = new Size(57, 15);
+    OpParamLabel2.Size = new Size(91, 15);
     OpParamLabel2.TabIndex = 2;
-    OpParamLabel2.Text = "Input Key";
+    OpParamLabel2.Text = "OpParamLabel2";
     OpParamLabel2.Visible = false;
     // 
     // OpParamLabel3
@@ -264,9 +267,9 @@ partial class OperationForm
     OpParamLabel3.AutoSize = true;
     OpParamLabel3.Location = new Point(44, 116);
     OpParamLabel3.Name = "OpParamLabel3";
-    OpParamLabel3.Size = new Size(57, 15);
+    OpParamLabel3.Size = new Size(91, 15);
     OpParamLabel3.TabIndex = 2;
-    OpParamLabel3.Text = "Input Key";
+    OpParamLabel3.Text = "OpParamLabel3";
     OpParamLabel3.Visible = false;
     // 
     // OpTypeBox
