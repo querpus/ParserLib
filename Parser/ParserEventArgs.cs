@@ -7,4 +7,5 @@ public class ParserEventArgs : EventArgs
   public IOperation? CurrentOperation { get; set; }
   public OperationStrategy? CurrentStrategy { get; set; }
   public DataStore? CurrentData { get; set; }
+  public OpStatus LastStatus { get; set; }
 }

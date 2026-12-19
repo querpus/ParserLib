@@ -100,6 +100,7 @@ public partial class RunnerForm : Form
   private void TreeViewUpdate (object? sender, ParserEventArgs e)
   {
     OpTreeView.Nodes[e.OpIndex].BackColor = Color.Aqua;
+    OpTreeView.Nodes[e.OpIndex].ImageKey = "StatusOk";
     OpTreeView.Nodes[e.NextOpIndex].BackColor = Color.Green;
     Application.DoEvents();
   }

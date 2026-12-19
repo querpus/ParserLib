@@ -28,6 +28,8 @@ partial class RunnerForm
   /// </summary>
   private void InitializeComponent ()
   {
+    components = new Container();
+    ComponentResourceManager resources = new ComponentResourceManager(typeof(RunnerForm));
     OpTreeView = new TreeView();
     label1 = new Label();
     SpecBox = new TextBox();
@@ -48,12 +50,16 @@ partial class RunnerForm
     BrowseButton = new Button();
     ResetButton = new Button();
     OpenInputFileDialog = new OpenFileDialog();
+    TreeViewImageList = new ImageList(components);
     SuspendLayout();
     // 
     // OpTreeView
     // 
+    OpTreeView.ImageIndex = 1;
+    OpTreeView.ImageList = TreeViewImageList;
     OpTreeView.Location = new Point(12, 128);
     OpTreeView.Name = "OpTreeView";
+    OpTreeView.SelectedImageIndex = 0;
     OpTreeView.Size = new Size(132, 310);
     OpTreeView.TabIndex = 0;
     // 
@@ -229,6 +235,16 @@ partial class RunnerForm
     OpenInputFileDialog.ShowPreview = true;
     OpenInputFileDialog.Title = "Select Input File";
     // 
+    // TreeViewImageList
+    // 
+    TreeViewImageList.ColorDepth = ColorDepth.Depth32Bit;
+    TreeViewImageList.ImageStream = (ImageListStreamer) resources.GetObject("TreeViewImageList.ImageStream");
+    TreeViewImageList.TransparentColor = Color.Transparent;
+    TreeViewImageList.Images.SetKeyName(0, "StatusCriticalError.ico");
+    TreeViewImageList.Images.SetKeyName(1, "StatusHelp.ico");
+    TreeViewImageList.Images.SetKeyName(2, "StatusInformation.ico");
+    TreeViewImageList.Images.SetKeyName(3, "StatusOK.ico");
+    // 
     // RunnerForm
     // 
     AcceptButton = InitializeButton;
@@ -291,4 +307,5 @@ partial class RunnerForm
   private Button BrowseButton;
   private Button ResetButton;
   private OpenFileDialog OpenInputFileDialog;
+  private ImageList TreeViewImageList;
 }

@@ -19,7 +19,8 @@ public sealed class XParser
     CurrentOperation = CurrentOp,
     CurrentStrategy = CurrentStrategy,
     NextOpIndex = NextOpIndex,
-    OpIndex = OpIndex
+    OpIndex = OpIndex,
+    LastStatus = _last_status
   };
 
   private record struct State (int Index, int NextIndex, OperationStrategy Strategy, ReadOnlyCollection<IOperation> ParsedOperations, Collection<Action<XParser>> Actions, ReadOnlyDictionary<string, int> Labels)
@@ -174,7 +175,7 @@ public sealed class XParser
   }
   #endregion
   #region Private Methods
-
+  private OpStatus _last_status = AtStart;
   private void DataHasBeenWritten (object? sender, DataEventArgs args) => DataWritten?.Invoke(Data, args);
   private void InitializeData<T> (T data)
   {
@@ -288,7 +289,7 @@ public sealed class XParser
       NextOpIndex = -1;
 
     if (advance) AdvanceOperation();
-    return result;
+    return _last_status = result;
   }
   #endregion
   /// <summary>Initializes the data and begins parsing.</summary>
