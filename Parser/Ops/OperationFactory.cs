@@ -1,8 +1,82 @@
 using System.Xml.Linq;
 
 using Parser.Condition;
+using Parser.Ops.Text;
 
 namespace Parser.Ops;
+
+public static class OperationSerializer
+{
+  private static Library? _libRef;
+  public static string? Serialize (IOperation operation)
+  {
+    _libRef ??= Library.InitializeLibrary();
+
+    Type opType = operation.GetType();
+
+    OperationMetadata? om = _libRef.LookupOperation(opType);
+
+    if (om is null)
+      return null;
+
+    string result = "<" + om.ElementName;
+
+    foreach (var kvp in om.Attributes)
+    {
+      PropertyInfo prop = kvp.Value;
+      object? cur_value = prop.GetValue(operation);
+      string attr_name = kvp.Key;
+      string? attr_value = cur_value switch
+      {
+        null => null,
+        string s => s,
+        int i => i.ToString(CIIC),
+        decimal d => d.ToString(CIIC),
+        ISerializable serializable => serializable.Serialize(),
+        bool b => b.ToString(),
+        IEnumerable<string> string_list => string_list.TextJoin(" "),
+        _ => cur_value.ToString()
+      };
+
+      if (attr_value is null)
+      {
+        continue;
+      }
+
+      result += " " + attr_name + "='" + attr_value + "'";
+
+    }
+
+    Collection<string> internal_content = [];
+
+    if (om.PropertyList is PropertyInfo prop_prop)
+    {
+      object? values = prop_prop.GetValue(operation);
+
+      if (values is IEnumerable<ContentProperty> cps)
+      {
+        foreach (ContentProperty cp in cps)
+        {
+          internal_content.Add(cp.Serialize());
+        }
+      }
+    }
+
+    if (internal_content.IsEmpty)
+    {
+      result += "/>";
+    }
+    else
+    {
+      result += ">\n  ";
+      result += internal_content.TextJoin("\n  ");
+      result += "\n";
+      result += "</" + om.ElementName + ">";
+    }
+
+    return result;
+  }
+}
 
 public static class OperationFactory
 {
@@ -23,7 +97,7 @@ public static class OperationFactory
   }
   private static SwitchCaseItem GetCase (XElement? parent = null) => new()
   {
-    Value = parent?.Attribute(NS + "value")?.Value,
+    Value = parent?.Attribute("value")?.Value,
     Operations = GetOps(parent)
   };
   private static SwitchCaseItem? GetDefault (XElement? parent = null)
@@ -135,62 +209,118 @@ public static class OperationFactory
       //This allows for multiple if blocks in a row without else if/else sections.
       IfDictionary[IfDepth] = null;
 
-      Type? optype = Library.Instance.LookupOperation(lname);
+      OperationMetadata? optype = Library.Instance.LookupOperation(lname);
 
       if (optype is not null)
       {
-        if (Activator.CreateInstance(optype) is not IOperation op)
+        if (Activator.CreateInstance(optype.OperationType) is not IOperation op)
           throw Err.ThrowBadDef($"Operation {lname} could not be created.");
 
-        foreach (PropertyInfo prop in optype.GetProperties())
+        foreach (XAttribute attr in element.Attributes())
         {
-          OperationAttributeNameAttribute? attr_name_attr = prop.GetCustomAttribute<OperationAttributeNameAttribute>(true);
-          OperationListPropertiesAttribute? attr_list_comp = prop.GetCustomAttribute<OperationListPropertiesAttribute>(true);
-          string parent = prop.DeclaringType?.Name ?? "<null>";
-
-          if (prop.CanWrite && attr_name_attr is not null)
+          if (optype.Attributes.TryGetValue(attr.Name.LocalName, out var prop))
           {
-            string attr_name = attr_name_attr.AttributeName;
-            string? attr_value = GetA(attr_name, element);
+            var attr_value = attr.Value;
 
-            if (attr_value is not null)
+            if (prop.PropertyType == typeof(int))
             {
-              if (prop.PropertyType == typeof(int))
-              {
-                int? converted_value = attr_value.ToInt() ?? throw Err.ThrowBadDef($"Invalid value for property<{prop.PropertyType.Name}> {prop.Name}: {attr_value}");
-                prop.SetValue(op, converted_value);
-              }
-              else if (prop.PropertyType == typeof(bool))
-              {
-                bool? converted_value = attr_value.ToBool() ?? throw Err.ThrowBadDef($"Invalid value for property<bool> {prop.Name}: {attr_value}");
-                prop.SetValue(op, converted_value);
-              }
-              else
-              {
-                prop.SetValue(op, attr_value);
-              }
+              int? converted_value = attr_value.ToInt() ?? throw Err.ThrowBadDef($"Invalid value for property<int> {prop.Name}: {attr_value}");
+              prop.SetValue(op, converted_value);
             }
-          }
-          else if (attr_name_attr is not null && !prop.CanWrite)
-          {
-            Log(MsgClass.Warning, $"Property in {parent}: '{prop.Name}' is not able to be written to, but is marked to be assigned.", "OperationFactory");
-          }
-          else if (attr_list_comp is not null)
-          {
-            var list = prop.GetValue(op);
-
-            if (list is IList<ContentProperty> props)
+            else if (prop.PropertyType == typeof(bool))
             {
-              props.AddRange(GetPropertyList());
+              bool? converted_value = attr_value.ToBool() ?? throw Err.ThrowBadDef($"Invalid value for property<bool> {prop.Name}: {attr_value}");
+              prop.SetValue(op, converted_value);
+            }
+            else if (prop.PropertyType == typeof(decimal))
+            {
+              decimal? converted_value = attr_value.ToDecimal() ?? throw Err.ThrowBadDef($"Invalid value for property<decimal> {prop.Name}: {attr_value}");
+              prop.SetValue(op, converted_value);
+            }
+            else
+            {
+              prop.SetValue(op, attr_value);
             }
           }
         }
+        var loaded_props = GetPropertyList(element);
+
+        if (loaded_props.Count > 0 && optype.PropertyList is not null)
+        {
+          var list = optype.PropertyList.GetValue(op);
+
+          if (list is IList<ContentProperty> props)
+          {
+            props.AddRange(loaded_props);
+          }
+          else if (optype.PropertyList.CanWrite && optype.PropertyList.PropertyType.IsAssignableFrom(typeof(Collection<ContentProperty>)))
+          {
+            optype.PropertyList.SetValue(op, loaded_props);
+          }
+        }
+
+        //else if (optype.PropertyList is not null && GetElems("Property", element).IsNotEmpty)
+        //{
+        //  var list = optype.PropertyList.GetValue(op);
+
+        //  if (list is IList<ContentProperty> props)
+        //  {
+        //    props.AddRange(GetPropertyList());
+        //  }
+        //  else if (optype.PropertyList.CanWrite && optype.PropertyList.PropertyType.IsAssignableFrom(typeof(Collection<ContentProperty>)))
+        //  {
+        //    optype.PropertyList.SetValue(op, new Collection<ContentProperty>(GetPropertyList(element)));
+        //  }
+        //}
+        //OperationAttributeNameAttribute? attr_name_attr = prop.GetCustomAttribute<OperationAttributeNameAttribute>(true);
+        //OperationListPropertiesAttribute? attr_list_comp = prop.GetCustomAttribute<OperationListPropertiesAttribute>(true);
+        //  string parent = prop.DeclaringType?.Name ?? "<null>";
+
+        //  if (prop.CanWrite && attr_name_attr is not null)
+        //  {
+        //    string attr_name = attr_name_attr.AttributeName;
+        //    string? attr_value = GetA(attr_name, element);
+
+        //    if (attr_value is not null)
+        //    {
+        //      if (prop.PropertyType == typeof(int))
+        //      {
+        //        int? converted_value = attr_value.ToInt() ?? throw Err.ThrowBadDef($"Invalid value for property<{prop.PropertyType.Name}> {prop.Name}: {attr_value}");
+        //        prop.SetValue(op, converted_value);
+        //      }
+        //      else if (prop.PropertyType == typeof(bool))
+        //      {
+        //        bool? converted_value = attr_value.ToBool() ?? throw Err.ThrowBadDef($"Invalid value for property<bool> {prop.Name}: {attr_value}");
+        //        prop.SetValue(op, converted_value);
+        //      }
+        //      else
+        //      {
+        //        prop.SetValue(op, attr_value);
+        //      }
+        //    }
+        //  }
+        //  else if (attr_name_attr is not null && !prop.CanWrite)
+        //  {
+        //    Log(MsgClass.Warning, $"Property in {parent}: '{prop.Name}' is not able to be written to, but is marked to be assigned.", "OperationFactory");
+        //  }
+        //  else if (attr_list_comp is not null)
+        //  {
+        //    var list = prop.GetValue(op);
+
+        //    if (list is IList<ContentProperty> props)
+        //    {
+        //      props.AddRange(GetPropertyList(element));
+        //    }
+        //  }
+        //}
 
         if (op is
           ForCountOperation or
           ForEachOperation or
           ReadDataOperation or
           IfOperation or
+          OperationSwitch or
+          ExternalOperation<dynamic, object> or
           WhileOperation
         )
         {
@@ -324,7 +454,7 @@ public static class OperationFactory
         //  Type = type,
         //  Parameters = GetPropertyList(element)
         //},
-        "Print" => new DebugPrintKeyOperation { InputKey = check_var },
+        //"Print" => new DebugPrintKeyOperation { InputKey = check_var },
         // TODO: Replace with expression evaluation system that can handle
         // more than just basic math operations. It is built.
         //"Divide" => new DivideOperation

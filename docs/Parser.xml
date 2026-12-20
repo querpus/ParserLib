@@ -346,12 +346,18 @@
         <member name="M:Parser.OpStatusExtensions.get_IsPass(Parser.OpStatus)">
             <inheritdoc cref="P:Parser.OpStatusExtensions.&lt;G&gt;$F6DF33A3E7BC049BA485872BF96B2A4E.IsPass"/>
         </member>
+        <member name="M:Parser.OpStatusExtensions.get_IsEnd(Parser.OpStatus)">
+            <inheritdoc cref="P:Parser.OpStatusExtensions.&lt;G&gt;$F6DF33A3E7BC049BA485872BF96B2A4E.IsEnd"/>
+        </member>
         <member name="P:Parser.OpStatusExtensions.&lt;G&gt;$F6DF33A3E7BC049BA485872BF96B2A4E.IsFail">
             <summary>Checks a status for failure.</summary>
             <returns><see langword="true"/> if the status was a failure code, <see langword="false"/> otherwise.</returns>
         </member>
         <member name="P:Parser.OpStatusExtensions.&lt;G&gt;$F6DF33A3E7BC049BA485872BF96B2A4E.IsPass">
             <summary>Checks a status for success.</summary>
+        </member>
+        <member name="P:Parser.OpStatusExtensions.&lt;G&gt;$F6DF33A3E7BC049BA485872BF96B2A4E.IsEnd">
+            <summary>Checks a status for an end condition.</summary>
         </member>
         <member name="P:Parser.Ops.AddItemOperation.Parameters">
             <summary>A dictionary of property names and data keys to pull their value from.</summary>

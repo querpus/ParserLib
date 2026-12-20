@@ -95,13 +95,30 @@ public partial class RunnerForm : Form
     AdvanceButton.Enabled = true;
     InitializeButton.Enabled = false;
     AcceptButton = AdvanceButton;
+
+    OpTreeView.Nodes[0].BackColor = Color.Green;
+    OpTreeView.Nodes[0].BackColor = Color.Green;
+  }
+
+  private void SetNodeStatus (int index, OpStatus status, Color backcolor)
+  {
+    OpTreeView.Nodes[index].BackColor = backcolor;
+    OpTreeView.Nodes[index].StateImageKey = status switch
+    {
+      _ when index == Parser.NextOpIndex => "Next",
+      OpStatus.AtStart => "Unknown",
+      OpStatus.Error => "Error",
+      OpStatus.Skipped => "Info",
+      _ when status.IsEnd => "End",
+      _ when status.IsFail => "Error",
+      _ => "Pass",
+    };
   }
 
   private void TreeViewUpdate (object? sender, ParserEventArgs e)
   {
-    OpTreeView.Nodes[e.OpIndex].BackColor = Color.Aqua;
-    OpTreeView.Nodes[e.OpIndex].ImageKey = "StatusOk";
-    OpTreeView.Nodes[e.NextOpIndex].BackColor = Color.Green;
+    SetNodeStatus(e.OpIndex, e.LastStatus, Color.Green);
+    SetNodeStatus(e.NextOpIndex, OpStatus.AtStart, Color.Yellow);
     Application.DoEvents();
   }
 
@@ -115,7 +132,11 @@ public partial class RunnerForm : Form
       _ => Color.LightGray
     };
 
-  private void CloseButton_Click (object sender, EventArgs e) => Common.Debug.ResetStreamOut();
+  private void CloseButton_Click (object sender, EventArgs e)
+  {
+    Common.Debug.ResetStreamOut();
+    Close();
+  }
 
   private void BrowseButton_Click (object sender, EventArgs e)
   {
@@ -125,5 +146,14 @@ public partial class RunnerForm : Form
     {
       InputFilePathCombo.Text = OpenInputFileDialog.FileName;
     }
+  }
+
+  private void ResetButton_Click (object sender, EventArgs e)
+  {
+    OpTreeView.Nodes.Foreach(node => (node as TreeNode)!.StateImageKey = "Unknown");
+    AdvanceButton.Enabled = false;
+    ResetButton.Enabled = false;
+    InitializeButton.Enabled = true;
+    AcceptButton = InitializeButton;
   }
 }

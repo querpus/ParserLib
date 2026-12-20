@@ -31,6 +31,7 @@ partial class RunnerForm
     components = new Container();
     ComponentResourceManager resources = new ComponentResourceManager(typeof(RunnerForm));
     OpTreeView = new TreeView();
+    TreeViewImageList = new ImageList(components);
     label1 = new Label();
     SpecBox = new TextBox();
     AdvanceButton = new Button();
@@ -50,18 +51,27 @@ partial class RunnerForm
     BrowseButton = new Button();
     ResetButton = new Button();
     OpenInputFileDialog = new OpenFileDialog();
-    TreeViewImageList = new ImageList(components);
     SuspendLayout();
     // 
     // OpTreeView
     // 
-    OpTreeView.ImageIndex = 1;
-    OpTreeView.ImageList = TreeViewImageList;
     OpTreeView.Location = new Point(12, 128);
     OpTreeView.Name = "OpTreeView";
-    OpTreeView.SelectedImageIndex = 0;
     OpTreeView.Size = new Size(132, 310);
+    OpTreeView.StateImageList = TreeViewImageList;
     OpTreeView.TabIndex = 0;
+    // 
+    // TreeViewImageList
+    // 
+    TreeViewImageList.ColorDepth = ColorDepth.Depth32Bit;
+    TreeViewImageList.ImageStream = (ImageListStreamer) resources.GetObject("TreeViewImageList.ImageStream");
+    TreeViewImageList.TransparentColor = Color.Transparent;
+    TreeViewImageList.Images.SetKeyName(0, "Error");
+    TreeViewImageList.Images.SetKeyName(1, "Unknown");
+    TreeViewImageList.Images.SetKeyName(2, "Info");
+    TreeViewImageList.Images.SetKeyName(3, "Pass");
+    TreeViewImageList.Images.SetKeyName(4, "End");
+    TreeViewImageList.Images.SetKeyName(5, "Next");
     // 
     // label1
     // 
@@ -226,6 +236,7 @@ partial class RunnerForm
     ResetButton.TabIndex = 12;
     ResetButton.Text = "Reset";
     ResetButton.UseVisualStyleBackColor = true;
+    ResetButton.Click += ResetButton_Click;
     // 
     // OpenInputFileDialog
     // 
@@ -234,16 +245,6 @@ partial class RunnerForm
     OpenInputFileDialog.OkRequiresInteraction = true;
     OpenInputFileDialog.ShowPreview = true;
     OpenInputFileDialog.Title = "Select Input File";
-    // 
-    // TreeViewImageList
-    // 
-    TreeViewImageList.ColorDepth = ColorDepth.Depth32Bit;
-    TreeViewImageList.ImageStream = (ImageListStreamer) resources.GetObject("TreeViewImageList.ImageStream");
-    TreeViewImageList.TransparentColor = Color.Transparent;
-    TreeViewImageList.Images.SetKeyName(0, "StatusCriticalError.ico");
-    TreeViewImageList.Images.SetKeyName(1, "StatusHelp.ico");
-    TreeViewImageList.Images.SetKeyName(2, "StatusInformation.ico");
-    TreeViewImageList.Images.SetKeyName(3, "StatusOK.ico");
     // 
     // RunnerForm
     // 

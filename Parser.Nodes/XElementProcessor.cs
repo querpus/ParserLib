@@ -1,6 +1,7 @@
 #pragma warning disable CA1710 // Identifiers should have correct suffix
 #pragma warning disable format // Formatting
 
+using System.Diagnostics;
 using System.Xml.Linq;
 
 namespace Parser.Nodes;
@@ -15,11 +16,11 @@ public class XElementProcessor : INodeProcessor
 
   public void Process ()
   {
-    var start_time = DateTime.Now;
+    Stopwatch timer = new();
+    timer.Start();
     Context = new() { SingleRoot = true, Root = GetNodes(Input) };
-    var end_time = DateTime.Now;
-    TimeSpan duration = end_time - start_time;
-    Log(MsgClass.Debug, $"XElement Processing Complete: processed in {duration}.", this);
+    timer.Stop();
+    Log(MsgClass.Debug, $"XElement Processing Complete: processed in {timer.Elapsed}.", this);
   }
 
   private static XMLElementNode GetNodes (XElement element)

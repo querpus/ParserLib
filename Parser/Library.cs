@@ -1,13 +1,24 @@
 #pragma warning disable CA1710 // Rename Parser.Library to end in either 'Dictionary' or 'Collection'
 
+using System.Diagnostics;
+
 using Parser.Inference;
 
 namespace Parser;
 
+public sealed class OperationMetadata
+{
+  public required string ElementName { get; init; }
+  public required Type OperationType { get; init; }
+  public IDictionary<string, PropertyInfo> Attributes { get; init; } = new Dictionary<string, PropertyInfo>();
+  public PropertyInfo? PropertyList { get; set; }
+}
+
 public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IReadOnlyCollection<Spec>
 {
   private readonly Dictionary<string, Spec> _specs = [];
-  private readonly Dictionary<string, Type> _operations = [];
+  private readonly Dictionary<string, OperationMetadata> _operations = [];
+  private readonly Dictionary<Type, OperationMetadata> _operations_by_type = [];
   /// <summary>The singleton instance of this object.</summary>
   private Dictionary<string, ReadOnlyCollection<InferenceNode>> SpecInferences =>
     [.. _specs.Select(
@@ -19,9 +30,11 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
     Add(DefaultSpec.TextByLines.Name, DefaultSpec.TextByLines);
     Add(DefaultSpec.Unknown.Name, DefaultSpec.Unknown);
   }
+  public TimeSpan InitTime { get; private set; }
   public Spec this[string key] { get => _specs[key.ToLower(CIIC)]; set => _specs[key.ToLower(CIIC)] = value; }
   public Spec? Lookup (string? name) => name is not null && TryGetValue(name, out Spec? spec) ? spec : null;
-  public Type? LookupOperation (string? name) => name is not null && _operations.TryGetValue(name, out Type? optype) ? optype : null;
+  public OperationMetadata? LookupOperation (Type? type) => type is not null ? _operations_by_type.GetValueOrDefault(type) : null;
+  public OperationMetadata? LookupOperation (string? name) => name is not null ? _operations.GetValueOrDefault(name) : null;
   public Spec LookupOrDefault (string? name)
   {
     if (name is null)
@@ -51,6 +64,8 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
     if (Loaded)
       return Instance;
 
+    Stopwatch timer = Stopwatch.StartNew();
+
     Instance = new();
 
     foreach (string file in Directory.GetFiles(Environment.CurrentDirectory, "*.dll"))
@@ -72,21 +87,40 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
       if (assembly.GetName().Name?.StartsWithAny(SCO, "System", "Microsoft", "Common") ?? false)
         continue;
 
-      foreach (Type type in assembly.GetTypes().Where(t => t.IsPublic))
+      foreach (Type type in assembly.GetTypes().Where(t => (t.IsPublic || t.IsNestedPublic) && t.IsClass && t.GetCustomAttributes().IsNotEmpty))
       {
-        if (type.GetCustomAttribute<OperationElementNameAttribute>() is { } attr)
+        if (type.GetCustomAttribute<OperationElementNameAttribute>(false) is { } attr)
         {
-          Instance._operations.Add(attr.ElementName, type);
+          OperationMetadata om = new() { ElementName = attr.ElementName, OperationType = type };
+          Instance._operations.Add(attr.ElementName, om);
+          Instance._operations_by_type.Add(type, om);
+
+          foreach (var pinfo in type.GetProperties().Where(pi => pi.GetCustomAttributes<OperationAttributeNameAttribute>(true).IsNotEmpty))
+          {
+            string? attrname = pinfo.GetCustomAttributes<OperationAttributeNameAttribute>(true).SingleOrDefault()?.AttributeName;
+            if (attrname is null)
+              continue;
+            om.Attributes.Add(attrname, pinfo);
+          }
+
+          var prop_list = type.GetProperties().Where(pi => pi.GetCustomAttributes<OperationListPropertiesAttribute>(true).IsNotEmpty);
+          om.PropertyList = prop_list.SingleOrDefault();
+
+          //An IOperation can't be a Spec, and should not contain them.
+          continue;
         }
 
-        foreach (PropertyInfo prop in type.GetProperties())
+        if (type.IsAbstract && type.IsSealed && type.GetCustomAttribute<DefinitionExportAttribute>(false) is not null)
         {
-          if (prop.PropertyType == typeof(Spec) &&
-              prop.GetCustomAttribute<DefinitionExportAttribute>() is not null)
+          foreach (PropertyInfo prop in type.GetProperties(BindingFlags.Public | BindingFlags.Static))
           {
-            Spec? spec = prop.GetValue(null) as Spec;
-            spec.ThrowIfNull();
-            Instance._specs[spec.Name.ToLower(CIIC)] = spec;
+            if (prop.PropertyType == typeof(Spec) &&
+                prop.GetCustomAttribute<DefinitionExportAttribute>() is not null)
+            {
+              Spec? spec = prop.GetValue(null) as Spec;
+              spec.ThrowIfNull();
+              Instance._specs[spec.Name.ToLower(CIIC)] = spec;
+            }
           }
         }
       }
@@ -103,6 +137,11 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
 
     Log(MsgClass.BlueInfo, $"{Instance._specs.Count} Specs Loaded.", nameof(Library));
     Loaded = true;
+
+    timer.Stop();
+
+    Instance.InitTime = timer.Elapsed;
+
     return Instance;
   }
   /// <summary>Provides the <see cref="Spec"/> for the provided file path.</summary>
@@ -152,11 +191,15 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
       NewLine();
     }
 
-    foreach (KeyValuePair<string, Type> iop in _operations)
+    foreach (KeyValuePair<string, OperationMetadata> iop in _operations)
     {
       LogPart(MsgClass.GreenInfo, "  Operation");
       LogPart(MsgClass.BlueInfo, " { ");
-      LogPart(MsgClass.BlueValue, $"Type: {iop.Value.Name}");
+      LogPart(MsgClass.BlueValue, $"Type: {iop.Value.OperationType}");
+      LogPart(MsgClass.BlueInfo, ", ");
+      LogPart(MsgClass.BlueValue, $"Attribute Count: {iop.Value.Attributes.Count}");
+      LogPart(MsgClass.BlueInfo, ", ");
+      LogPart(MsgClass.BlueValue, $"PropList: {iop.Value.PropertyList?.Name ?? "None"}");
       LogPart(MsgClass.BlueInfo, ", ");
       LogPart(MsgClass.BlueValue, $"ElementName: {iop.Key}");
       LogPart(MsgClass.BlueInfo, " } ");

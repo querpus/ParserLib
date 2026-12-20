@@ -11,6 +11,7 @@ public sealed class XParser
   public event EventHandler<ParserEventArgs>? ParserPassed;
   public event EventHandler<ParserEventArgs>? ParserFailed;
   public event EventHandler<DataEventArgs>? DataWritten;
+  public event EventHandler<EventArgs>? OperationInterrupt;
   public event EventHandler<ParserEventArgs>? NextOpIndexChanged;
 
   private ParserEventArgs GetEventData () => new()
@@ -37,7 +38,7 @@ public sealed class XParser
     public static readonly State Empty = new()
     {
       Index = 0,
-      NextIndex = 0,
+      NextIndex = 1,
       Strategy = [],
       ParsedOperations = [],
       Actions = [],
@@ -177,6 +178,7 @@ public sealed class XParser
   #region Private Methods
   private OpStatus _last_status = AtStart;
   private void DataHasBeenWritten (object? sender, DataEventArgs args) => DataWritten?.Invoke(Data, args);
+  private void OperationInterruptTrigger (object? sender, EventArgs args) => OperationInterrupt?.Invoke(Data, args);
   private void InitializeData<T> (T data)
   {
     Spec.ThrowIfNull();
@@ -207,23 +209,20 @@ public sealed class XParser
   }
   private void AdvanceOperation ()
   {
-    if (NextOpIndex == -1 || NextOpIndex >= OpCount)
+    if (NextOpIndex != DNE)
     {
-      NextOpIndex = -1;
-      return;
+      OpIndex = NextOpIndex;
+      NextOpIndex = NextOpIndex + 1 >= OpCount ? DNE : OpIndex + 1;
     }
-    OpIndex = NextOpIndex;
-    NextOpIndex++;
-    ParserAdvanced?.Invoke(this, GetEventData());
   }
   /// <summary>Performs all the operations, ending on a fail or a completion of the sequence.</summary>
   /// <returns>The <see cref="OpStatus"/> representing the result.</returns>
   private OpStatus ParseLoop ()
   {
     OpStatus status = AtStart;
-    while (NextOpIndex >= 0 && !status.IsFail)
+    while (NextOpIndex != DNE)
     {
-      status = PerformOperation();
+      status = PerformOperation(advance: true);
     }
 
     if (status.IsPass)
@@ -240,8 +239,10 @@ public sealed class XParser
     if (CurrentOp.SkipOperation)
     {
       Log(MsgClass.Warning, "Skip Operation Encountered", this);
+      _last_status = Skipped
+      ParserAdvanced?.Invoke(this, GetEventData());
       if (advance) AdvanceOperation();
-      return Skipped;
+      return _last_status;
     }
 
     Log(MsgClass.Debug, $"Performing Operation {CurrentOp.TypeName}.", this);
@@ -285,11 +286,17 @@ public sealed class XParser
     if (result.IsFail && CurrentOp.ContinueOnFail)
       result = FailOverride;
 
-    if (result is EndCommand || result.IsFail)
+    if (result.IsEnd)
       NextOpIndex = -1;
 
+    if (result.IsFail)
+      NextOpIndex = -1;
+
+    _last_status = result;
+    ParserAdvanced?.Invoke(this, GetEventData());
+
     if (advance) AdvanceOperation();
-    return _last_status = result;
+    return result;
   }
   #endregion
   /// <summary>Initializes the data and begins parsing.</summary>
@@ -345,7 +352,7 @@ public sealed class XParser
     if (NextOpIndex != DNE)
       return PerformOperation(false);
     else
-      return EndCommand;
+      return _last_status;
   }
 
   public void AdvanceOpIndex () => AdvanceOperation();

@@ -28,6 +28,9 @@ public class SampleOperation : Operation
 /// </summary>
 public abstract class Operation : IOperation
 {
+  #region Events
+  public event EventHandler<EventArgs>? AllowThreadUpdate;
+  #endregion
   #region Throwing Functions
   /// <summary>Throws an <see cref="OperationException"/> if condition is <see langword="true"/>.</summary>
   /// <param name="condition">The condition to check.</param>

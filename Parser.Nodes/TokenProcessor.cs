@@ -1,6 +1,8 @@
 #pragma warning disable CA1710 // Identifiers should have correct suffix
 #pragma warning disable format // Formatting
 
+using System.Diagnostics;
+
 namespace Parser.Nodes;
 
 public class CaptureTokenProcessor : INodeProcessor
@@ -20,7 +22,8 @@ public class CaptureTokenProcessor : INodeProcessor
   public NodeContext? Context { get; private set; }
   public void Process ()
   {
-    var start_time = DateTime.Now;
+    Stopwatch timer = new();
+    timer.Start();
     Context = RuleSet.InitialSetup();
     int count = 0;
     foreach (IToken token in _tokens.Order())
@@ -35,8 +38,7 @@ public class CaptureTokenProcessor : INodeProcessor
       Context.ClearTemp();
       count++;
     }
-    var end_time = DateTime.Now;
-    TimeSpan duration = end_time - start_time;
-    Log(MsgClass.Debug, $"Token Processing Complete: {count} tokens processed in {duration.TotalSeconds}s.", this);
+    timer.Stop();
+    Log(MsgClass.Debug, $"Token Processing Complete: {count} tokens processed in {timer.Elapsed}.", this);
   }
 }
