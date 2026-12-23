@@ -1,5 +1,6 @@
 using Parser;
 using Parser.Ops.Text;
+using Parser.Specification;
 
 using static Parser.DefinitionStaticFunctions;
 

@@ -3,9 +3,11 @@
 namespace Parser;
 
 /// <summary>An enhanced <see cref="IList{T}"/> that contains <see cref="IOperation"/> objects.</summary>
+[OperationElementName("Strategy")]
 public sealed class OperationStrategy : IOperation, IList<IOperation>
 {
-  public string XMLElementName => "Strategy";
+  [OperationAttributeName("name")]
+  public string Name { get; set; } = SE;
   /// <summary>Gets the collection of operations.</summary>
   public Collection<IOperation> Operations { get; init; } = [];
   /// <summary>A reference to the parser.</summary>
@@ -13,6 +15,11 @@ public sealed class OperationStrategy : IOperation, IList<IOperation>
   public XParser? Parser { get; private set; }
   /// <summary>The status that this operation will return when DoOperation completes.</summary>
   public OpStatus Status { get; private set; }
+
+  private void InterruptOperation (object? sender, EventArgs args) => OperationInterrupt?.Invoke(this, EventArgs.Empty);
+
+  public event EventHandler<EventArgs>? OperationInterrupt;
+
   /// <summary>Calls upon the <see cref="XParser"/> to save the current strategy state and enter a new strategy (This one).</summary>
   /// <param name="parser_ref">The currently running <see cref="XParser"/>.</param>
   /// <inheritdoc/>
@@ -22,9 +29,9 @@ public sealed class OperationStrategy : IOperation, IList<IOperation>
       return OpStatus.Skipped;
 
     Parser = parser_ref;
-
+    Parser.OperationInterrupt += InterruptOperation;
     Status = parser_ref.EnterStrategy(this);
-
+    Parser.OperationInterrupt -= InterruptOperation;
     return Status;
   }
 

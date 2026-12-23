@@ -4,7 +4,7 @@ using Parser.Ops.Text;
 
 using static Parser.DefinitionStaticFunctions;
 
-namespace Parser;
+namespace Parser.Specification;
 
 [DefinitionExport]
 public static class DefaultSpec

@@ -6,6 +6,7 @@ using Parser.Inference;
 using Parser.Nodes;
 using Parser.Ops;
 using Parser.Ops.Text;
+using Parser.Specification;
 using Parser.Tokens;
 
 using static Common.Chars;

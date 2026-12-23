@@ -1,5 +1,7 @@
 using System.Xml.Linq;
 
+using Parser.Specification;
+
 namespace Parser.Ops;
 
 public class SampleOperation : Operation
@@ -29,7 +31,7 @@ public class SampleOperation : Operation
 public abstract class Operation : IOperation
 {
   #region Events
-  public event EventHandler<EventArgs>? AllowThreadUpdate;
+  public event EventHandler<EventArgs>? OperationInterrupt;
   #endregion
   #region Throwing Functions
   /// <summary>Throws an <see cref="OperationException"/> if condition is <see langword="true"/>.</summary>

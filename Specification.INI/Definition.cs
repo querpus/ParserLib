@@ -1,4 +1,5 @@
 using Parser.Nodes;
+using Parser.Specification;
 
 using static Parser.DefinitionStaticFunctions;
 using static Parser.Tokens.TokenRuleType;

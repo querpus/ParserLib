@@ -1,6 +1,8 @@
 #pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
 #pragma warning disable IDE1006 // Naming Rule Violation
 
+using Parser.Specification;
+
 using static Parser.DefinitionStaticFunctions;
 
 namespace Specification.ZDoom;

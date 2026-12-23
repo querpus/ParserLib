@@ -3,6 +3,7 @@
 using System.Diagnostics;
 
 using Parser.Inference;
+using Parser.Specification;
 
 namespace Parser;
 

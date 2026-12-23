@@ -1,5 +1,7 @@
 #pragma warning disable CA1710 // Identifiers should have correct suffix
 
+using Parser.Specification;
+
 namespace Parser.Tokens;
 
 public sealed class Token : IToken

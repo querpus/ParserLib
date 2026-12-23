@@ -3,6 +3,7 @@ using System.IO;
 using Common.Extensions;
 
 using Parser;
+using Parser.Specification;
 
 using static Common.Names;
 
@@ -43,7 +44,7 @@ public partial class RunnerForm : Form
     SpecBox.Text = CurrentSpec.Name;
     StrategyBox.Text = "default";
     Common.Debug.SetStreamOut(new RichTextBoxWriter(ConsoleBox));
-    Parser.ParserAdvanced += TreeViewUpdate;
+    Parser.OperationPerformed += TreeViewUpdate;
     Parser.ParsedOperations.Foreach(o => _ = OpTreeView.Nodes.Add(o.GetTreeNode()));
   }
 
@@ -63,7 +64,7 @@ public partial class RunnerForm : Form
     }
     else
     {
-      Parser.AdvanceOpIndex();
+      Parser.AdvanceOperation();
       CurrentOpBox.Text = Parser.ParsedOperations[Parser.OpIndex].TypeName;
       LastStatusBox.Text = Parser.ParseOneStep().ToString();
     }

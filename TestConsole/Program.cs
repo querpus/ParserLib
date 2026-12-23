@@ -3,6 +3,7 @@ using System.Linq;
 using Parser.Condition;
 using Parser.Exceptions;
 using Parser.Nodes;
+using Parser.Specification;
 
 using IBasicToken = Parser.Nodes.IToken;
 using ResIPL = Specification.IPL.Properties.Resources;

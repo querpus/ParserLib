@@ -1,5 +1,7 @@
 #pragma warning disable RE0001 // Invalid regex pattern
 
+using Parser.Specification;
+
 using RT = Parser.Tokens.TokenRuleType;
 
 namespace Specification.JSON;

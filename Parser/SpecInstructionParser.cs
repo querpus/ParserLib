@@ -3,6 +3,7 @@
 using System.Xml.Linq;
 
 using Parser.Inference;
+using Parser.Specification;
 
 namespace Parser;
 

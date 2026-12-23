@@ -4,6 +4,7 @@ using Parser;
 using Parser.Condition;
 using Parser.Ops;
 using Parser.Ops.Text;
+using Parser.Specification;
 
 namespace ParserInterface;
 

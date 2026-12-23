@@ -4,6 +4,7 @@ using Common.Extensions;
 
 using Parser.Condition;
 using Parser.Ops.Text;
+using Parser.Specification;
 
 namespace UnitTest;
 

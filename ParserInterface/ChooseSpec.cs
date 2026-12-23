@@ -1,4 +1,5 @@
 using Parser;
+using Parser.Specification;
 
 namespace ParserInterface;
 

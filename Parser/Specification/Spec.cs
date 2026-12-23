@@ -4,7 +4,7 @@ using System.Xml.Serialization;
 
 using Parser.Inference;
 
-namespace Parser;
+namespace Parser.Specification;
 
 /// <summary>A class containing the operations, requirements, and instructions for reading a file.</summary>
 /// <remarks>This class is immutable, and should never be altered during operation.</remarks>
@@ -29,7 +29,8 @@ public class Spec : IHasTokenRuleSet, IHasNodeRuleSet, ISerializable
   }
   /// <summary>The default string comparison type to use.</summary>
   /// <remarks>This will automatically set <see cref="RegexOptions.IgnoreCase"/> if this is set to <see cref="StringComparison.OrdinalIgnoreCase"/>.</remarks>
-  [XmlElement(DataType = "boolean", ElementName = "CaseInsensitive", Order = 3)]
+  [SpecAttributeName("ignore_case")]
+  [SpecValue(SpecValue = SCOIC, XMLValue = "true")]
   public StringComparison SC { get; init; } = SCO;
 
   /// <summary>Define the names of equilivent groups of tokens.</summary>

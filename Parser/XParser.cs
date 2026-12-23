@@ -1,5 +1,7 @@
 using System.Xml.Linq;
 
+using Parser.Specification;
+
 using static Parser.OpStatus;
 
 namespace Parser;
@@ -7,7 +9,7 @@ namespace Parser;
 /// <summary>A parser the takes a file's content and turns it into tokens or objects.</summary>
 public sealed class XParser
 {
-  public event EventHandler<ParserEventArgs>? ParserAdvanced;
+  public event EventHandler<ParserEventArgs>? OperationPerformed;
   public event EventHandler<ParserEventArgs>? ParserPassed;
   public event EventHandler<ParserEventArgs>? ParserFailed;
   public event EventHandler<DataEventArgs>? DataWritten;
@@ -91,39 +93,7 @@ public sealed class XParser
   public Spec? Spec { get; private set; }
   /// <summary>A sequence of <see cref="IOperation"/> objects that process data.</summary>
   public OperationStrategy CurrentStrategy { get; private set; } = [];
-  public OpStatus EnterStrategy (OperationStrategy strategy)
-  {
-    var parent = State.Snapshot(this);
-    OpStatus status = AtStart;
-    var this_op = CurrentOp;
-    try
-    {
-      var enter_state = State.Initialize(strategy);
-      ApplyState(enter_state);
 
-      status = ParseLoop();
-
-      if (status.IsFail)
-      {
-        Log(MsgClass.Error, "EnterStrategy resulted in a fail.", this);
-        throw new OperationException("EnterStrategy resulted in a fail.");
-      }
-    }
-    catch (OperationException e) when (status.IsFail)
-    {
-      Log(MsgClass.Error, e.Message, this);
-    }
-    catch (OperationException e)
-    {
-      Log(MsgClass.Error, e.Message, this);
-      throw new OperationException("An exception occured without a failure code.", e);
-    }
-    finally
-    {
-      ApplyState(parent);
-    }
-    return this_op.ContinueOnFail ? FailOverride : status;
-  }
   /// <summary>Loads the operations into a flat pattern.</summary>
   private static (Collection<IOperation>, Collection<Action<XParser>>) OperationLoad (OperationStrategy strategy)
   {
@@ -175,8 +145,13 @@ public sealed class XParser
     InitializeParser(spec);
   }
   #endregion
-  #region Private Methods
+  #region Private Fields
   private OpStatus _last_status = AtStart;
+  #endregion
+  #region Private Methods
+  /// <summary>The event method that the <see cref="DataStore.DataWritten"/> event triggers.</summary>
+  /// <param name="sender">The event sender.</param>
+  /// <param name="args">The data key ad value that changed.</param>
   private void DataHasBeenWritten (object? sender, DataEventArgs args) => DataWritten?.Invoke(Data, args);
   private void OperationInterruptTrigger (object? sender, EventArgs args) => OperationInterrupt?.Invoke(Data, args);
   private void InitializeData<T> (T data)
@@ -207,14 +182,6 @@ public sealed class XParser
 
     ApplyState(State.Initialize(spec.Operations));
   }
-  private void AdvanceOperation ()
-  {
-    if (NextOpIndex != DNE)
-    {
-      OpIndex = NextOpIndex;
-      NextOpIndex = NextOpIndex + 1 >= OpCount ? DNE : OpIndex + 1;
-    }
-  }
   /// <summary>Performs all the operations, ending on a fail or a completion of the sequence.</summary>
   /// <returns>The <see cref="OpStatus"/> representing the result.</returns>
   private OpStatus ParseLoop ()
@@ -239,8 +206,8 @@ public sealed class XParser
     if (CurrentOp.SkipOperation)
     {
       Log(MsgClass.Warning, "Skip Operation Encountered", this);
-      _last_status = Skipped
-      ParserAdvanced?.Invoke(this, GetEventData());
+      _last_status = Skipped;
+      OperationPerformed?.Invoke(this, GetEventData());
       if (advance) AdvanceOperation();
       return _last_status;
     }
@@ -248,6 +215,8 @@ public sealed class XParser
     Log(MsgClass.Debug, $"Performing Operation {CurrentOp.TypeName}.", this);
 
     OpStatus result;
+
+    CurrentOp.OperationInterrupt += OperationInterruptTrigger;
 
     try
     {
@@ -286,19 +255,54 @@ public sealed class XParser
     if (result.IsFail && CurrentOp.ContinueOnFail)
       result = FailOverride;
 
-    if (result.IsEnd)
-      NextOpIndex = -1;
-
-    if (result.IsFail)
-      NextOpIndex = -1;
+    if (result.IsEnd || result.IsFail)
+      NextOpIndex = DNE;
 
     _last_status = result;
-    ParserAdvanced?.Invoke(this, GetEventData());
+    OperationPerformed?.Invoke(this, GetEventData());
 
     if (advance) AdvanceOperation();
     return result;
   }
   #endregion
+  #region Public Methods
+  /// <summary>Executes a set of instructions in a temporary staged environment, then returns to the current one.</summary>
+  /// <param name="strategy">The instruction set to use.</param>
+  /// <returns>Returns an <see cref="OpStatus"/> representing the result of the operation sequence.</returns>
+  /// <exception cref="OperationException"></exception>
+  public OpStatus EnterStrategy (OperationStrategy strategy)
+  {
+    var parent = State.Snapshot(this);
+    OpStatus status = AtStart;
+    var this_op = CurrentOp;
+    try
+    {
+      var enter_state = State.Initialize(strategy);
+      ApplyState(enter_state);
+
+      status = ParseLoop();
+
+      if (status.IsFail)
+      {
+        Log(MsgClass.Error, "EnterStrategy resulted in a fail.", this);
+        throw new OperationException("EnterStrategy resulted in a fail.");
+      }
+    }
+    catch (OperationException e) when (status.IsFail)
+    {
+      Log(MsgClass.Error, e.Message, this);
+    }
+    catch (OperationException e)
+    {
+      Log(MsgClass.Error, e.Message, this);
+      throw new OperationException("An exception occured without a failure code.", e);
+    }
+    finally
+    {
+      ApplyState(parent);
+    }
+    return this_op.ContinueOnFail ? FailOverride : status;
+  }
   /// <summary>Initializes the data and begins parsing.</summary>
   /// <param name="spec">The specification to use.</param>
   /// <param name="data">The data to pass to the parser.</param>
@@ -347,6 +351,8 @@ public sealed class XParser
     NextOpIndex = index;
     NextOpIndexChanged?.Invoke(this, GetEventData());
   }
+  /// <summary>Executes the current operation, then stops.</summary>
+  /// <returns>Returns the <see cref="OpStatus"/> code that conveys the end result of the operation.</returns>
   public OpStatus ParseOneStep ()
   {
     if (NextOpIndex != DNE)
@@ -354,9 +360,15 @@ public sealed class XParser
     else
       return _last_status;
   }
-
-  public void AdvanceOpIndex () => AdvanceOperation();
-
+  /// <summary>Advances the parser to the next step if possible.</summary>
+  public void AdvanceOperation ()
+  {
+    if (NextOpIndex != DNE)
+    {
+      OpIndex = NextOpIndex;
+      NextOpIndex = NextOpIndex + 1 >= OpCount ? DNE : OpIndex + 1;
+    }
+  }
   /// <summary>Assigns the input to the parser.</summary>
   /// <typeparam name="TData">The type of input. Can be a <see langword="string"/> or a <see langword="byte"/> array.</typeparam>
   /// <param name="input">The input to assign.</param>
@@ -373,7 +385,7 @@ public sealed class XParser
     while (NextOpIndex != -1)
       yield return PerformOperation();
   }
-
+  /// <summary>Queries the input stream for input from the user to investigate the current operation and/or data.</summary>
   public void QueryOperation ()
   {
     string userInput;
@@ -424,4 +436,5 @@ public sealed class XParser
     }
     while (!userInput.EqualsAny(SCOIC, [.. allow_continue]));
   }
+  #endregion
 }

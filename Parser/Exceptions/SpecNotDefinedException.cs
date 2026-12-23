@@ -1,3 +1,5 @@
+using Parser.Specification;
+
 namespace Parser.Exceptions;
 
 /// <summary>Thrown when the requested <see cref="Spec"/> does not exist in the <see cref="Library"/>.</summary>

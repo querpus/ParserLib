@@ -5,6 +5,7 @@ using Parser;
 using Parser.Nodes;
 using Parser.Ops;
 using Parser.Ops.Text;
+using Parser.Specification;
 using Parser.Tokens;
 
 using static Parser.DefinitionStaticFunctions;

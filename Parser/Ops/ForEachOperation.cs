@@ -4,7 +4,8 @@ namespace Parser.Ops;
 [OperationElementName("ForEach")]
 public sealed class ForEachOperation : LoopOperation
 {
-  public required string ListKey { get; init; }
+  [OperationAttributeName("list_var")]
+  public string? ListKey { get; set; }
   protected override IOperation ContinueOp => new ContinueOperation { Target = LoopIndex, Increment = 1, CursorKey = CursorKey };
   protected override IOperation StartLoop => new CheckCountOperation { CursorKey = CursorKey, Target = CurrentIndex };
   protected override void Execute ()

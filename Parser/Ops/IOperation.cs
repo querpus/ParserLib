@@ -3,6 +3,9 @@ namespace Parser.Ops;
 /// <summary>The interface for all operations in the parser.</summary>
 public interface IOperation
 {
+  #region Events
+  event EventHandler<EventArgs>? OperationInterrupt;
+  #endregion
   #region Operation Flags
   /// <summary>Specifies that the operation should not stop the parser upon failure.</summary>
   bool ContinueOnFail { get; set; }

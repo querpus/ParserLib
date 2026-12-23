@@ -1,3 +1,5 @@
+using Parser.Specification;
+
 using Specification.ZDoom;
 
 namespace UnitTest;

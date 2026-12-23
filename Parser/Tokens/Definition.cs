@@ -1,6 +1,8 @@
 #pragma warning disable CA1710 // Identifiers should have correct suffix
 #pragma warning disable RE0001 // Invalid regex pattern
 
+using Parser.Specification;
+
 namespace Parser.Tokens;
 
 internal static class Definition

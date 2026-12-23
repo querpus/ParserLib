@@ -1,5 +1,7 @@
 #pragma warning disable CA1710 // Identifiers should have correct suffix
 
+using Parser.Specification;
+
 using T = Parser.Tokens.TokenRef;
 
 namespace Parser.Tokens;

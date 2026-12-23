@@ -3,6 +3,7 @@ using System.Linq;
 
 using Parser;
 using Parser.Nodes;
+using Parser.Specification;
 using Parser.Tokens;
 
 namespace Specification.XML;
