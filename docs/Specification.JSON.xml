@@ -56,5 +56,21 @@
         <member name="M:Specification.JSON.JSONUndefValue.#ctor">
             <summary>A JSON undefined value.</summary>
         </member>
+        <member name="T:Specification.JSON.Properties.Samples">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Specification.JSON.Properties.Samples.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Specification.JSON.Properties.Samples.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
     </members>
 </doc>

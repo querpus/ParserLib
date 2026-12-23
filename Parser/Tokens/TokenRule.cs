@@ -1,7 +1,7 @@
 #pragma warning disable CA1710 // Identifiers should have correct suffix
 namespace Parser.Tokens;
 
-public class TokenRule
+public class TokenRule : ISerializable
 {
   public const string NoType = "None";
   public required RT Type { get; set; }
@@ -97,4 +97,6 @@ public class TokenRule
   }
   #endregion
   public override string ToString () => $"TokenRule ({Type} => {TypeToAssign})";
+  public string Serialize () =>
+    $"  <Rule type=\"{Type}\" {(TypeToAssign.Like(NoType, SE, "-") ? SE : $"assign=\"{TypeToAssign}\"")}>\n    <Data> {RuleStringData} </Data>\n  </Rule>";
 }

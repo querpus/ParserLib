@@ -5,8 +5,8 @@ using Parser.Exceptions;
 using Parser.Nodes;
 using Parser.Specification;
 
-using IBasicToken = Parser.Nodes.IToken;
-using ResIPL = Specification.IPL.Properties.Resources;
+using ResINI = Specification.INI.Properties.Resources;
+using ResIPL = Specification.IPL.Properties.Samples;
 using Result = (Parser.OpStatus Status, Parser.DataStore Data);
 using ResWAD = Specification.WAD.Properties.Resources;
 using ResZDoom = Specification.ZDoom.Properties.Resources;
@@ -90,9 +90,9 @@ internal static class Program
     string file_xml_errors = GetFile(Paths.xml_errors);
     string file_ipl_label = GetFile(ResIPL.ipl_label);
     // TODO: Fix the ini in the wrong module.
-    string file_ini_vncdefault = GetFile(ResIPL.ini_vncdefault);
+    string file_ini_vncdefault = GetFile(ResINI.ini_vncdefault);
 
-    static void generic_spec<TTokenizer> (string file, Spec rule_spec) where TTokenizer : ITokenizer<IBasicToken>, new()
+    static void generic_spec<TTokenizer> (string file, Spec rule_spec) where TTokenizer : ITokenizer<IToken>, new()
     {
       if (rule_spec.NodeRuleSet is null || rule_spec.TokenRuleSet is null)
       {
@@ -100,7 +100,7 @@ internal static class Program
         return;
       }
       TTokenizer cTokenizer = new() { Rules = rule_spec.TokenRuleSet };
-      IEnumerable<IBasicToken> cTokens = cTokenizer.Tokenize(file);
+      IEnumerable<IToken> cTokens = cTokenizer.Tokenize(file);
       CaptureTokenProcessor cProcessor = new(cTokens, rule_spec.NodeRuleSet);
       cProcessor.Process();
       cProcessor.Context?.Print(0);

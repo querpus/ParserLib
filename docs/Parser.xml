@@ -138,17 +138,11 @@
             <param name="key">The key to clear.</param>
             <returns><see langword="true"/> if the key existed to be cleared, <see langword="false"/> otherwise.</returns>
         </member>
-        <member name="P:Parser.DefaultSpec.TextByLines">
-            <summary>Splits a <see langword="string"/> on newlines into a <see cref="T:System.Collections.ObjectModel.Collection`1"/> of <see langword="string"/> objects.</summary>
-        </member>
-        <member name="P:Parser.DefaultSpec.Unknown">
-            <summary>Splits a <see langword="string"/> on newlines into a <see cref="T:System.Collections.ObjectModel.Collection`1"/> of <see langword="string"/> objects.</summary>
-        </member>
         <member name="T:Parser.DefinitionStaticFunctions">
-            <summary>This is a static class for <see cref="T:Parser.Spec"/> definitions.</summary>
+            <summary>This is a static class for <see cref="T:Parser.Specification.Spec"/> definitions.</summary>
         </member>
         <member name="T:Parser.Err">
-            <summary>A static class to assist with creating operation sequences in <see cref="T:Parser.Spec"/> objects.</summary>
+            <summary>A static class to assist with creating operation sequences in <see cref="T:Parser.Specification.Spec"/> objects.</summary>
         </member>
         <member name="M:Parser.Err.ThrowBufferOver(System.Int32,System.Int32)">
             <summary>Throws a buffer overflow exception.</summary>
@@ -221,7 +215,7 @@
             <summary>This is for quickly jumping back to the parser to quit the parse cycle.</summary>
         </member>
         <member name="T:Parser.Exceptions.SpecNotDefinedException">
-            <summary>Thrown when the requested <see cref="T:Parser.Spec"/> does not exist in the <see cref="T:Parser.Library"/>.</summary>
+            <summary>Thrown when the requested <see cref="T:Parser.Specification.Spec"/> does not exist in the <see cref="T:Parser.Library"/>.</summary>
         </member>
         <member name="M:Parser.Inference.InferenceNode.CheckFile(System.String)">
             <summary>Checks a file and determines if it satisfies the inference node.</summary>
@@ -237,7 +231,7 @@
             <remarks>This must be called before the library is used.</remarks>
         </member>
         <member name="M:Parser.Library.CheckFile(System.String)">
-            <summary>Provides the <see cref="T:Parser.Spec"/> for the provided file path.</summary>
+            <summary>Provides the <see cref="T:Parser.Specification.Spec"/> for the provided file path.</summary>
         </member>
         <member name="T:Parser.OperationStrategy">
             <summary>An enhanced <see cref="T:System.Collections.Generic.IList`1"/> that contains <see cref="T:Parser.Ops.IOperation"/> objects.</summary>
@@ -896,49 +890,55 @@
             </code>
             </remarks>
         </member>
-        <member name="T:Parser.Spec">
+        <member name="P:Parser.Specification.DefaultSpec.TextByLines">
+            <summary>Splits a <see langword="string"/> on newlines into a <see cref="T:System.Collections.ObjectModel.Collection`1"/> of <see langword="string"/> objects.</summary>
+        </member>
+        <member name="P:Parser.Specification.DefaultSpec.Unknown">
+            <summary>Splits a <see langword="string"/> on newlines into a <see cref="T:System.Collections.ObjectModel.Collection`1"/> of <see langword="string"/> objects.</summary>
+        </member>
+        <member name="T:Parser.Specification.Spec">
             <summary>A class containing the operations, requirements, and instructions for reading a file.</summary>
             <remarks>This class is immutable, and should never be altered during operation.</remarks>
         </member>
-        <member name="P:Parser.Spec.Name">
+        <member name="P:Parser.Specification.Spec.Name">
             <summary>The name of this Spec.</summary>
         </member>
-        <member name="P:Parser.Spec.Operations">
+        <member name="P:Parser.Specification.Spec.Operations">
             <summary>An <see cref="T:Parser.OperationStrategy"/> of <see cref="T:Parser.Ops.IOperation"/> objects that are executed in order to produce the result.</summary>
         </member>
-        <member name="P:Parser.Spec.FileInferences">
+        <member name="P:Parser.Specification.Spec.FileInferences">
             <summary>A <see cref="T:System.Collections.ObjectModel.ReadOnlyCollection`1"/> of <see cref="T:Parser.Inference.InferenceNode"/> objects that specify what files use this specification.</summary>
         </member>
-        <member name="P:Parser.Spec.IsTextFile">
+        <member name="P:Parser.Specification.Spec.IsTextFile">
             <summary>Determines whether to use a byte parser or a text one.</summary>
         </member>
-        <member name="P:Parser.Spec.RxOpt">
+        <member name="P:Parser.Specification.Spec.RxOpt">
             <summary>The default regex options to use.</summary>
         </member>
-        <member name="P:Parser.Spec.SC">
+        <member name="P:Parser.Specification.Spec.SC">
             <summary>The default string comparison type to use.</summary>
             <remarks>This will automatically set <see cref="F:System.Text.RegularExpressions.RegexOptions.IgnoreCase"/> if this is set to <see cref="F:System.StringComparison.OrdinalIgnoreCase"/>.</remarks>
         </member>
-        <member name="P:Parser.Spec.TokenCompatLookup">
+        <member name="P:Parser.Specification.Spec.TokenCompatLookup">
             <summary>Define the names of equilivent groups of tokens.</summary>
         </member>
-        <member name="P:Parser.Spec.DefaultRuleSet">
+        <member name="P:Parser.Specification.Spec.DefaultRuleSet">
             <summary>The default rule that is added to every rule definition.</summary>
             <remarks>Useful for adding ignore case to the entire defintion.</remarks>
         </member>
-        <member name="P:Parser.Spec.TokenRules">
+        <member name="P:Parser.Specification.Spec.TokenRules">
             <summary>Token rules for the tokenize operation.</summary>
         </member>
-        <member name="P:Parser.Spec.GroupTokenRules">
+        <member name="P:Parser.Specification.Spec.GroupTokenRules">
             <summary>Group token rules for the token assembly operation.</summary>
         </member>
-        <member name="P:Parser.Spec.TokenRuleSet">
+        <member name="P:Parser.Specification.Spec.TokenRuleSet">
             <summary>A rule set for a capture tokenizer.</summary>
         </member>
         <member name="M:Parser.SpecInstructionParser.LoadSpecXML(System.String)">
             <summary>Loads a spec as an XML document.</summary>
             <param name="path">The path to the file.</param>
-            <returns>A list of <see cref="T:Parser.Spec"/> objects that were parsed.</returns>
+            <returns>A list of <see cref="T:Parser.Specification.Spec"/> objects that were parsed.</returns>
             <exception cref="T:System.IO.InvalidDataException"></exception>
         </member>
         <member name="T:Parser.Tokens.ChkToken">
@@ -962,17 +962,17 @@
             </list>
             </remarks>
         </member>
-        <member name="M:Parser.Tokens.ChkToken.Parse(System.String,Parser.Spec)">
+        <member name="M:Parser.Tokens.ChkToken.Parse(System.String,Parser.Specification.Spec)">
             <summary>Creates a <see cref="T:Parser.Tokens.ChkToken"/> object from the <see langword="string"/>.</summary>
             <param name="definition">The definition string.</param>
-            <param name="spec">The <see cref="T:Parser.Spec"/> reference.</param>
+            <param name="spec">The <see cref="T:Parser.Specification.Spec"/> reference.</param>
             <returns>A <see cref="T:Parser.Tokens.ChkToken"/> object from the <see langword="string"/>.</returns>
             <exception cref="T:System.ArgumentException"/>
         </member>
-        <member name="M:Parser.Tokens.ChkToken.AllAllowedTypes(System.Collections.Generic.IEnumerable{System.String},Parser.Spec)">
+        <member name="M:Parser.Tokens.ChkToken.AllAllowedTypes(System.Collections.Generic.IEnumerable{System.String},Parser.Specification.Spec)">
             <summary>Gets all the allowed derived types of tf this token.</summary>
             <param name="types">The initially allowed types.</param>
-            <param name="spec">The <see cref="T:Parser.Spec"/> to lookup from.</param>
+            <param name="spec">The <see cref="T:Parser.Specification.Spec"/> to lookup from.</param>
             <returns>A list of all the allowed token types.</returns>
         </member>
         <member name="T:Parser.Tokens.TokenAssemblyResult">
@@ -1165,7 +1165,12 @@
         <member name="P:Parser.XParser.OpCount">
             <summary>The number of operations in the currently loaded specification, after parsing the operation sequence.</summary>
         </member>
-        <member name="M:Parser.XParser.InitializeParser(Parser.Spec)">
+        <member name="M:Parser.XParser.DataHasBeenWritten(System.Object,Parser.DataEventArgs)">
+            <summary>The event method that the <see cref="E:Parser.DataStore.DataWritten"/> event triggers.</summary>
+            <param name="sender">The event sender.</param>
+            <param name="args">The data key ad value that changed.</param>
+        </member>
+        <member name="M:Parser.XParser.InitializeParser(Parser.Specification.Spec)">
             <summary>Sets up the Specification and DataStore for the parser.</summary>
             <param name="spec">The specification to use.</param>
         </member>
@@ -1177,14 +1182,20 @@
             <summary>Performs the operation indicated by <see cref="P:Parser.XParser.OpIndex"/> and advances to the next operation.</summary>
             <returns>The <see cref="T:Parser.OpStatus"/> representing the result.</returns>
         </member>
-        <member name="M:Parser.XParser.ParseData``1(Parser.Spec,``0)">
+        <member name="M:Parser.XParser.EnterStrategy(Parser.OperationStrategy)">
+            <summary>Executes a set of instructions in a temporary staged environment, then returns to the current one.</summary>
+            <param name="strategy">The instruction set to use.</param>
+            <returns>Returns an <see cref="T:Parser.OpStatus"/> representing the result of the operation sequence.</returns>
+            <exception cref="T:Parser.Exceptions.OperationException"></exception>
+        </member>
+        <member name="M:Parser.XParser.ParseData``1(Parser.Specification.Spec,``0)">
             <summary>Initializes the data and begins parsing.</summary>
             <param name="spec">The specification to use.</param>
             <param name="data">The data to pass to the parser.</param>
             <typeparam name="TData">The type of data to pass to the parser.</typeparam>
             <returns>The <see cref="T:Parser.OpStatus"/> representing the result.</returns>
         </member>
-        <member name="M:Parser.XParser.ParseFile(Parser.Spec,System.String)">
+        <member name="M:Parser.XParser.ParseFile(Parser.Specification.Spec,System.String)">
             <summary>Parses the specified file based on the spec assigned to this <see cref="T:Parser.XParser"/> object.</summary>
             <param name="spec">The spec to use.</param>
             <param name="path">The path to the file to parse.</param>
@@ -1193,6 +1204,13 @@
         <member name="M:Parser.XParser.SetNextOperationIndex(System.Int32)">
             <summary>Sets the next operation to be the one at <paramref name="index"/>.</summary>
             <param name="index">The index of the next operation to execute.</param>
+        </member>
+        <member name="M:Parser.XParser.ParseOneStep">
+            <summary>Executes the current operation, then stops.</summary>
+            <returns>Returns the <see cref="T:Parser.OpStatus"/> code that conveys the end result of the operation.</returns>
+        </member>
+        <member name="M:Parser.XParser.AdvanceOperation">
+            <summary>Advances the parser to the next step if possible.</summary>
         </member>
         <member name="M:Parser.XParser.SetInput``1(``0)">
             <summary>Assigns the input to the parser.</summary>
@@ -1204,6 +1222,9 @@
             <summary>Incrementally steps through all the operations, requesting user confirmation to continue.</summary>
             <returns>The <see cref="T:Parser.OpStatus"/> codes representing the result of each operation.</returns>
             <exception cref="T:Parser.Exceptions.OperationBadDefinitionException">Called StepThrough without assigning or initializing input data.</exception>
+        </member>
+        <member name="M:Parser.XParser.QueryOperation">
+            <summary>Queries the input stream for input from the user to investigate the current operation and/or data.</summary>
         </member>
         <member name="T:System.Text.RegularExpressions.Generated.LineEnd_0">
             <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the LineEnd method.</summary>

@@ -156,6 +156,27 @@
         <member name="F:Specification.INI.INITokenType.Eq">
             <summary>The equals sign.</summary>
         </member>
+        <member name="T:Specification.INI.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:Specification.INI.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:Specification.INI.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:Specification.INI.Properties.Resources.ini_vncdefault">
+            <summary>
+              Looks up a localized string similar to ParserLib\Specification.INI\Samples\default.ini.
+            </summary>
+        </member>
         <member name="T:Specification.INI.PropertyObj">
             <summary>A key and value pair in an INI file.</summary>
         </member>

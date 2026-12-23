@@ -8,11 +8,14 @@ namespace Parser.Ops;
 public static class OperationSerializer
 {
   private static Library? _libRef;
-  public static string? Serialize (IOperation operation)
+  public static string? Serialize (IOperation? operation)
   {
     _libRef ??= Library.InitializeLibrary();
 
-    Type opType = operation.GetType();
+    Type? opType = operation?.GetType();
+
+    if (opType is null)
+      return null;
 
     OperationMetadata? om = _libRef.LookupOperation(opType);
 
@@ -43,6 +46,8 @@ public static class OperationSerializer
         continue;
       }
 
+      if (attr_value.Equals()
+
       result += " " + attr_name + "='" + attr_value + "'";
 
     }
@@ -58,6 +63,13 @@ public static class OperationSerializer
         foreach (ContentProperty cp in cps)
         {
           internal_content.Add(cp.Serialize());
+        }
+      }
+      if (values is IEnumerable<TokenRule> trs)
+      {
+        foreach (TokenRule tr in trs)
+        {
+          internal_content.Add(tr.Serialize());
         }
       }
     }
@@ -76,6 +88,8 @@ public static class OperationSerializer
 
     return result;
   }
+
+  public static string SerializeStrategy (OperationStrategy? strat) => "TODO: FInish me.";
 }
 
 public static class OperationFactory

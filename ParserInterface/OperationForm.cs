@@ -1,3 +1,5 @@
+using System.IO;
+
 using Common.Extensions;
 
 using Parser;
@@ -56,12 +58,12 @@ public partial class OperationForm : Form
 
     void hideAllParams ()
     {
-      OpParamLabel1.Visible = false;
-      OpParamBox1.Visible = false;
-      OpParamLabel2.Visible = false;
-      OpParamBox2.Visible = false;
-      OpParamLabel3.Visible = false;
-      OpParamBox3.Visible = false;
+      for (int i = 1; i <= 6; i++)
+      {
+        getParamBox(i).Visible = false;
+        getParamLabel(i).Visible = false;
+      }
+
     }
     TextBox getParamBox (int index) => index switch
     {
@@ -70,7 +72,8 @@ public partial class OperationForm : Form
       3 => OpParamBox3,
       4 => OpParamBox4,
       5 => OpParamBox5,
-      _ => throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 1 and 3.")
+      6 => OpParamBox6,
+      _ => throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 1 and 6.")
     };
     Label getParamLabel (int index) => index switch
     {
@@ -79,7 +82,8 @@ public partial class OperationForm : Form
       3 => OpParamLabel3,
       4 => OpParamLabel4,
       5 => OpParamLabel5,
-      _ => throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 1 and 3.")
+      6 => OpParamLabel6,
+      _ => throw new ArgumentOutOfRangeException(nameof(index), "Index must be between 1 and 6.")
     };
     void writeParam<T> (int index, string label, T? value, bool grey_if_null_or_default = false)
     {
@@ -157,6 +161,8 @@ public partial class OperationForm : Form
         OpTypeBox.Text = "";
         break;
     }
+
+    XMLOpBox.Text = OperationSerializer.Serialize(e.Node.Tag as IOperation);
   }
 
   private void ReloadButton_Click (object sender, EventArgs e)
@@ -190,10 +196,23 @@ public partial class OperationForm : Form
 
   private void ExportButton_Click (object sender, EventArgs e)
   {
-    SaveFileDialog saveFileDialog = new();
+    using SaveFileDialog saveFileDialog = new()
+    {
+      AddExtension = true,
+      ShowHiddenFiles = false,
+      CheckFileExists = false,
+      DefaultExt = "xml",
+      Title = "Export Operation XML",
+      AddToRecent = true,
+    };
 
-    saveFileDialog.AddExtension = "xml";
-    saveFileDialog.AddToRecent = true;
+    DialogResult result = saveFileDialog.ShowDialog();
 
+    string data = OperationSerializer.SerializeStrategy(LoadedSpec?.Operations);
+
+    if (DialogResult == DialogResult.OK)
+    {
+      File.WriteAllText(saveFileDialog.FileName, data);
+    }
   }
 }
