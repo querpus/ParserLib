@@ -117,9 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="ini_vncdefault" xml:space="preserve">
-    <value>ParserLib\Specification.INI\Samples\default.ini</value>
-  </data>
   <data name="ipl_batch6456" xml:space="preserve">
     <value>ParserLib\Specification.IPL\Samples\6456 batch.txt</value>
   </data>

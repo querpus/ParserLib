@@ -9,10 +9,11 @@ namespace Parser;
 
 public sealed class OperationMetadata
 {
+  public const string RuleType = "Rule";
   public required string ElementName { get; init; }
   public required Type OperationType { get; init; }
   public IDictionary<string, PropertyInfo> Attributes { get; init; } = new Dictionary<string, PropertyInfo>();
-  public PropertyInfo? PropertyList { get; set; }
+  public PropertyInfo? ElementList { get; set; }
 }
 
 public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IReadOnlyCollection<Spec>
@@ -105,7 +106,7 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
           }
 
           var prop_list = type.GetProperties().Where(pi => pi.GetCustomAttributes<OperationListPropertiesAttribute>(true).IsNotEmpty);
-          om.PropertyList = prop_list.SingleOrDefault();
+          om.ElementList = prop_list.SingleOrDefault();
 
           //An IOperation can't be a Spec, and should not contain them.
           continue;
@@ -200,7 +201,7 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
       LogPart(MsgClass.BlueInfo, ", ");
       LogPart(MsgClass.BlueValue, $"Attribute Count: {iop.Value.Attributes.Count}");
       LogPart(MsgClass.BlueInfo, ", ");
-      LogPart(MsgClass.BlueValue, $"PropList: {iop.Value.PropertyList?.Name ?? "None"}");
+      LogPart(MsgClass.BlueValue, $"PropList: {iop.Value.ElementList?.Name ?? "None"}");
       LogPart(MsgClass.BlueInfo, ", ");
       LogPart(MsgClass.BlueValue, $"ElementName: {iop.Key}");
       LogPart(MsgClass.BlueInfo, " } ");

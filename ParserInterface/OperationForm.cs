@@ -187,4 +187,13 @@ public partial class OperationForm : Form
 
     runner.Show();
   }
+
+  private void ExportButton_Click (object sender, EventArgs e)
+  {
+    SaveFileDialog saveFileDialog = new();
+
+    saveFileDialog.AddExtension = "xml";
+    saveFileDialog.AddToRecent = true;
+
+  }
 }

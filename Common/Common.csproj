@@ -3,6 +3,5 @@
   <PropertyGroup>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TargetFramework>net11.0</TargetFramework>
-    <!--<NoWarn>1701;1702;CS1572;RCS1263;AD0001</NoWarn>-->
   </PropertyGroup>
 </Project>

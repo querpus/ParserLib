@@ -49,7 +49,7 @@ public static class OperationSerializer
 
     Collection<string> internal_content = [];
 
-    if (om.PropertyList is PropertyInfo prop_prop)
+    if (om.ElementList is PropertyInfo prop_prop)
     {
       object? values = prop_prop.GetValue(operation);
 
@@ -245,17 +245,17 @@ public static class OperationFactory
         }
         var loaded_props = GetPropertyList(element);
 
-        if (loaded_props.Count > 0 && optype.PropertyList is not null)
+        if (loaded_props.Count > 0 && optype.ElementList is not null)
         {
-          var list = optype.PropertyList.GetValue(op);
+          var list = optype.ElementList.GetValue(op);
 
           if (list is IList<ContentProperty> props)
           {
             props.AddRange(loaded_props);
           }
-          else if (optype.PropertyList.CanWrite && optype.PropertyList.PropertyType.IsAssignableFrom(typeof(Collection<ContentProperty>)))
+          else if (optype.ElementList.CanWrite && optype.ElementList.PropertyType.IsAssignableFrom(typeof(Collection<ContentProperty>)))
           {
-            optype.PropertyList.SetValue(op, loaded_props);
+            optype.ElementList.SetValue(op, loaded_props);
           }
         }
 

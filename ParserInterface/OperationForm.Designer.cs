@@ -30,6 +30,7 @@ partial class OperationForm
   /// </summary>
   private void InitializeComponent ()
   {
+    components = new Container();
     OperationTreeView = new TreeView();
     ReloadButton = new Button();
     label1 = new Label();
@@ -62,17 +63,24 @@ partial class OperationForm
     StrategyNameBox = new ComboBox();
     label2 = new Label();
     ParseOperationsCheck = new CheckBox();
+    OperationContextMenuStrip = new ContextMenuStrip(components);
+    EditMenuItemContextMenuStrip = new ToolStripMenuItem();
+    OpParamLabel6 = new Label();
+    OpParamBox6 = new TextBox();
+    ExportButton = new Button();
     OpDataBox.SuspendLayout();
     groupBox1.SuspendLayout();
     SpecDataBox.SuspendLayout();
+    OperationContextMenuStrip.SuspendLayout();
     SuspendLayout();
     // 
     // OperationTreeView
     // 
     OperationTreeView.Anchor =  AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+    OperationTreeView.ContextMenuStrip = OperationContextMenuStrip;
     OperationTreeView.Location = new Point(12, 103);
     OperationTreeView.Name = "OperationTreeView";
-    OperationTreeView.Size = new Size(184, 335);
+    OperationTreeView.Size = new Size(184, 304);
     OperationTreeView.TabIndex = 0;
     OperationTreeView.AfterSelect += OperationTreeView_AfterSelect;
     // 
@@ -156,11 +164,13 @@ partial class OperationForm
     // groupBox1
     // 
     groupBox1.Controls.Add(OpParamLabel1);
+    groupBox1.Controls.Add(OpParamBox6);
     groupBox1.Controls.Add(OpParamBox5);
     groupBox1.Controls.Add(OpParamBox4);
     groupBox1.Controls.Add(OpParamBox3);
     groupBox1.Controls.Add(OpParamBox1);
     groupBox1.Controls.Add(OpParamBox2);
+    groupBox1.Controls.Add(OpParamLabel6);
     groupBox1.Controls.Add(OpParamLabel5);
     groupBox1.Controls.Add(OpParamLabel4);
     groupBox1.Controls.Add(OpParamLabel2);
@@ -185,7 +195,7 @@ partial class OperationForm
     // OpParamBox5
     // 
     OpParamBox5.BorderStyle = BorderStyle.FixedSingle;
-    OpParamBox5.Location = new Point(44, 217);
+    OpParamBox5.Location = new Point(44, 220);
     OpParamBox5.Name = "OpParamBox5";
     OpParamBox5.ReadOnly = true;
     OpParamBox5.Size = new Size(151, 23);
@@ -235,7 +245,7 @@ partial class OperationForm
     // OpParamLabel5
     // 
     OpParamLabel5.AutoSize = true;
-    OpParamLabel5.Location = new Point(44, 199);
+    OpParamLabel5.Location = new Point(44, 202);
     OpParamLabel5.Name = "OpParamLabel5";
     OpParamLabel5.Size = new Size(91, 15);
     OpParamLabel5.TabIndex = 2;
@@ -402,11 +412,55 @@ partial class OperationForm
     ParseOperationsCheck.Text = "Parse Operations?";
     ParseOperationsCheck.UseVisualStyleBackColor = true;
     // 
+    // OperationContextMenuStrip
+    // 
+    OperationContextMenuStrip.Items.AddRange(new ToolStripItem[] { EditMenuItemContextMenuStrip });
+    OperationContextMenuStrip.Name = "OperationContextMenuStrip";
+    OperationContextMenuStrip.RenderMode = ToolStripRenderMode.Professional;
+    OperationContextMenuStrip.Size = new Size(95, 26);
+    // 
+    // EditMenuItemContextMenuStrip
+    // 
+    EditMenuItemContextMenuStrip.Name = "EditMenuItemContextMenuStrip";
+    EditMenuItemContextMenuStrip.Size = new Size(94, 22);
+    EditMenuItemContextMenuStrip.Text = "Edit";
+    // 
+    // OpParamLabel6
+    // 
+    OpParamLabel6.AutoSize = true;
+    OpParamLabel6.Location = new Point(44, 246);
+    OpParamLabel6.Name = "OpParamLabel6";
+    OpParamLabel6.Size = new Size(91, 15);
+    OpParamLabel6.TabIndex = 2;
+    OpParamLabel6.Text = "OpParamLabel6";
+    OpParamLabel6.Visible = false;
+    // 
+    // OpParamBox6
+    // 
+    OpParamBox6.BorderStyle = BorderStyle.FixedSingle;
+    OpParamBox6.Location = new Point(44, 264);
+    OpParamBox6.Name = "OpParamBox6";
+    OpParamBox6.ReadOnly = true;
+    OpParamBox6.Size = new Size(151, 23);
+    OpParamBox6.TabIndex = 3;
+    OpParamBox6.Visible = false;
+    // 
+    // ExportButton
+    // 
+    ExportButton.Location = new Point(12, 408);
+    ExportButton.Name = "ExportButton";
+    ExportButton.Size = new Size(184, 30);
+    ExportButton.TabIndex = 10;
+    ExportButton.Text = "Export To XML";
+    ExportButton.UseVisualStyleBackColor = true;
+    ExportButton.Click += ExportButton_Click;
+    // 
     // OperationForm
     // 
     AutoScaleDimensions = new SizeF(7F, 15F);
     AutoScaleMode = AutoScaleMode.Font;
     ClientSize = new Size(800, 450);
+    Controls.Add(ExportButton);
     Controls.Add(ParseOperationsCheck);
     Controls.Add(label2);
     Controls.Add(StrategyNameBox);
@@ -424,6 +478,7 @@ partial class OperationForm
     groupBox1.PerformLayout();
     SpecDataBox.ResumeLayout(false);
     SpecDataBox.PerformLayout();
+    OperationContextMenuStrip.ResumeLayout(false);
     ResumeLayout(false);
     PerformLayout();
   }
@@ -462,4 +517,9 @@ partial class OperationForm
   private Label label6;
   private CheckBox SkipCheck;
   private CheckBox ContinueCheck;
+  private ContextMenuStrip OperationContextMenuStrip;
+  private ToolStripMenuItem EditMenuItemContextMenuStrip;
+  private TextBox OpParamBox6;
+  private Label OpParamLabel6;
+  private Button ExportButton;
 }
