@@ -534,6 +534,14 @@
             <exception cref="T:Parser.Exceptions.OperationException"></exception>
             <exception cref="T:Parser.Exceptions.OperationBadDefinitionException">Method was not overridden, or NoExecute was not set.</exception>
         </member>
+        <member name="T:Parser.Ops.OperationAttributeDefaultValueAttribute">
+            <summary>This attribute designates a value as default, so that it is not serialized if it is equal to this value or <see langword="null"/>.</summary>
+            <param name="default_value">The value that the serializer will interpret as not needing to be serialized.</param>
+        </member>
+        <member name="M:Parser.Ops.OperationAttributeDefaultValueAttribute.#ctor(System.Object)">
+            <summary>This attribute designates a value as default, so that it is not serialized if it is equal to this value or <see langword="null"/>.</summary>
+            <param name="default_value">The value that the serializer will interpret as not needing to be serialized.</param>
+        </member>
         <member name="T:Parser.Ops.OperationCheckLoopCondition">
             <summary>This is placed at the start of a while loop.</summary>
         </member>

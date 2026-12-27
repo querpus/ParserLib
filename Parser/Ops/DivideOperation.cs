@@ -14,26 +14,33 @@ public class DivideOperation : Operation
   public string? DividendKey { get; set; }
   [OperationAttributeName("output_var")]
   public string? OutputKey { get; set; }
+  [OperationAttributeDefaultValue(0)]
   [OperationAttributeName("divisor")]
   public int Divisor { get; set; }
+  [OperationAttributeDefaultValue(0)]
   [OperationAttributeName("dividend")]
   public int Dividend { get; set; }
 
   protected override void Execute ()
   {
+    int divisor = Divisor, dividend = Dividend;
+
     if (DivisorKey is not null)
     {
-      Divisor = Data[DivisorKey] is int dvs ? dvs : throw Err.ThrowBadInput("int", $"{Data[DivisorKey].GetType()}");
+      divisor = Data[DivisorKey] is int dvs ? dvs : throw Err.ThrowBadInput("int", $"{Data[DivisorKey].GetType()}");
     }
 
-    Dividend = Data[DividendKey] is int dvd ? dvd : throw Err.ThrowBadInput("int", $"{Data[DividendKey].GetType()}");
+    if (DividendKey is not null)
+    {
+      dividend = Data[DividendKey] is int dvd ? dvd : throw Err.ThrowBadInput("int", $"{Data[DividendKey].GetType()}");
+    }
 
-    if (Divisor == 0)
+    if (divisor == 0)
       throw Err.ThrowBadResult("Cannot divide by zero.");
 
-    int quotient = Dividend / Divisor;
+    int quotient = dividend / divisor;
     Data[OutputKey] = quotient;
-    Log(MsgClass.Debug, $"{Dividend} / {Divisor} = {quotient}", this);
+    Log(MsgClass.Debug, $"{dividend} / {divisor} = {quotient}", this);
     Status = Pass;
   }
 }

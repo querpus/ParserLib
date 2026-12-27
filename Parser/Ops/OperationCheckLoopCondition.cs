@@ -5,6 +5,7 @@ namespace Parser.Ops;
 /// <summary>This is placed at the start of a while loop.</summary>
 public sealed class OperationCheckLoopCondition : Operation, IValidateOperation
 {
+  [OperationAttributeDefaultValue(DNE)]
   public int BreakTarget { get; set; } = DNE;
   public string? CursorKey { get; set; }
   public string? Condition { get; set; }

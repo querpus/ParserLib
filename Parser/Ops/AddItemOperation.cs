@@ -3,10 +3,12 @@ namespace Parser.Ops;
 [OperationElementName("AddItem")]
 public class AddItemOperation : Operation, IPlaceholderOperation, IValidateOperation
 {
+  [OperationAttributeName("list_var")]
   public string? ListKey { get; set; }
   /// <summary>A dictionary of property names and data keys to pull their value from.</summary>
   [OperationListProperties]
   public IList<ContentProperty> Parameters { get; set; } = [];
+  [OperationAttributeName("type")]
   public string? Type { get; set; }
   [NotNull]
   protected Type? ObjType { get; set; }

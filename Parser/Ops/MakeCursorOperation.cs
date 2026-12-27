@@ -8,7 +8,7 @@ public class MakeCursorOperation : Operation
 
   [OperationAttributeName("content_var")]
   public string? ContentKey { get; set; }
-
+  [OperationAttributeDefaultValue(DNE)]
   [OperationAttributeName("position")]
   public int Position { get; set; } = DNE;
 

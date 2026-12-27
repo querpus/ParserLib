@@ -63,7 +63,6 @@ public partial class OperationForm : Form
         getParamBox(i).Visible = false;
         getParamLabel(i).Visible = false;
       }
-
     }
     TextBox getParamBox (int index) => index switch
     {
@@ -143,6 +142,14 @@ public partial class OperationForm : Form
         writeParam(3, "Read Mode", rddtop.Mode);
         writeParam(4, "Length", rddtop.Length, true);
         writeParam(5, "Length Key", rddtop.LengthKey, true);
+        writeParam(6, "Encoding", rddtop.Encoding);
+        break;
+      case InitializeOperation iop:
+        OpTypeBox.Text = "Initialize";
+        writeParam(1, "Initial Key", iop.InitialKey);
+        writeParam(2, "Collection Type", iop.Type);
+        writeParam(3, "Value Type", iop.ValueType);
+        writeParam(4, "Key Type", iop.KeyType, true);
         break;
       case IfBlockConditional option:
         OpTypeBox.Text = "IfBlock";
@@ -152,10 +159,21 @@ public partial class OperationForm : Form
         writeParam(1, "Cursor Key", fcop.CursorKey);
         writeParam(2, "Length Key", fcop.LengthKey, true);
         writeParam(3, "Length", fcop.Length, true);
-        OpTypeBox.Text = "ForCountOperation";
+        OpTypeBox.Text = "ForCount";
         break;
       case IOperation operation:
         OpTypeBox.Text = operation.TypeName;
+        Library libref = Library.InitializeLibrary();
+        var attributes = libref.LookupOperation(operation)?.Attributes.Where(kvp => !kvp.Key.Like("skip", "continue_on_fail"));
+
+        if (attributes != null)
+        {
+          for (int i = 1; i <= 6 && i <= attributes.ICount; i++)
+          {
+            writeParam(i, attributes[i - 1].Key, attributes[i - 1].Value.GetValue(operation));
+          }
+        }
+
         break;
       default:
         OpTypeBox.Text = "";

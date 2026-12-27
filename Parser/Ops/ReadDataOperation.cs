@@ -18,10 +18,12 @@ public sealed class ReadDataOperation : Operation, IValidateOperation
   [OperationAttributeName("length_var")]
   public string? LengthKey { get; set; }
   [OperationAttributeName("length")]
+  [OperationAttributeDefaultValue(DNE)]
   public int Length { get; set; } = DNE;
   [OperationAttributeName("mode")]
   public string? Mode { get; set; }
   [OperationAttributeName("position")]
+  [OperationAttributeDefaultValue(DNE)]
   public int Position { get; set; } = DNE;
   [OperationAttributeName("position_var")]
   public string? PositionKey { get; set; }

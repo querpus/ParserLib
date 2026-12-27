@@ -7,15 +7,6 @@ using Parser.Specification;
 
 namespace Parser;
 
-public sealed class OperationMetadata
-{
-  public const string RuleType = "Rule";
-  public required string ElementName { get; init; }
-  public required Type OperationType { get; init; }
-  public IDictionary<string, PropertyInfo> Attributes { get; init; } = new Dictionary<string, PropertyInfo>();
-  public PropertyInfo? ElementList { get; set; }
-}
-
 public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IReadOnlyCollection<Spec>
 {
   private readonly Dictionary<string, Spec> _specs = [];
@@ -26,16 +17,29 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
     [.. _specs.Select(
       item => new KeyValuePair<string, ReadOnlyCollection<InferenceNode>>(item.Key, item.Value.FileInferences)) ?? throw new InvalidOperationException("Library must be initialized.")];
   private static bool Loaded { get; set; }
-  private Library ()
-  {
-    Add(DefaultSpec.SpecLoader.Name, DefaultSpec.SpecLoader);
-    Add(DefaultSpec.TextByLines.Name, DefaultSpec.TextByLines);
-    Add(DefaultSpec.Unknown.Name, DefaultSpec.Unknown);
-  }
   public TimeSpan InitTime { get; private set; }
   public Spec this[string key] { get => _specs[key.ToLower(CIIC)]; set => _specs[key.ToLower(CIIC)] = value; }
   public Spec? Lookup (string? name) => name is not null && TryGetValue(name, out Spec? spec) ? spec : null;
   public OperationMetadata? LookupOperation (Type? type) => type is not null ? _operations_by_type.GetValueOrDefault(type) : null;
+  public OperationMetadata? LookupOperation (IOperation? operation)
+  {
+    if (operation is null)
+      return null;
+
+    Type optype = operation.GetType();
+
+    bool exists = _operations_by_type.ContainsKey(optype);
+
+    if (exists)
+    {
+      return _operations_by_type[optype];
+    }
+    else
+    {
+      return null;
+    }
+  }
+
   public OperationMetadata? LookupOperation (string? name) => name is not null ? _operations.GetValueOrDefault(name) : null;
   public Spec LookupOrDefault (string? name)
   {
@@ -68,7 +72,7 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
 
     Stopwatch timer = Stopwatch.StartNew();
 
-    Instance = new();
+    Instance = [];
 
     foreach (string file in Directory.GetFiles(Environment.CurrentDirectory, "*.dll"))
     {
@@ -82,7 +86,7 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
       }
     }
 
-    List<Assembly> assemblies = [.. AppDomain.CurrentDomain.GetAssemblies()];
+    Collection<Assembly> assemblies = [.. AppDomain.CurrentDomain.GetAssemblies()];
     foreach (Assembly assembly in assemblies.OrderBy(static i => i.GetName().Name))
     {
 
@@ -93,20 +97,48 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
       {
         if (type.GetCustomAttribute<OperationElementNameAttribute>(false) is { } attr)
         {
-          OperationMetadata om = new() { ElementName = attr.ElementName, OperationType = type };
-          Instance._operations.Add(attr.ElementName, om);
-          Instance._operations_by_type.Add(type, om);
+          Dictionary<string, PropertyInfo> attributes = [];
+          Dictionary<string, object?> defaults = [];
 
-          foreach (var pinfo in type.GetProperties().Where(pi => pi.GetCustomAttributes<OperationAttributeNameAttribute>(true).IsNotEmpty))
+          foreach (PropertyInfo pinfo in type.GetProperties().Where(pi => pi.GetCustomAttributes<OperationAttributeNameAttribute>(true).IsNotEmpty))
           {
             string? attrname = pinfo.GetCustomAttributes<OperationAttributeNameAttribute>(true).SingleOrDefault()?.AttributeName;
+            object? defvalue = pinfo.GetCustomAttributes<OperationAttributeDefaultValueAttribute>(true).SingleOrDefault()?.DefaultValue;
             if (attrname is null)
               continue;
-            om.Attributes.Add(attrname, pinfo);
+            attributes.Add(attrname, pinfo);
+            defaults.Add(attrname, defvalue);
           }
 
-          var prop_list = type.GetProperties().Where(pi => pi.GetCustomAttributes<OperationListPropertiesAttribute>(true).IsNotEmpty);
-          om.ElementList = prop_list.SingleOrDefault();
+          PropertyInfo? element_prop = type.
+            GetProperties().
+            SingleOrDefault(pi => pi.GetCustomAttributes<OperationListPropertiesAttribute>(true).IsNotEmpty);
+          string? element_prop_type = element_prop is not null ? OperationMetadata.PropertyType : null;
+
+          PropertyInfo? element_rule =
+            type.
+            GetProperties().
+            SingleOrDefault(pi => pi.GetCustomAttributes<OperationRuleComponentAttribute>(true).IsNotEmpty);
+
+          if (element_rule is not null && element_prop is not null)
+          {
+            Err.ThrowBadDef("You cannot place both OperationRuleComponent and OperationListProperties attributes on a single operation.");
+          }
+
+          element_prop ??= element_rule;
+          element_prop_type = element_rule is null ? element_prop_type : OperationMetadata.RuleType;
+
+          OperationMetadata om = new()
+          {
+            ElementName = attr.ElementName,
+            OperationType = type,
+            Attributes = attributes,
+            ElementList = element_prop,
+            ElementListType = element_prop_type,
+            DefaultValues = defaults,
+          };
+          Instance._operations.Add(attr.ElementName, om);
+          Instance._operations_by_type.Add(type, om);
 
           //An IOperation can't be a Spec, and should not contain them.
           continue;

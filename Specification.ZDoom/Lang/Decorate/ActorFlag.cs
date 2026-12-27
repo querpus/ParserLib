@@ -2,11 +2,13 @@ using System;
 
 namespace Specification.ZDoom.Lang.Decorate;
 
+[Flags]
 public enum IndexMod
 {
-  AtIndex,
-  Before,
-  After
+  AtIndex = 0,
+  Before = 1,
+  After = 2,
+  NoIncrement = 4
 }
 
 public abstract class ActorStateObj
@@ -17,6 +19,7 @@ public abstract class ActorStateObj
 
 public class Frame : ActorStateObj
 {
+  public override IndexMod Mod { get; set => object.DoNothing(); } = IndexMod.AtIndex;
   public char Letter { get; set; }
   public int Duration { get; set; }
   public bool Bright { get; set; }

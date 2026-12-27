@@ -5,12 +5,13 @@ namespace Parser.Ops;
 [OperationElementName("Jump")]
 public class JumpOperation : Operation, IValidateOperation
 {
+  [OperationAttributeDefaultValue(DNE)]
   [OperationAttributeName("target")]
-  public int TargetIndex { get; init; } = DNE;
+  public int TargetIndex { get; set; } = DNE;
   [OperationAttributeName("target_var")]
-  public string? TargetIndexVar { get; init; }
+  public string? TargetIndexVar { get; set; }
   [OperationAttributeName("name")]
-  public string? TargetLabel { get; init; }
+  public string? TargetLabel { get; set; }
 
   public void Validate ()
   {

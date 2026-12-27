@@ -4,6 +4,7 @@ namespace Parser.Ops;
 public sealed class CheckCountOperation : Operation
 {
   [OperationAttributeName("target")]
+  [OperationAttributeDefaultValue(DNE)]
   public int Target { get; set; } = DNE;
   [OperationAttributeName("cursor_var")]
   public string? CursorKey { get; set; }

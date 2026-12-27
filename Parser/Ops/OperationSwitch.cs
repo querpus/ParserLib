@@ -4,10 +4,10 @@ namespace Parser.Ops;
 
 public class OperationSwitch : Operation, IPlaceholderOperation
 {
-  public required string ConditionString { get; init; }
+  public string? ConditionString { get; set; }
   public Collection<SwitchCaseItem> Cases { get; init; } = [];
   public SwitchCaseItem? Default { get; init; }
-  protected ParsedExpression Expression => (field) ?? (field = (ParsedExpression) ConditionString);
+  protected ParsedExpression Expression => (field) ?? (field = (ParsedExpression) (ConditionString ?? SE));
   protected override void Execute ()
   {
     object? result = Expression.Evaluate(Data);

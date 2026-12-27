@@ -32,12 +32,14 @@ public static class OperationSerializer
       string? attr_value = cur_value switch
       {
         null => null,
+        _ when cur_value.Equals(om.DefaultValues[attr_name]) => null,
         string s => s,
         int i => i.ToString(CIIC),
         decimal d => d.ToString(CIIC),
-        ISerializable serializable => serializable.Serialize(),
         bool b => b.ToString(),
+        //ISerializable serializable => serializable.Serialize(),
         IEnumerable<string> string_list => string_list.TextJoin(" "),
+        //IEnumerable<ISerializable> serial_list => serial_list.TextJoin(" "),
         _ => cur_value.ToString()
       };
 
@@ -46,10 +48,7 @@ public static class OperationSerializer
         continue;
       }
 
-      if (attr_value.Equals()
-
       result += " " + attr_name + "='" + attr_value + "'";
-
     }
 
     Collection<string> internal_content = [];
@@ -98,7 +97,7 @@ public static class OperationFactory
 
   private static string? GetA (string name, XElement? parent = null) => parent?.Attribute(name)?.Value;
   private static int GetI (string name, XElement? parent = null) => GetA(name, parent)?.ToInt(-1) ?? -1;
-  private static string GetS (string name, XElement? parent = null) => GetA(name, parent) ?? SE;
+  private static string? GetS (string name, XElement? parent = null) => GetA(name, parent);
   //private static bool GetB (string name, XElement? parent = null, bool valueIfNull = false) => GetA(name, parent)?.ToBool(valueIfNull) ?? valueIfNull;
   private static Collection<IOperation> GetOps (XElement? parent = null)
   {
@@ -137,11 +136,11 @@ public static class OperationFactory
     Collection<ContentProperty> result = [];
     foreach (XElement prop in parent?.Elements(NS + "Property") ?? [])
     {
-      string name = GetS("name", prop);
+      string? name = GetS("name", prop);
       string? cvar = GetA("content_var", prop);
       string? cont = GetA("content", prop);
 
-      ContentProperty prop_def = new() { Content = cont, ContentKey = cvar, PropertyName = name };
+      ContentProperty prop_def = new() { Content = cont, ContentKey = cvar, PropertyName = name ?? SE };
       result.Add(prop_def);
     }
     return result;
@@ -162,31 +161,31 @@ public static class OperationFactory
       //int divisor = GetI("divisor", element);
       //int dividend = GetI("dividend", element);
 
-      string initial_var = GetS("initial_var", element);
-      string target_var = GetS("target_var", element);
-      string output_var = GetS("output_var", element);
-      string input_var = GetS("input_var", element);
-      string content_var = GetS("content_var", element);
-      string cursor_var = GetS("cursor_var", element);
-      string position_var = GetS("position_var", element);
-      string length_var = GetS("length_var", element);
-      string list_var = GetS("list_var", element);
-      string user_var = GetS("user_var", element);
-      string check_var = GetS("check_var", element);
+      string? initial_var = GetS("initial_var", element);
+      string? target_var = GetS("target_var", element);
+      string? output_var = GetS("output_var", element);
+      string? input_var = GetS("input_var", element);
+      string? content_var = GetS("content_var", element);
+      string? cursor_var = GetS("cursor_var", element);
+      string? position_var = GetS("position_var", element);
+      string? length_var = GetS("length_var", element);
+      string? list_var = GetS("list_var", element);
+      string? user_var = GetS("user_var", element);
+      string? check_var = GetS("check_var", element);
       //string dividend_var = GetS("dividend_var", element);
       //string divisor_var = GetS("divisor_var", element);
       //string extracted_var = GetS("extracted_var", element);
 
-      string condition = GetS("condition", element);
-      string message = GetS("message", element);
-      string value = GetS("value", element);
-      string name = GetS("name", element);
-      string type = GetS("type", element);
-      string key_type = GetS("key_type", element);
-      string value_type = GetS("value_type", element);
-      string endian = GetS("endian", element);
-      string encoding = GetS("encoding", element);
-      string pattern = GetS("pattern", element);
+      string? condition = GetS("condition", element);
+      string? message = GetS("message", element);
+      string? value = GetS("value", element);
+      string? name = GetS("name", element);
+      string? type = GetS("type", element);
+      string? key_type = GetS("key_type", element);
+      string? value_type = GetS("value_type", element);
+      string? endian = GetS("endian", element);
+      string? encoding = GetS("encoding", element);
+      string? pattern = GetS("pattern", element);
       //string tokenizer = GetS("tokenizer", element);
 
       //bool strict = GetB("strict", element);
@@ -445,7 +444,7 @@ public static class OperationFactory
         },
         "Prompt" => new PromptOperation
         {
-          Message = message,
+          Message = message ?? SE,
           UserKey = user_var,
           Validation = null, //TODO: Add validation support! regex?
         },
