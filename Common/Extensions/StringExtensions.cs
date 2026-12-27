@@ -45,24 +45,18 @@ public static class StringExtensions
 
       return text.PreReplace(changed_pos) + replacement + text.PostReplace(changed_pos, changed_length);
     }
-    public string Replace (IEnumerable<string> lfs, IEnumerable<string> rws)
+    public string Replace (IEnumerable<string> lfs, IEnumerable<string> rws, StringComparison sc = SCO)
     {
-      Collection<string> lfsc = [.. lfs];
-      Collection<string> rwsc = [.. rws];
+      var both = lfs.Zip(rws);
 
       if (text is null)
-        return string.Empty;
+        return SE;
 
-      if (lfsc.Count != rwsc.Count)
-        throw new ArgumentException("lfs and rws must be equal in size.", nameof(rws));
-
-      for (int i = 0; i < lfsc.Count; i++)
+      foreach (var (lf, rw) in both)
       {
-        string lf = lfsc[i];
-        string rw = rwsc[i];
-
-        text = text.Replace(lf, rw, SCO);
+        text = text.Replace(lf, rw, sc);
       }
+
       return text;
     }
     public string Replace (ReplaceNode node, RegexOptions options = ROIPW) => node?.ReplaceRegex(text ?? SE, options) ?? SE;

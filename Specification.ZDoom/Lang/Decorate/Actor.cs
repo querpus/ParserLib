@@ -9,4 +9,5 @@ public class Actor
 
   public Collection<ActorProperty> Properties { get; } = [];
   public Collection<ActorFlag> Flags { get; } = [];
+  public Collection<ActorStateObj> StateObjects { get; } = [];
 }
