@@ -1,4 +1,4 @@
-namespace Parser.Ops;
+namespace Parser.Ops.Meta;
 
 [AttributeUsage(AttributeTargets.Property)]
 public sealed class OperationAttributeNameAttribute (string attributeName) : Attribute

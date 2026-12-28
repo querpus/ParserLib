@@ -19,6 +19,7 @@ global using Common.RegExp;
 global using Parser.Exceptions;
 global using Parser.Nodes;
 global using Parser.Ops;
+global using Parser.Ops.Meta;
 global using Parser.Tokens;
 
 global using static Common.Debug;

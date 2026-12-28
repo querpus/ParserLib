@@ -3,8 +3,13 @@ namespace Parser.Ops;
 [OperationElementName("Continue")]
 public sealed class ContinueOperation : Operation, IEquatable<ContinueOperation>, IValidateOperation
 {
+  [OperationAttributeDefaultValue(DNE)]
+  [OperationAttributeName("target")]
   public int Target { get; set; } = DNE;
+  [OperationAttributeName("cursor_var")]
   public string? CursorKey { get; set; }
+  [OperationAttributeDefaultValue(0)]
+  [OperationAttributeName("increment")]
   public int Increment { get; set; }
 
   public ContinueOperation (int continue_target, int increment, string cursor_key)

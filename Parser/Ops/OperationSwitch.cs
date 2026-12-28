@@ -2,7 +2,7 @@ using Parser.Condition;
 
 namespace Parser.Ops;
 
-public class OperationSwitch : Operation, IPlaceholderOperation
+public class SwitchOperation : Operation, IPlaceholderOperation
 {
   public string? ConditionString { get; set; }
   public Collection<SwitchCaseItem> Cases { get; init; } = [];

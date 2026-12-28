@@ -4,7 +4,8 @@ namespace Parser.Ops;
 public sealed class ForCountOperation : LoopOperation
 {
   [OperationAttributeName("length")]
-  public int Length { get; set; } = -1;
+  [OperationAttributeDefaultValue(DNE)]
+  public int Length { get; set; } = DNE;
   [OperationAttributeName("length_var")]
   public string? LengthKey { get; set; }
 

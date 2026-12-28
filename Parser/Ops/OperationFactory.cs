@@ -88,7 +88,19 @@ public static class OperationSerializer
     return result;
   }
 
-  public static string SerializeStrategy (OperationStrategy? strat) => "TODO: FInish me.";
+  public static string SerializeStrategy (OperationStrategy? strat)
+  {
+    string result = "<Strategy name=\"default\">\n";
+
+    foreach (IOperation op in strat ?? [])
+    {
+      result += $"  {op.Serialize()}\n";
+    }
+
+    result += "</Strategy>";
+
+    return result;
+  }
 }
 
 public static class OperationFactory
@@ -332,7 +344,7 @@ public static class OperationFactory
           ForEachOperation or
           ReadDataOperation or
           IfOperation or
-          OperationSwitch or
+          SwitchOperation or
           ExternalOperation<dynamic, object> or
           WhileOperation
         )
@@ -423,7 +435,7 @@ public static class OperationFactory
         // correct target index during unpacking.
         //"Break" => new BreakOperation(),
         //"Continue" => new ContinueOperation(),
-        "Switch" => new OperationSwitch
+        "Switch" => new SwitchOperation
         {
           ConditionString = condition,
           Cases = [.. GetSwitchCases(element)],

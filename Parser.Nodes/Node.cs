@@ -12,6 +12,43 @@ public abstract class Node : INode
 
   public override string ToString () => $"{this.TypeName} (C:{Children.Count}, P:{Properties.Count}, D:{Data.Count})";
   public abstract string Serialize ();
+  [SS("regex")]
+  protected const string DataValue = @"\$\{(?'key'\w+)\}";
+  [SS("regex")]
+  protected const string NodeValue = @"&\{(?'key'\w+)\}";
+  [SS("regex")]
+  protected const string ChildrenValue = @"%\{(?'delim'[^}]*)\}";
+  protected string ParseSerializer (string format)
+  {
+    string result = format;
+
+    MatchCollection data_reps = Regex.Matches(result, DataValue);
+    MatchCollection prop_reps = Regex.Matches(result, NodeValue);
+    MatchCollection chld_reps = Regex.Matches(result, ChildrenValue);
+
+    foreach (Match entry in data_reps.Cast<Match>())
+    {
+      string key = entry.Groups["key"].Value;
+      string val = $"{Data[key]}";
+      result = result.Replace(entry.Index, entry.Length, val);
+    }
+
+    foreach (Match entry in prop_reps.Cast<Match>())
+    {
+      string key = entry.Groups["key"].Value;
+      string val = $"{Properties[key].Serialize()}";
+      result = result.Replace(entry.Index, entry.Length, val);
+    }
+
+    foreach (Match entry in chld_reps.Cast<Match>())
+    {
+      string delim = entry.Groups["delim"].Value;
+      string val = $"{Children.Serialize(delim)}";
+      result = result.Replace(entry.Index, entry.Length, val);
+    }
+
+    return result;
+  }
   public bool Equals (INode? other) => ((INode) this).Equals(other);
   protected static void PrintItem (int indent, object item)
   {

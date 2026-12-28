@@ -1,7 +1,7 @@
 namespace Parser.Ops;
 
 /// <summary>The interface for all operations in the parser.</summary>
-public interface IOperation
+public interface IOperation : ISerializable
 {
   #region Events
   event EventHandler<EventArgs>? OperationInterrupt;
@@ -22,4 +22,6 @@ public interface IOperation
   /// <param name="cont">Specifies that the operation should not stop the parser upon failure.</param>
   /// <param name="skip">Specifies that the operation should be skipped.</param>
   void ApplyProperties (bool cont, bool skip);
+
+  string ISerializable.Serialize () => OperationSerializer.Serialize(this) ?? SE;
 }
