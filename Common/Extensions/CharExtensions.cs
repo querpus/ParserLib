@@ -16,7 +16,7 @@ public static class CharExtensions
       DEL => '␡',
       _ => c
     };
-    public bool IsAlphanumeric () =>
+    public bool IsAlphanumeric =>
       c.IsLC || c.IsUC || c.In('0'..'9');
     /// <summary>Checks if this character is lowercase a thru z.</summary>
     /// <returns>true is the character is between ascii 'a' and 'z', false otherwise.</returns>

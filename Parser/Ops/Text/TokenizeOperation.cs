@@ -20,6 +20,7 @@ public class TokenizeOperation : Operation
       if (Tokenizer.Like(["xparser", "tokenfactory"]) || Tokenizer is null)
       {
         TokenFactory factory = new(Spec, AdditionalRules);
+        //TODO: Add events to TokenFactory for each rule.
         Data[OutputKey] = (ReadOnlyCollection<IToken>) [.. factory.Tokenize(input)];
       }
       else if (Tokenizer.Like(["capture", "cap", "capturetokenizer"]))

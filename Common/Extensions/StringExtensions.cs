@@ -76,7 +76,7 @@ public static class StringExtensions
       }
       return text;
     }
-    public bool IsAlphanumeric => text.All(item => item.IsAlphanumeric());
+    public bool IsAlphanumeric => text.All(item => item.IsAlphanumeric);
     public bool IsControl => text.All(item => item.IsCtrl);
     /// <summary>Checks to see if the string contains only whitespace.</summary>
     /// <remarks>This is <see langword="true"/> if the string is empty, but <see langword="false"/> if the string is <see langword="null"/>.</remarks>
