@@ -13,6 +13,8 @@ public class TokenizeOperation : Operation
   [OperationProperty("tokenizer", "Tokenizer Type")]
   public string? Tokenizer { get; set; }
 
+  private void TokenRuleComplete (object? sender, EventArgs e) => InvokeInterrupt(sender, e);
+
   protected override void Execute ()
   {
     if (Data[InputKey] is string input)
@@ -20,6 +22,7 @@ public class TokenizeOperation : Operation
       if (Tokenizer.Like(["xparser", "tokenfactory"]) || Tokenizer is null)
       {
         TokenFactory factory = new(Spec, AdditionalRules);
+        factory.TokenRuleCompleted += TokenRuleComplete;
         //TODO: Add events to TokenFactory for each rule.
         Data[OutputKey] = (ReadOnlyCollection<IToken>) [.. factory.Tokenize(input)];
       }

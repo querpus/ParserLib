@@ -99,6 +99,7 @@ public abstract class Operation : IOperation
   /// <summary>Constructor for an operation object.</summary>
   protected Operation () { }
   #endregion
+  protected void InvokeInterrupt (object? sender, EventArgs e) => OperationInterrupt?.Invoke(sender, e);
   /// <summary>This method is the entry point for all operations.</summary>
   /// <param name="parser_ref">The reference to the parser executing this operation.</param>
   /// <returns>An <see cref="OpStatus"/> reflecting the result of the operation. Failures will be thrown,

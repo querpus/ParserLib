@@ -10,6 +10,8 @@ namespace Parser.Tokens;
 /// <remarks>Each match is a token.</remarks>
 public sealed class TokenFactory : ITokenizer<IToken>
 {
+  public event EventHandler<EventArgs>? TokenRuleCompleted;
+
   IEnumerable<IToken> ITokenizer<IToken>.Tokenize (string input) => Tokenize(input);
   IEnumerable<IToken> ITokenizer<IToken>.Tokens => Tokens;
   #region Private Fields
@@ -289,6 +291,7 @@ public sealed class TokenFactory : ITokenizer<IToken>
       try
       {
         RuleAction.Invoke();
+        TokenRuleCompleted?.Invoke(this, new());
       }
       catch (OperationException e)
       {
