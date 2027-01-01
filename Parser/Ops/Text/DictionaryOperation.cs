@@ -12,10 +12,10 @@ public class DictionaryOperation : Operation
   protected Regex OpRegex => new(RegexList.Combined, _options);
   protected Regex OpRegexFail => _full_match_fail is null ? OpRegex : new(_full_match_fail, _options);
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "Input Key")]
   public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "output Key")]
   public string? OutputKey { get; set; }
   public required RxSCollection RegexList { get; init; } = [];
   protected override void Execute ()
@@ -42,7 +42,7 @@ public class DictionaryOperation : Operation
           result.AddRange(mdds);
         }
       }
-      if (result.Count != list.Count() && _fullMatchText)
+      if (result.Count != list.ICount && _fullMatchText)
       {
         Log(MsgClass.Error, $"Not all input strings matched. Expected {list.Count()}, got {result.Count}.", this);
       }

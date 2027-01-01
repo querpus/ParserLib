@@ -6,7 +6,7 @@ namespace Parser;
 [OperationElementName("Strategy")]
 public sealed class OperationStrategy : IOperation, IList<IOperation>
 {
-  [OperationAttributeName("name")]
+  [OperationProperty(AttributeName = "name")]
   public string Name { get; set; } = SE;
   /// <summary>Gets the collection of operations.</summary>
   public Collection<IOperation> Operations { get; init; } = [];

@@ -3,10 +3,9 @@ namespace Parser.Ops;
 [OperationElementName("CheckCount")]
 public sealed class CheckCountOperation : Operation
 {
-  [OperationAttributeName("target")]
-  [OperationAttributeDefaultValue(DNE)]
+  [OperationProperty("target", "Target Index", DNE)]
   public int Target { get; set; } = DNE;
-  [OperationAttributeName("cursor_var")]
+  [OperationProperty("cursor_var", "cursor Key")]
   public string? CursorKey { get; set; }
 
   public CheckCountOperation (string cursor_key, int break_target)

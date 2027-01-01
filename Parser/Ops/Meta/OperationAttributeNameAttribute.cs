@@ -1,15 +1,17 @@
 namespace Parser.Ops.Meta;
 
+/// <summary>This attribute defines serialization and display information for the <see cref="IOperation"/> object's properties.</summary>
 [AttributeUsage(AttributeTargets.Property)]
-public sealed class OperationAttributeNameAttribute (string attributeName) : Attribute
+public sealed class OperationPropertyAttribute () : Attribute
 {
-  public string AttributeName { get; init; } = attributeName;
-}
-
-/// <summary>This attribute designates a value as default, so that it is not serialized if it is equal to this value or <see langword="null"/>.</summary>
-/// <param name="default_value">The value that the serializer will interpret as not needing to be serialized.</param>
-[AttributeUsage(AttributeTargets.Property)]
-public sealed class OperationAttributeDefaultValueAttribute (object? default_value) : Attribute
-{
-  public object? DefaultValue { get; init; } = default_value;
+  [SetsRequiredMembers]
+  public OperationPropertyAttribute (string attr_name, string disp_name, object? def_value = null) : this()
+  {
+    AttributeName = attr_name;
+    DefaultValue = def_value;
+    DisplayName = disp_name;
+  }
+  public required string AttributeName { get; init; }
+  public object? DefaultValue { get; init; }
+  public string? DisplayName { get; init; }
 }

@@ -26,13 +26,13 @@ public static class OperationSerializer
 
     foreach (var kvp in om.Attributes)
     {
-      PropertyInfo prop = kvp.Value;
+      PropertyInfo prop = kvp.Value.PropertyInfo;
       object? cur_value = prop.GetValue(operation);
       string attr_name = kvp.Key;
       string? attr_value = cur_value switch
       {
         null => null,
-        _ when cur_value.Equals(om.DefaultValues[attr_name]) => null,
+        _ when cur_value.Equals(om.Attributes[attr_name].DefaultValue) => null,
         string s => s,
         int i => i.ToString(CIIC),
         decimal d => d.ToString(CIIC),
@@ -243,9 +243,10 @@ public static class OperationFactory
 
         foreach (XAttribute attr in element.Attributes())
         {
-          if (optype.Attributes.TryGetValue(attr.Name.LocalName, out var prop))
+          if (optype.Attributes.TryGetValue(attr.Name.LocalName, out var prop_meta))
           {
             var attr_value = attr.Value;
+            var prop = prop_meta.PropertyInfo;
 
             if (prop.PropertyType == typeof(int))
             {
@@ -297,7 +298,7 @@ public static class OperationFactory
         //    optype.PropertyList.SetValue(op, new Collection<ContentProperty>(GetPropertyList(element)));
         //  }
         //}
-        //OperationAttributeNameAttribute? attr_name_attr = prop.GetCustomAttribute<OperationAttributeNameAttribute>(true);
+        //OperationPropertyAttribute? attr_name_attr = prop.GetCustomAttribute<OperationPropertyAttribute>(true);
         //OperationListPropertiesAttribute? attr_list_comp = prop.GetCustomAttribute<OperationListPropertiesAttribute>(true);
         //  string parent = prop.DeclaringType?.Name ?? "<null>";
 

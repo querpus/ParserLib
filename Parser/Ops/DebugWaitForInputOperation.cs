@@ -5,7 +5,7 @@ namespace Parser.Ops;
 [OperationElementName("DebugWaitForInput")]
 public class DebugWaitForInputOperation : Operation
 {
-  [OperationAttributeName("key")]
+  [OperationProperty("key", "Keyboard Key")]
   public string? Key { get; set; }
 
   private ConsoleKey CKey => Enum.Parse<ConsoleKey>(Key ?? "Enter");

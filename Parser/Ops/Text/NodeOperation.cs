@@ -5,10 +5,10 @@ namespace Parser.Ops.Text;
 public class NodeOperation : Operation
 {
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "input Key")]
   public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "output Key")]
   public string? OutputKey { get; set; }
 
   protected override void Execute ()

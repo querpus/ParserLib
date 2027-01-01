@@ -8,8 +8,14 @@ public sealed class OperationMetadata
   public const string PropertyType = "Property";
   public required string ElementName { get; init; }
   public required Type OperationType { get; init; }
-  public required IDictionary<string, PropertyInfo> Attributes { get; init; }
+  public required IDictionary<string, AttributeMetadata> Attributes { get; init; }
   public required string? ElementListType { get; init; }
   public required PropertyInfo? ElementList { get; init; }
-  public required IDictionary<string, object?> DefaultValues { get; init; }
+}
+
+public sealed class AttributeMetadata
+{
+  public required PropertyInfo PropertyInfo { get; init; }
+  public object? DefaultValue { get; init; }
+  public string? DisplayName { get; init; }
 }

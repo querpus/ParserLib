@@ -13,11 +13,10 @@ public sealed class BreakOperation : Operation
 
   /// <summary>The position to break to.</summary>
   /// <remarks>This will usually be the position after the original loop statement.</remarks>
-  [OperationAttributeName("target")]
-  [OperationAttributeDefaultValue(DNE)]
+  [OperationProperty("target", "Target Index", DNE)]
   public int Target { get; set; } = DNE;
   /// <summary>The key storing the cursor for the current loop.</summary>
-  [OperationAttributeName("cursor_var")]
+  [OperationProperty("cursor_var", "Cursor Key")]
   public string? CursorVar { get; set; }
 
   protected override void Execute ()

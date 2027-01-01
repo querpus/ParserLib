@@ -10,6 +10,7 @@
         Performs an operation that uses and may alter or reassign the data.<br/>
       </summary>
       <remarks>
+        All Possible Results<br/>
         <see cref="F:Parser.OpStatus.Error"/> : The operation encountered a fatal error.<br/>
         <see cref="F:Parser.OpStatus.Pass"/> : The operation completed.<br/>
         <see cref="F:Parser.OpStatus.Skipped"/> : The operation was skipped or not executed. <br/>
@@ -23,7 +24,7 @@
         <see cref="F:Parser.OpStatus.FailNoSpec"/> : The operation does not have a valid <see cref="T:Parser.Spec"/>.<br/>
         <see cref="F:Parser.OpStatus.EndCommand"/> : The operation completed and was the final operation. <br/>
       </remarks>
-      <exception cref="T:Parser.UnknownOperationException"></exception>
+      <exception cref="T:Parser.OperationException">The operation encountered a problem and failed.</exception>
     </member>
   </members>
 </doc>

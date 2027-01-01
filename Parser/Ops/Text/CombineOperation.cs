@@ -9,13 +9,11 @@ public class CombineOperation : Operation
   /// <summary>The <see langword="char"/> or <see langword="string"/> to bridge the combined values of the data at <see cref="InputKey"/>.</summary>
   public object? Delimeter { get; init; }
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
-  [AllowNull]
-  public string InputKey { get; set; }
+  [OperationProperty("input_var", "Input Key")]
+  public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
-  [AllowNull]
-  public string OutputKey { get; set; }
+  [OperationProperty("output_var", "Output Key")]
+  public string? OutputKey { get; set; }
   protected override void Execute ()
   {
     if (Data[InputKey] is IEnumerable<string> list)

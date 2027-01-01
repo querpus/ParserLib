@@ -24,10 +24,10 @@ public class ExternalOperation<TIn, TOut> (Func<TIn, TOut> operation, Func<TOut,
   private readonly Func<TIn, TOut> _operation = operation;
   private readonly Func<TOut, bool> _validation = validation;
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "Input Key")]
   public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "Output Key")]
   public string? OutputKey { get; set; }
 
   protected override void Execute ()

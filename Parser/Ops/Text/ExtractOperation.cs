@@ -3,25 +3,30 @@
 namespace Parser.Ops.Text;
 
 [OperationElementName("Extract")]
-public class ExtractOperation : Operation
+public class ExtractOperation : Operation, IValidateOperation
 {
-  [AllowNull]
-  [OperationAttributeName("pattern")]
-  public string Pattern { get; set; }
+  [OperationProperty("pattern", "Pattern")]
+  public string? Pattern { get; set; }
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
-  [AllowNull]
-  public string InputKey { get; set; }
+  [OperationProperty("input_var", "Input Key")]
+  public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
-  [AllowNull]
-  public string OutputKey { get; set; }
-  [OperationAttributeName("extracted_var")]
-  [AllowNull]
-  public string ExtractedKey { get; set; }
+  [OperationProperty("output_var", "Output Key")]
+  public string? OutputKey { get; set; }
+  [OperationProperty("extracted_var", "Extracted Key")]
+  public string? ExtractedKey { get; set; }
+
+  [MemberNotNull(nameof(Pattern))]
+  public void Validate ()
+  {
+    if (Pattern.IsEmpty)
+      throw new OperationException("ExtractOperation: Pattern is null or empty.");
+  }
 
   protected override void Execute ()
   {
+    Validate();
+
     Collection<string> extracted = [];
 
     string extract (string input)

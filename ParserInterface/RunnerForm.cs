@@ -96,13 +96,16 @@ public partial class RunnerForm : Form
     AdvanceButton.Enabled = true;
     InitializeButton.Enabled = false;
     AcceptButton = AdvanceButton;
+    ResetButton.Enabled = true;
 
-    OpTreeView.Nodes[0].BackColor = Color.Green;
-    OpTreeView.Nodes[0].BackColor = Color.Green;
+    OpTreeView.Nodes[0].BackColor = Color.Yellow;
   }
 
   private void SetNodeStatus (int index, OpStatus status, Color backcolor)
   {
+    if (index == DNE)
+      return;
+
     OpTreeView.Nodes[index].BackColor = backcolor;
     OpTreeView.Nodes[index].StateImageKey = status switch
     {
@@ -119,7 +122,12 @@ public partial class RunnerForm : Form
   private void TreeViewUpdate (object? sender, ParserEventArgs e)
   {
     SetNodeStatus(e.OpIndex, e.LastStatus, Color.Green);
-    SetNodeStatus(e.NextOpIndex, OpStatus.AtStart, Color.Yellow);
+
+    if (e.NextOpIndex == DNE)
+      SetNodeStatus(e.OpIndex, e.LastStatus, Color.Red);
+    else
+      SetNodeStatus(e.NextOpIndex, OpStatus.AtStart, Color.Yellow);
+
     Application.DoEvents();
   }
 
@@ -151,10 +159,18 @@ public partial class RunnerForm : Form
 
   private void ResetButton_Click (object sender, EventArgs e)
   {
-    OpTreeView.Nodes.Foreach(node => (node as TreeNode)!.StateImageKey = "Unknown");
+    OpTreeView.Nodes.Foreach(node =>
+    {
+      TreeNode tn = (node as TreeNode)!;
+      tn.StateImageKey = "";
+      tn.BackColor = Color.White;
+    });
+    Parser = new XParser(CurrentSpec);
     AdvanceButton.Enabled = false;
     ResetButton.Enabled = false;
     InitializeButton.Enabled = true;
     AcceptButton = InitializeButton;
+    LastStatusBox.Text = "";
+    LastStatusBox.BackColor = Color.LightGray;
   }
 }

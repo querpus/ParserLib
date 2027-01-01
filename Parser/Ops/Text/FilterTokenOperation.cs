@@ -7,11 +7,11 @@ public class FilterTokenOperation : Operation
   public string StrType { get; set; }
   public string? OpData { get; set; }
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "input Key")]
   [AllowNull]
   public string InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "Output Key")]
   [AllowNull]
   public string OutputKey { get; set; }
 

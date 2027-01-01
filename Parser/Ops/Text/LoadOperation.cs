@@ -8,10 +8,10 @@ public class LoadOperation : Operation
 {
   public bool IgnoreMissing { get; set; }
   public bool LoadBinary { get; set; }
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "input Key")]
   [AllowNull]
   public string InputKey { get; set; }
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "output Key")]
   [AllowNull]
   public string OutputKey { get; set; }
   private dynamic DoLoad (string file)

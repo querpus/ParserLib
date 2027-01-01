@@ -3,11 +3,14 @@ using Parser.Condition;
 namespace Parser.Ops;
 
 /// <summary>This is placed at the start of a while loop.</summary>
-public sealed class OperationCheckLoopCondition : Operation, IValidateOperation
+[OperationElementName("CheckLoopCondition")]
+public sealed class CheckLoopConditionOperation : Operation, IValidateOperation
 {
-  [OperationAttributeDefaultValue(DNE)]
+  [OperationProperty("target", "Target Index", DNE)]
   public int BreakTarget { get; set; } = DNE;
+  [OperationProperty("cursor_var", "Cursor Key")]
   public string? CursorKey { get; set; }
+  [OperationProperty("condition", "Condition")]
   public string? Condition { get; set; }
 
   [MemberNotNull(nameof(Condition))]

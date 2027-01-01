@@ -5,7 +5,7 @@ namespace Parser.Ops;
 public sealed class LabelOperation : Operation, IPlaceholderOperation
 {
   /// <summary>The name of this label.</summary>
-  [OperationAttributeName("name")]
+  [OperationProperty("name", "Label Name")]
   public string? Name { get; set; }
   public override bool NoExecution => true;
 

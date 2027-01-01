@@ -46,11 +46,11 @@ public sealed class CursorData
   public CursorData (XParser parser)
   {
     Data = parser.Data;
-    Index = DNE;
+    Index = 0;
     Length = DNE;
   }
   #endregion
 
   public override string ToString () =>
-    $"CursorData: {(ListKey is null ? "" : $"ListKey = {ListKey}")} ( {Index} Index / {Length} Total ) = (Item at Index of ListKey) {Current}";
+    $"CursorData: {(ListKey is null ? "" : $"ListKey = {ListKey}")} [ Index = {Index} ] /* Length = {Length} */ = (Item at Index of ListKey) {Current}";
 }

@@ -8,19 +8,15 @@ public class BetweenRegexOperation : Operation
   protected RxS Assembled => new(@$"({Prefix})(?<keep>[\s\S]*?)({Suffix})");
   protected Regex OpRegex => new(Assembled, ROEC | Spec.RxOpt);
   [SS("Regex")]
-  [AllowNull]
-  [OperationAttributeName("prefix")]
-  public string Prefix { get; init; }
+  [OperationProperty("prefix", "Prefix Regex")]
+  public string? Prefix { get; set; }
   [SS("Regex")]
-  [AllowNull]
-  [OperationAttributeName("suffix")]
-  public string Suffix { get; init; }
-  [AllowNull]
-  [OperationAttributeName("input_var")]
-  public string InputKey { get; init; }
-  [AllowNull]
-  [OperationAttributeName("output_var")]
-  public string OutputKey { get; init; }
+  [OperationProperty("suffix", "Suffix Regex")]
+  public string? Suffix { get; set; }
+  [OperationProperty("input_var", "Input Key")]
+  public string? InputKey { get; set; }
+  [OperationProperty("output_var", "Output Key")]
+  public string? OutputKey { get; set; }
   private Collection<string> DoTask (string input) =>
     [.. from item in OpRegex.Matches(input) select item.Groups["keep"].Value];
   protected override void Execute ()

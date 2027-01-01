@@ -366,6 +366,9 @@
         <member name="P:Parser.Ops.BreakOperation.CursorVar">
             <summary>The key storing the cursor for the current loop.</summary>
         </member>
+        <member name="T:Parser.Ops.CheckLoopConditionOperation">
+            <summary>This is placed at the start of a while loop.</summary>
+        </member>
         <member name="T:Parser.Ops.DebugPrintKeyOperation">
             <summary>Prints a key that implements <see cref="T:Common.IPrintable"/>.</summary>
             <remarks>If the key does not implement <see cref="T:Common.IPrintable"/>, nothing happens, and the operation returns <see cref="F:Parser.OpStatus.Skipped"/>.</remarks>
@@ -467,6 +470,30 @@
         <member name="P:Parser.Ops.LoopOperation.InnerOperations">
             <summary>The inner operations with the breaks and continues configured.</summary>
         </member>
+        <member name="T:Parser.Ops.Meta.OperationPropertyAttribute">
+            <summary>This attribute defines serialization and display information for the <see cref="T:Parser.Ops.IOperation"/> object's properties.</summary>
+        </member>
+        <member name="M:Parser.Ops.Meta.OperationPropertyAttribute.#ctor">
+            <summary>This attribute defines serialization and display information for the <see cref="T:Parser.Ops.IOperation"/> object's properties.</summary>
+        </member>
+        <member name="T:Parser.Ops.Meta.OperationListPropertiesAttribute">
+            <summary>Use this to mark an operation property to be loaded from XML, that has child elements following this format:
+            <c>&lt;Property name="prop_name" content_var="key_in_data"/></c>
+            </summary>
+        </member>
+        <member name="M:Parser.Ops.Meta.OperationListPropertiesAttribute.#ctor">
+            <summary>Use this to mark an operation property to be loaded from XML, that has child elements following this format:
+            <c>&lt;Property name="prop_name" content_var="key_in_data"/></c>
+            </summary>
+        </member>
+        <member name="T:Parser.Ops.Meta.OperationRuleComponentAttribute">
+            <summary>Use this to mark an operation property to be loaded from XML, that has child elements following the rule format.
+            </summary>
+        </member>
+        <member name="M:Parser.Ops.Meta.OperationRuleComponentAttribute.#ctor">
+            <summary>Use this to mark an operation property to be loaded from XML, that has child elements following the rule format.
+            </summary>
+        </member>
         <member name="T:Parser.Ops.Operation">
             <summary>
             The abstract base class for operations. All operations should inherit from <see cref="T:Parser.Ops.Operation"/>.<br/>
@@ -534,35 +561,6 @@
             <exception cref="T:Parser.Exceptions.OperationException"></exception>
             <exception cref="T:Parser.Exceptions.OperationBadDefinitionException">Method was not overridden, or NoExecute was not set.</exception>
         </member>
-        <member name="T:Parser.Ops.OperationAttributeDefaultValueAttribute">
-            <summary>This attribute designates a value as default, so that it is not serialized if it is equal to this value or <see langword="null"/>.</summary>
-            <param name="default_value">The value that the serializer will interpret as not needing to be serialized.</param>
-        </member>
-        <member name="M:Parser.Ops.OperationAttributeDefaultValueAttribute.#ctor(System.Object)">
-            <summary>This attribute designates a value as default, so that it is not serialized if it is equal to this value or <see langword="null"/>.</summary>
-            <param name="default_value">The value that the serializer will interpret as not needing to be serialized.</param>
-        </member>
-        <member name="T:Parser.Ops.OperationCheckLoopCondition">
-            <summary>This is placed at the start of a while loop.</summary>
-        </member>
-        <member name="T:Parser.Ops.OperationListPropertiesAttribute">
-            <summary>Use this to mark an operation property to be loaded from XML, that has child elements following this format:
-            <c>&lt;Property name="prop_name" content_var="key_in_data"/></c>
-            </summary>
-        </member>
-        <member name="M:Parser.Ops.OperationListPropertiesAttribute.#ctor">
-            <summary>Use this to mark an operation property to be loaded from XML, that has child elements following this format:
-            <c>&lt;Property name="prop_name" content_var="key_in_data"/></c>
-            </summary>
-        </member>
-        <member name="T:Parser.Ops.OperationRuleComponentAttribute">
-            <summary>Use this to mark an operation property to be loaded from XML, that has child elements following the rule format.
-            </summary>
-        </member>
-        <member name="M:Parser.Ops.OperationRuleComponentAttribute.#ctor">
-            <summary>Use this to mark an operation property to be loaded from XML, that has child elements following the rule format.
-            </summary>
-        </member>
         <member name="T:Parser.Ops.PromptOperation">
             <summary>Prompts for input, and stores the input.
             Optionally validates the input as well.</summary>
@@ -576,6 +574,7 @@
             <summary><summary>
         Performs an operation that uses and may alter or reassign the data.<br />
       </summary><remarks>
+        All Possible Results<br />
         <see cref="F:Parser.OpStatus.Error" /> : The operation encountered a fatal error.<br />
         <see cref="F:Parser.OpStatus.Pass" /> : The operation completed.<br />
         <see cref="F:Parser.OpStatus.Skipped" /> : The operation was skipped or not executed. <br />
@@ -588,7 +587,7 @@
         <see cref="F:Parser.OpStatus.FailNoSuchVarName" /> : The operation was supplied an invalid key.<br />
         <see cref="F:Parser.OpStatus.FailNoSpec" /> : The operation does not have a valid <see cref="T:Parser.Spec" />.<br />
         <see cref="F:Parser.OpStatus.EndCommand" /> : The operation completed and was the final operation. <br />
-      </remarks><exception cref="T:Parser.UnknownOperationException" /></summary>
+      </remarks><exception cref="T:Parser.OperationException">The operation encountered a problem and failed.</exception></summary>
         </member>
         <member name="P:Parser.Ops.Text.CombineOperation.Delimeter">
             <summary>The <see langword="char"/> or <see langword="string"/> to bridge the combined values of the data at <see cref="P:Parser.Ops.Text.CombineOperation.InputKey"/>.</summary>

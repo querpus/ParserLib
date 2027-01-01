@@ -3,10 +3,9 @@ namespace Parser.Ops;
 [OperationElementName("ForCount")]
 public sealed class ForCountOperation : LoopOperation
 {
-  [OperationAttributeName("length")]
-  [OperationAttributeDefaultValue(DNE)]
+  [OperationProperty("length", "Length", DNE)]
   public int Length { get; set; } = DNE;
-  [OperationAttributeName("length_var")]
+  [OperationProperty("length_var", "Length Key")]
   public string? LengthKey { get; set; }
 
   protected override IOperation ContinueOp => new ContinueOperation { Target = LoopIndex, Increment = 1, CursorKey = CursorKey };

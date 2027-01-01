@@ -11,27 +11,25 @@ public sealed class ReadDataOperation : Operation, IValidateOperation
   private bool IsText => Mode.Like("text", "string", "str");
   private bool IsValue => Mode.Like("int", "integer", "int32", "value", "short", "byte", "long", "int16", "int64");
 
-  [OperationAttributeName("cursor_var")]
+  [OperationProperty("cursor_var", "Cursor Key")]
   public string? CursorKey { get; set; }
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "Output Key")]
   public string? OutputKey { get; set; }
-  [OperationAttributeName("length_var")]
+  [OperationProperty("length_var", "Length Key")]
   public string? LengthKey { get; set; }
-  [OperationAttributeName("length")]
-  [OperationAttributeDefaultValue(DNE)]
+  [OperationProperty("length", "Length", DNE)]
   public int Length { get; set; } = DNE;
-  [OperationAttributeName("mode")]
+  [OperationProperty("mode", "Read Mode")]
   public string? Mode { get; set; }
-  [OperationAttributeName("position")]
-  [OperationAttributeDefaultValue(DNE)]
+  [OperationProperty("position", "Position Index", DNE)]
   public int Position { get; set; } = DNE;
-  [OperationAttributeName("position_var")]
+  [OperationProperty("position_var", "Position Key")]
   public string? PositionKey { get; set; }
-  [OperationAttributeName("content_var")]
+  [OperationProperty("content_var", "Content Key")]
   public string? ContentKey { get; set; }
-  [OperationAttributeName("endianness")]
+  [OperationProperty("endianness", "Endinaness")]
   public string? Endianness { get; set; }
-  [OperationAttributeName("encoding")]
+  [OperationProperty("encoding", "Encoding")]
   public string? Encoding { get; set; }
 
   private Memory<byte> ReadBytes (int count)

@@ -22,11 +22,11 @@ public class ReplaceOperation : Operation
   //TODO: Finish this
   public Collection<ReplaceNode> Nodes { get; init; } = [(RX.LnEnd, Chars.LFs)];
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "input Key")]
   [AllowNull]
   public string InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "output Key")]
   [AllowNull]
   public string OutputKey { get; set; }
 

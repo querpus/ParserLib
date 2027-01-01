@@ -12,19 +12,13 @@ public abstract class Node : INode
 
   public override string ToString () => $"{this.TypeName} (C:{Children.Count}, P:{Properties.Count}, D:{Data.Count})";
   public abstract string Serialize ();
-  [SS("regex")]
-  protected const string DataValue = @"\$\{(?'key'\w+)\}";
-  [SS("regex")]
-  protected const string NodeValue = @"&\{(?'key'\w+)\}";
-  [SS("regex")]
-  protected const string ChildrenValue = @"%\{(?'delim'[^}]*)\}";
   protected string ParseSerializer (string format)
   {
     string result = format;
 
-    MatchCollection data_reps = Regex.Matches(result, DataValue);
-    MatchCollection prop_reps = Regex.Matches(result, NodeValue);
-    MatchCollection chld_reps = Regex.Matches(result, ChildrenValue);
+    MatchCollection data_reps = Regex.Matches(result, @"\$\{(?'key'\w+)\}");
+    MatchCollection prop_reps = Regex.Matches(result, @"&\{(?'key'\w+)\}");
+    MatchCollection chld_reps = Regex.Matches(result, @"%\{(?'delim'[^}]*)\}");
 
     foreach (Match entry in data_reps.Cast<Match>())
     {

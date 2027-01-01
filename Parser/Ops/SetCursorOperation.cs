@@ -4,13 +4,13 @@ namespace Parser.Ops;
 public sealed class SetCursorOperation () : Operation, IValidateOperation
 {
   #region Serialized Properties
-  [OperationAttributeName("cursor_var")]
+  [OperationProperty("cursor_var", "Cursor Key")]
   public string? CursorKey { get; set; }
 
-  [OperationAttributeName("position")]
+  [OperationProperty("position", "Postion Index", DNE)]
   public int Position { get; set; } = DNE;
 
-  [OperationAttributeName("position_var")]
+  [OperationProperty("position_var", "Position Key")]
   public string? PositionKey { get; set; }
   #endregion
 

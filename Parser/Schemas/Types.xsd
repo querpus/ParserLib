@@ -357,6 +357,14 @@
           </xs:documentation>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="int16">
+        <xs:annotation>
+          <xs:documentation>
+            Reads 2 bytes, stored internally as a short integer.
+            If the endian attribute is not defined, this uses little-endian order.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
       <xs:enumeration value="byte">
         <xs:annotation>
           <xs:documentation>
@@ -405,22 +413,20 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:complexType name="FileInferencesType">
-    <xs:sequence>
-      <xs:choice maxOccurs="unbounded">
-        <xs:element name="And" type="FileInferencesType"/>
-        <xs:element name="Or" type="FileInferencesType"/>
-        <xs:element name="Header">
-          <xs:complexType>
-            <xs:simpleContent>
-              <xs:extension base="xs:string">
-                <xs:attribute default="4" name="length" use="optional" type="xs:int"/>
-              </xs:extension>
-            </xs:simpleContent>
-          </xs:complexType>
-        </xs:element>
-        <xs:element name="Extension" type="NonEmptyTokenType"/>
-      </xs:choice>
-    </xs:sequence>
+    <xs:choice maxOccurs="unbounded" minOccurs="0">
+      <xs:element name="And" type="FileInferencesType"/>
+      <xs:element name="Or" type="FileInferencesType"/>
+      <xs:element name="Header">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute default="4" name="length" use="optional" type="xs:int"/>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Extension" type="NonEmptyTokenType"/>
+    </xs:choice>
     <xs:attribute name="initial" type="AndOrType" default="or"/>
   </xs:complexType>
   <xs:complexType name="RequiredNameType">
@@ -443,9 +449,7 @@ True by default.
           <xs:sequence>
             <xs:choice minOccurs="0" maxOccurs="unbounded">
               <xs:element name="TokenRule" type="NamedTokenRuleDef" minOccurs="1" maxOccurs="unbounded"/>
-              <xs:element name="TokenLookup" type="NamedTokenLookupType" minOccurs="1" maxOccurs="unbounded"/>
               <xs:element name="GroupTokenRule" type="NamedGroupRuleDef" minOccurs="1" maxOccurs="unbounded"/>
-              <xs:element name="CmdSequence" type="NamedInnerInstructionSet" minOccurs="1" maxOccurs="unbounded"/>
             </xs:choice>
           </xs:sequence>
         </xs:complexType>
@@ -582,7 +586,7 @@ True by default.
         <xs:element name="Tokenize">
           <xs:annotation>
             <xs:documentation>
-              Tokenizes the string(s) in input_var and stores the resulting tokens in output_var as a TokenCollection.
+              Tokenizes the string(s) in input_var and stores the resulting tokens in output_var as a Collection&lt;IToken>.
             </xs:documentation>
           </xs:annotation>
           <xs:complexType>

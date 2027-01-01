@@ -170,7 +170,7 @@ public partial class OperationForm : Form
         {
           for (int i = 1; i <= 6 && i <= attributes.ICount; i++)
           {
-            writeParam(i, attributes[i - 1].Key, attributes[i - 1].Value.GetValue(operation));
+            writeParam(i, attributes[i - 1].Key, attributes[i - 1].Value.PropertyInfo.GetValue(operation));
           }
         }
 

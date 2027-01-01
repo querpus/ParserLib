@@ -7,10 +7,10 @@ public class RemoveCommentsOperation ([SS("Regex")] string comment, [SS("Regex")
   protected string Assembled => $"(?<_comment>{comment})|(?<_quote>{quote})";
   protected Regex OpRegex => new(Assembled);
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "input Key")]
   public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "output Key")]
   public string? OutputKey { get; set; }
 
   private string Task (string s) => s.ReplaceAllIfContainsGroup(OpRegex.Matches(s), "_comment", replaceWith);

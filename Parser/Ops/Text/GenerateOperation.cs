@@ -32,10 +32,10 @@ public class GenerateOperation<TIn, TOut> () : Operation where TOut : notnull
   protected Predicate<TIn>? Predicate { get; }
   protected Converter<TIn, TOut>? Function { get; }
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "input Key")]
   public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "output Key")]
   public string? OutputKey { get; set; }
   /// <summary>
   /// Generates a <typeparamref name="TOut"/> from a <typeparamref name="TIn"/>.

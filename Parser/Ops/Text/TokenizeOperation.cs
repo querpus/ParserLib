@@ -6,11 +6,11 @@ public class TokenizeOperation : Operation
 {
   [OperationRuleComponent]
   public Collection<TokenRule> AdditionalRules { get; set; } = [];
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "Input Key")]
   public string? InputKey { get; set; }
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "Output Key")]
   public string? OutputKey { get; set; }
-  [OperationAttributeName("tokenizer")]
+  [OperationProperty("tokenizer", "Tokenizer Type")]
   public string? Tokenizer { get; set; }
 
   protected override void Execute ()

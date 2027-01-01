@@ -97,17 +97,14 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
       {
         if (type.GetCustomAttribute<OperationElementNameAttribute>(false) is { } attr)
         {
-          Dictionary<string, PropertyInfo> attributes = [];
-          Dictionary<string, object?> defaults = [];
+          Dictionary<string, AttributeMetadata> attributes = [];
 
-          foreach (PropertyInfo pinfo in type.GetProperties().Where(pi => pi.GetCustomAttributes<OperationAttributeNameAttribute>(true).IsNotEmpty))
+          foreach (PropertyInfo pinfo in type.GetProperties().Where(pi => pi.GetCustomAttributes<OperationPropertyAttribute>(true).IsNotEmpty))
           {
-            string? attrname = pinfo.GetCustomAttributes<OperationAttributeNameAttribute>(true).SingleOrDefault()?.AttributeName;
-            object? defvalue = pinfo.GetCustomAttributes<OperationAttributeDefaultValueAttribute>(true).SingleOrDefault()?.DefaultValue;
-            if (attrname is null)
+            var metadata = pinfo.GetCustomAttributes<OperationPropertyAttribute>(true).SingleOrDefault();
+            if (metadata?.AttributeName.IsEmpty != false)
               continue;
-            attributes.Add(attrname, pinfo);
-            defaults.Add(attrname, defvalue);
+            attributes.Add(metadata.AttributeName!, new() { PropertyInfo = pinfo, DefaultValue = metadata.DefaultValue, DisplayName = metadata.DisplayName });
           }
 
           PropertyInfo? element_prop = type.
@@ -135,7 +132,6 @@ public sealed class Library : IReadOnlyDictionary<string, Spec>, IPrintable, IRe
             Attributes = attributes,
             ElementList = element_prop,
             ElementListType = element_prop_type,
-            DefaultValues = defaults,
           };
           Instance._operations.Add(attr.ElementName, om);
           Instance._operations_by_type.Add(type, om);

@@ -4,11 +4,11 @@ namespace Parser.Ops.Text;
 public class EncapsulateOperation<TParent, TChild> : Operation where TParent : class, ICollection<TChild>, new()
 {
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "input Key")]
   [AllowNull]
   public string InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "output Key")]
   [AllowNull]
   public string OutputKey { get; set; }
   protected override void Execute ()

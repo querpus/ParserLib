@@ -3,7 +3,7 @@ namespace Parser.Ops;
 [OperationElementName("DebugToString")]
 public class DebugToStringOperation : Operation
 {
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "input Key")]
   public string? InputKey { get; set; }
 
   /// <inheritdoc/>

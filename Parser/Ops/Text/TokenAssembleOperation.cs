@@ -13,9 +13,9 @@ namespace Parser.Ops.Text;
 public class TokenAssembleOperation : Operation
 {
   public IEnumerable<TokenRule> Rules { get; set; } = [];
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "input Key")]
   public required string InputKey { get; init; }
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "output Key")]
   public required string OutputKey { get; init; }
   public TokenAssembleOperation () { }
   [SetsRequiredMembers]

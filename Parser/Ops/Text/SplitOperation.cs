@@ -21,14 +21,12 @@ public class SplitOperation : Operation
   private RegexOptions RXOptions { get; set; } = RON;
   #endregion
   /// <summary>The input key.</summary>
-  [OperationAttributeName("input_var")]
-  [AllowNull]
-  public string InputKey { get; set; }
+  [OperationProperty("input_var", "input Key")]
+  public string? InputKey { get; set; }
   /// <summary>The output key,</summary>
-  [OperationAttributeName("output_var")]
-  [AllowNull]
-  public string OutputKey { get; set; }
-  [OperationAttributeName("type")]
+  [OperationProperty("output_var", "output Key")]
+  public string? OutputKey { get; set; }
+  [OperationProperty("type", "Split Type")]
   public string? Procedure { get; set; }
   public IEnumerable<string> Delims { get; set; } = [];
   public IEnumerable<string> RegexOptions { get; set; } = [];

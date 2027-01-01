@@ -4,8 +4,7 @@ namespace Parser.Ops;
 [OperationElementName("Terminate")]
 public sealed class EndOperation : Operation
 {
-  [OperationAttributeDefaultValue(true)]
-  [OperationAttributeName("success")]
+  [OperationProperty("success", "Success", true)]
   public bool Success { get; set; } = true;
 
   protected override void Execute ()

@@ -5,9 +5,9 @@ namespace Parser.Ops;
 [OperationElementName("Prompt")]
 public sealed class PromptOperation : Operation
 {
-  [OperationAttributeName("message")]
-  public required string Message { get; set; }
-  [OperationAttributeName("user_var")]
+  [OperationProperty("message", "Message")]
+  public string? Message { get; set; }
+  [OperationProperty("user_var", "User Key")]
   public string? UserKey { get; set; }
   public Predicate<string>? Validation { get; set; }
 

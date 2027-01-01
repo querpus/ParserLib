@@ -3,9 +3,9 @@ namespace Parser.Ops.Text;
 [OperationElementName("Trim")]
 public class TrimOperation : Operation
 {
-  [OperationAttributeName("input_var")]
+  [OperationProperty("input_var", "Input Key")]
   public string? InputKey { get; set; }
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "Output Key")]
   public string? OutputKey { get; set; }
   protected override void Execute ()
   {

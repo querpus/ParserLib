@@ -52,7 +52,7 @@ public sealed class XParser
       return new()
       {
         Index = 0,
-        NextIndex = 0,
+        NextIndex = 1,
         Strategy = strategy,
         ParsedOperations = [.. parsedOperations],
         Actions = actions,

@@ -8,17 +8,15 @@ namespace Parser.Ops;
 [OperationElementName("Divide")]
 public class DivideOperation : Operation
 {
-  [OperationAttributeName("divisor_var")]
+  [OperationProperty("divisor_var", "Divisor Key")]
   public string? DivisorKey { get; set; }
-  [OperationAttributeName("dividend_var")]
+  [OperationProperty("dividend_var", "Dividend Key")]
   public string? DividendKey { get; set; }
-  [OperationAttributeName("output_var")]
+  [OperationProperty("output_var", "Output Key")]
   public string? OutputKey { get; set; }
-  [OperationAttributeDefaultValue(0)]
-  [OperationAttributeName("divisor")]
+  [OperationProperty("divisor", "Divisor", 0)]
   public int Divisor { get; set; }
-  [OperationAttributeDefaultValue(0)]
-  [OperationAttributeName("dividend")]
+  [OperationProperty("dividend", "Dividend", 0)]
   public int Dividend { get; set; }
 
   protected override void Execute ()
